@@ -16,6 +16,7 @@ import {
   Mail,
   User,
   Heart,
+  Bell,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -69,6 +70,10 @@ export function Header() {
           <div className="flex items-center gap-4">
             <Link href="#" className="transition-colors hover:text-accent-foreground/80">My Wishlist</Link>
             <Heart className="h-4 w-4" />
+            <Link href="#" className="transition-colors hover:text-accent-foreground/80 relative">
+              <Bell className="h-4 w-4" />
+              <span className="sr-only">Notifications</span>
+            </Link>
             <Link href="/login" className="transition-colors hover:text-accent-foreground/80">Login</Link>
             <User className="h-4 w-4" />
           </div>
