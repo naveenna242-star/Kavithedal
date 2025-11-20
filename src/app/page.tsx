@@ -66,7 +66,7 @@ export default function Home() {
     <div className="flex flex-col">
       {/* Hero Section */}
       <section
-        className="w-full transition-all duration-1000 overflow-hidden"
+        className="w-full transition-colors duration-1000 overflow-hidden"
         style={{
           background: currentThemeColor
             ? `linear-gradient(to top, hsl(var(--background)) 20%, hsl(${currentThemeColor}))`
@@ -87,11 +87,11 @@ export default function Home() {
                 <Link href="/books">See More</Link>
               </Button>
             </div>
-            <div className="relative h-96 flex items-center justify-center [perspective:1000px]">
+            <div className="relative h-96 flex items-center justify-center">
               {isLoadingBooks ? <BookLoader /> : (
                 <Carousel
                   setApi={setApi}
-                  className="w-full max-w-xs"
+                  className="w-full max-w-md"
                   plugins={[
                     Autoplay({
                       delay: 4000,
@@ -104,16 +104,14 @@ export default function Home() {
                     align: 'center',
                   }}
                 >
-                  <CarouselContent className="[transform-style:preserve-3d]">
+                  <CarouselContent>
                     {heroBooks.map((book, index) => (
-                      <CarouselItem key={book.id} className="basis-1/2 md:basis-1/3 flex justify-center">
+                      <CarouselItem key={book.id} className="basis-1/2 flex justify-center">
                          <div
                             className={cn(
-                              "transition-transform duration-500 ease-in-out relative aspect-[2/3] w-48 rounded-md shadow-2xl overflow-hidden"
+                              "relative aspect-[2/3] w-48 rounded-md shadow-2xl overflow-hidden transition-all duration-500 ease-in-out",
+                              current === index ? 'scale-110 z-10' : 'scale-90 opacity-50'
                             )}
-                            style={{
-                              transform: `translateX(${(index - current) * 50}px) translateZ(${current === index ? '0' : '-200px'}) rotateY(${(index - current) * -30}deg)`,
-                            }}
                           >
                            <Image
                               src={book.imageUrl}
