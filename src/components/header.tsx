@@ -30,7 +30,7 @@ export function Header() {
       href={href}
       className={cn(
         "transition-colors hover:text-primary",
-        pathname === href ? "text-primary font-semibold" : "text-white/80",
+        pathname === href ? "text-primary font-semibold" : "text-accent-foreground/80",
         className
       )}
     >
@@ -43,13 +43,13 @@ export function Header() {
       <div className="container flex h-16 items-center">
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <BookOpen className="h-6 w-6 text-primary" />
-          <span className="font-bold font-headline text-lg hidden sm:inline-block text-white">
+          <span className="font-bold font-headline text-lg hidden sm:inline-block text-accent-foreground">
             Kavithedal
           </span>
         </Link>
         <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
           {navLinks.map((link) => (
-            <NavLink key={link.href} href={link.href} className="text-white/80 hover:text-primary font-semibold">
+            <NavLink key={link.href} href={link.href} className="text-accent-foreground/80 hover:text-primary font-semibold">
               {link.label}
             </NavLink>
           ))}
@@ -57,7 +57,7 @@ export function Header() {
         <div className="flex flex-1 items-center justify-end space-x-4">
           <nav className="hidden items-center space-x-4 md:flex">
             {authLinks.map((link) => (
-              <Button key={link.href} variant="ghost" asChild className="text-white/80 hover:text-primary hover:bg-white/20">
+              <Button key={link.href} variant="ghost" asChild className="text-accent-foreground/80 hover:text-primary hover:bg-white/20">
                 <Link href={link.href}>
                   <link.icon className="mr-2 h-4 w-4" />
                   {link.label}
