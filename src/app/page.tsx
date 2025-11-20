@@ -28,11 +28,10 @@ export default function Home() {
   useEffect(() => {
     // Simulate fetching data
     setTimeout(() => {
-      const featured = sampleBooks.slice(0, 5);
       setBooks(sampleBooks);
       setIsLoadingBooks(false);
-      if (featured.length > 0) {
-        setCurrentThemeColor(featured[0].themeColor);
+      if (sampleBooks.length > 0) {
+        setCurrentThemeColor(sampleBooks[0].themeColor);
       }
     }, 1000);
   }, []);
@@ -46,7 +45,7 @@ export default function Home() {
         setCurrentThemeColor(currentBook.themeColor);
       }
     }
-  }, [books]);
+  }, [books]); // Dependency on `books` state is correct, will re-create when books are loaded.
 
   useEffect(() => {
     if (!api) {
@@ -87,11 +86,11 @@ export default function Home() {
                 <Link href="/books">See More</Link>
               </Button>
             </div>
-            <div className="relative h-96 flex items-center justify-center perspective-1000">
+            <div className="relative h-96 flex items-center justify-center">
               {isLoadingBooks ? <BookLoader /> : (
                 <Carousel
                   setApi={setApi}
-                  className="w-full max-w-xs"
+                  className="w-full"
                   plugins={[
                     Autoplay({
                       delay: 4000,
@@ -104,23 +103,21 @@ export default function Home() {
                     align: 'center',
                   }}
                 >
-                  <CarouselContent className="-ml-4">
+                  <CarouselContent>
                     {heroBooks.map((book, index) => (
-                      <CarouselItem key={book.id} className="basis-full book-slide">
+                      <CarouselItem key={book.id} className="basis-1/2 md:basis-1/3 flex justify-center">
                          <div
                             className={cn(
-                              "transition-transform duration-500 ease-in-out book-slide-content",
-                              current === index ? 'z-10 scale-100' : 'z-0 scale-75 opacity-50'
+                              "transition-transform duration-500 ease-in-out relative aspect-[2/3] w-48 rounded-md shadow-2xl overflow-hidden",
+                              current === index ? 'z-10 scale-125' : 'z-0 scale-75 opacity-50'
                             )}
                           >
-                           <div className="relative aspect-[2/3] w-full rounded-md shadow-2xl overflow-hidden book-cover-3d">
-                              <Image
-                                src={book.imageUrl}
-                                alt={book.title}
-                                fill
-                                className="object-cover rounded-md"
-                              />
-                           </div>
+                           <Image
+                              src={book.imageUrl}
+                              alt={book.title}
+                              fill
+                              className="object-cover rounded-md"
+                            />
                          </div>
                       </CarouselItem>
                     ))}

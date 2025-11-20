@@ -13,6 +13,56 @@ export const sampleCategories: Category[] = [
 
 export const sampleBooks: Book[] = [
   {
+    id: '11',
+    title: 'The Silent Patient',
+    author: 'Alex Michaelides',
+    price: 13.99,
+    description: 'A psychological thriller about a woman\'s act of violence against her husband and the therapist obsessed with uncovering her motive.',
+    categoryId: '2',
+    imageUrl: 'https://picsum.photos/seed/book11/400/600',
+    themeColor: '220 40% 95%', // Muted Blue
+  },
+  {
+    id: '12',
+    title: 'Circe',
+    author: 'Madeline Miller',
+    price: 14.50,
+    description: 'A feminist retelling of the Greek myth of Circe, the goddess of magic.',
+    categoryId: '6',
+    imageUrl: 'https://picsum.photos/seed/book12/400/600',
+    themeColor: '40 50% 95%', // Soft Gold
+  },
+  {
+    id: '13',
+    title: 'Project Hail Mary',
+    author: 'Andy Weir',
+    price: 16.00,
+    description: 'An amnesiac astronaut awakens on a solo mission in deep space, tasked with saving humanity from extinction.',
+    categoryId: '8',
+    imageUrl: 'https://picsum.photos/seed/book13/400/600',
+    themeColor: '210 50% 94%', // Light Sky Blue
+  },
+  {
+    id: '14',
+    title: 'The Vanishing Half',
+    author: 'Brit Bennett',
+    price: 12.99,
+    description: 'The story of identical twin sisters who run away from home at sixteen and choose to live in two very different worlds, one black and one white.',
+    categoryId: '1',
+    imageUrl: 'https://picsum.photos/seed/book14/400/600',
+    themeColor: '30 20% 95%', // Beige
+  },
+  {
+    id: '15',
+    title: 'Klara and the Sun',
+    author: 'Kazuo Ishiguro',
+    price: 15.50,
+    description: 'A novel seen through the eyes of Klara, an Artificial Friend with outstanding observational qualities, who, from her place in the store, watches the behavior of those who come in to browse.',
+    categoryId: '8',
+    imageUrl: 'https://picsum.photos/seed/book15/400/600',
+    themeColor: '20 50% 95%', // Soft Orange
+  },
+  {
     id: '1',
     title: 'The Great Gatsby',
     author: 'F. Scott Fitzgerald',
