@@ -25,22 +25,27 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
   };
 
   const toggleWishlist = (book: Book) => {
+    const isInWishlist = isBookInWishlist(book.id);
+
+    if (isInWishlist) {
+      addNotification(`"${book.title}" was removed from your wishlist.`);
+      toast({
+        title: 'Removed from Wishlist',
+        description: `"${book.title}" has been removed from your wishlist.`,
+        variant: 'destructive',
+      });
+    } else {
+      addNotification(`"${book.title}" was added to your wishlist.`);
+      toast({
+        title: 'Added to Wishlist',
+        description: `"${book.title}" has been added to your wishlist.`,
+      });
+    }
+
     setWishlistItems(prevItems => {
-      const isInWishlist = prevItems.some(item => item.id === book.id);
       if (isInWishlist) {
-        addNotification(`"${book.title}" was removed from your wishlist.`);
-        toast({
-          title: 'Removed from Wishlist',
-          description: `"${book.title}" has been removed from your wishlist.`,
-          variant: 'destructive',
-        });
         return prevItems.filter(item => item.id !== book.id);
       } else {
-        addNotification(`"${book.title}" was added to your wishlist.`);
-        toast({
-          title: 'Added to Wishlist',
-          description: `"${book.title}" has been added to your wishlist.`,
-        });
         return [...prevItems, book];
       }
     });

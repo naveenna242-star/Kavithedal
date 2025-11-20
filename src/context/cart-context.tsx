@@ -28,6 +28,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const addToCart = (book: Book) => {
+    toast({
+      title: 'Added to Cart',
+      description: `"${book.title}" has been added to your cart.`,
+    });
+    addNotification(`"${book.title}" was added to your cart.`);
+
     setCartItems(prevItems => {
       const existingItem = prevItems.find(item => item.id === book.id);
       if (existingItem) {
@@ -37,24 +43,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
       return [...prevItems, { id: book.id, book, quantity: 1 }];
     });
-    toast({
-      title: 'Added to Cart',
-      description: `"${book.title}" has been added to your cart.`,
-    });
-    addNotification(`"${book.title}" was added to your cart.`);
   };
 
   const removeFromCart = (bookId: string) => {
     const itemToRemove = cartItems.find(item => item.id === bookId);
-    setCartItems(prevItems => prevItems.filter(item => item.id !== bookId));
-     toast({
-      title: 'Item Removed',
-      description: 'The item has been removed from your cart.',
-      variant: 'destructive'
-    });
     if (itemToRemove) {
+      toast({
+        title: 'Item Removed',
+        description: 'The item has been removed from your cart.',
+        variant: 'destructive'
+      });
       addNotification(`"${itemToRemove.book.title}" was removed from your cart.`);
     }
+    setCartItems(prevItems => prevItems.filter(item => item.id !== bookId));
   };
 
   const updateQuantity = (bookId: string, quantity: number) => {
