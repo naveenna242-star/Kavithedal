@@ -19,4 +19,7 @@ export {
     ArrowRight,
     Star,
     Send,
+    Phone,
+    Mail,
+    MapPin,
 } from 'lucide-react';
