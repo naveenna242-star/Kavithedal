@@ -30,7 +30,7 @@ export function Header() {
       href={href}
       className={cn(
         "transition-colors hover:text-primary",
-        pathname === href ? "text-primary font-semibold" : "text-foreground/60",
+        pathname === href ? "text-primary font-semibold" : "text-white/80",
         className
       )}
     >
@@ -43,7 +43,7 @@ export function Header() {
       <div className="container flex h-16 items-center">
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <BookOpen className="h-6 w-6 text-primary" />
-          <span className="font-bold font-headline text-lg hidden sm:inline-block">
+          <span className="font-bold font-headline text-lg hidden sm:inline-block text-white">
             Kavithedal
           </span>
         </Link>
@@ -67,7 +67,7 @@ export function Header() {
           </nav>
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden hover:bg-white/20">
+              <Button variant="ghost" size="icon" className="md:hidden text-white hover:bg-white/20">
                 <Menu />
                 <span className="sr-only">Toggle Menu</span>
               </Button>
