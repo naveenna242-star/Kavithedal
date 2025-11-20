@@ -10,16 +10,21 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { UserPlus } from 'lucide-react';
+import { useAuth } from '@/firebase';
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 
 export default function SignUpPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
+  const auth = useAuth();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
 
     if (!name || !email || !password) {
       toast({
@@ -27,6 +32,7 @@ export default function SignUpPage() {
         title: 'Sign Up Failed',
         description: 'Please fill in all fields.',
       });
+      setIsLoading(false);
       return;
     }
 
@@ -36,17 +42,30 @@ export default function SignUpPage() {
         title: 'Sign Up Failed',
         description: 'Password must be at least 6 characters long.',
       });
+      setIsLoading(false);
       return;
     }
+    
+    try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(userCredential.user, { displayName: name });
+        
+        toast({
+            title: 'Sign Up Successful!',
+            description: 'You can now log in with your new account.',
+        });
 
-    // In a real app, you would handle user creation here.
-    // For this example, we'll just show a success message.
-    toast({
-      title: 'Sign Up Successful!',
-      description: 'You can now log in with your new account.',
-    });
+        router.push('/login');
 
-    router.push('/login');
+    } catch (error: any) {
+        toast({
+            variant: 'destructive',
+            title: 'Sign Up Failed',
+            description: error.message || 'An unexpected error occurred.',
+        });
+    } finally {
+        setIsLoading(false);
+    }
   };
 
   return (
@@ -66,6 +85,7 @@ export default function SignUpPage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                disabled={isLoading}
               />
             </div>
             <div className="space-y-2">
@@ -77,6 +97,7 @@ export default function SignUpPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                disabled={isLoading}
               />
             </div>
             <div className="space-y-2">
@@ -87,10 +108,11 @@ export default function SignUpPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                disabled={isLoading}
               />
             </div>
-            <Button type="submit" className="w-full">
-              <UserPlus className="mr-2 h-4 w-4" /> Create Account
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading ? 'Creating Account...' : <><UserPlus className="mr-2 h-4 w-4" /> Create Account</>}
             </Button>
           </form>
           <div className="mt-4 text-center text-sm">

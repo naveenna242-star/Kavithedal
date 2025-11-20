@@ -19,6 +19,7 @@ import {
   Bell,
   X,
   Users,
+  LogOut,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -33,6 +34,8 @@ import { ScrollArea } from './ui/scroll-area';
 import { Separator } from './ui/separator';
 import { useState } from 'react';
 import { useWishlist } from '@/context/wishlist-context';
+import { useAuth, useUser } from '@/firebase';
+import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 
 
 const navLinks = [
@@ -51,6 +54,8 @@ export function Header() {
   const { wishlistCount } = useWishlist();
   const { notifications, markAsRead, unreadCount } = useNotifications();
   const [searchQuery, setSearchQuery] = useState('');
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
   
   // In a real app, this would come from an auth hook
   const isAdmin = pathname.startsWith('/admin');
@@ -60,6 +65,11 @@ export function Header() {
     if (searchQuery.trim()) {
       router.push(`/books?search=${encodeURIComponent(searchQuery.trim())}`);
     }
+  };
+
+  const handleLogout = () => {
+    auth.signOut();
+    router.push('/');
   };
 
   const NavLink = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
@@ -179,12 +189,45 @@ export function Header() {
           
            <Separator orientation="vertical" className="h-6 mx-2 hidden sm:block" />
 
-           <Button asChild variant="ghost" size="icon" className="magnetic-effect">
-            <Link href="/login">
-              <User className="h-5 w-5" />
-              <span className="sr-only">User Profile</span>
-            </Link>
-          </Button>
+            {!isUserLoading && (
+              user ? (
+                <Popover>
+                  <PopoverTrigger asChild>
+                     <Button variant="ghost" className="relative h-10 w-10 rounded-full magnetic-effect">
+                        <Avatar>
+                            <AvatarImage src={user.photoURL || undefined} alt={user.displayName || user.email || 'User'} />
+                            <AvatarFallback>{user.displayName?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
+                        </Avatar>
+                     </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-56">
+                     <div className="p-2">
+                        <p className="text-sm font-medium truncate">{user.displayName}</p>
+                        <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+                     </div>
+                     <Separator />
+                     <Button variant="ghost" className="w-full justify-start mt-1" asChild>
+                       <Link href="/profile">
+                         <User className="mr-2 h-4 w-4" />
+                         Profile
+                       </Link>
+                     </Button>
+                     <Button variant="ghost" className="w-full justify-start text-red-500 hover:text-red-600" onClick={handleLogout}>
+                        <LogOut className="mr-2 h-4 w-4"/>
+                        Logout
+                     </Button>
+                  </PopoverContent>
+                </Popover>
+              ) : (
+                <Button asChild variant="ghost" size="icon" className="magnetic-effect">
+                  <Link href="/login">
+                    <User className="h-5 w-5" />
+                    <span className="sr-only">User Profile</span>
+                  </Link>
+                </Button>
+              )
+            )}
+           
 
           <Sheet>
             <SheetTrigger asChild>

@@ -9,28 +9,70 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { LogIn } from 'lucide-react';
+import { useAuth } from '@/firebase';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
+  const auth = useAuth();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
 
     if (email === 'root' && password === 'gaara123##') {
+      try {
+        await signInWithEmailAndPassword(auth, 'root@kavithedal.com', password);
+        toast({
+          title: 'Admin Login Successful',
+          description: 'Welcome back, Admin!',
+        });
+        router.push('/admin');
+      } catch (error: any) {
+        // This might happen if the admin user doesn't exist in Firebase Auth yet.
+        // We can create it for them.
+        try {
+            await auth.createUserWithEmailAndPassword(auth, 'root@kavithedal.com', password);
+            await signInWithEmailAndPassword(auth, 'root@kavithedal.com', password);
+            // In a real app, you'd want to set an admin custom claim here via a backend function.
+            toast({
+              title: 'Admin Account Created & Logged In',
+              description: 'Welcome, Admin!',
+            });
+            router.push('/admin');
+        } catch (creationError: any) {
+            toast({
+              variant: 'destructive',
+              title: 'Admin Login Failed',
+              description: creationError.message || 'Could not log in as admin.',
+            });
+        }
+      } finally {
+        setIsLoading(false);
+      }
+      return;
+    }
+
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
       toast({
-        title: 'Admin Login Successful',
-        description: 'Welcome back, Admin!',
+        title: 'Login Successful',
+        description: 'Welcome back!',
       });
-      router.push('/admin');
-    } else {
+      router.push('/');
+    } catch (error: any) {
       toast({
         variant: 'destructive',
         title: 'Login Failed',
-        description: 'Invalid username or password. Please try again.',
+        description: error.message || 'Invalid email or password. Please try again.',
       });
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -44,14 +86,15 @@ export default function LoginPage() {
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Username or Email</Label>
+              <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
-                type="text"
-                placeholder="root or m@example.com"
+                type="email"
+                placeholder="m@example.com"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                disabled={isLoading}
               />
             </div>
             <div className="space-y-2">
@@ -62,10 +105,11 @@ export default function LoginPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                disabled={isLoading}
               />
             </div>
-            <Button type="submit" className="w-full">
-              <LogIn className="mr-2 h-4 w-4" /> Log In
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading ? 'Logging in...' : <><LogIn className="mr-2 h-4 w-4" /> Log In</>}
             </Button>
           </form>
           <div className="mt-4 text-center text-sm">

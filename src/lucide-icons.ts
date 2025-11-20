@@ -22,4 +22,7 @@ export {
     Phone,
     Mail,
     MapPin,
+    LogIn,
+    LogOut,
+    UserPlus,
 } from 'lucide-react';
