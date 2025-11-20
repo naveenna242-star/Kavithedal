@@ -99,7 +99,7 @@ export function Header() {
 
 
         <div className="flex items-center justify-end space-x-2">
-          <form onSubmit={handleSearchSubmit} className="relative hidden w-full max-w-xs items-center lg:flex">
+          <form onSubmit={handleSearchSubmit} className="relative hidden w-full max-w-xs items-center md:flex">
             <Input
               type="search"
               placeholder="Search..."
@@ -199,6 +199,18 @@ export function Header() {
                 <span className="font-bold font-headline text-lg">Kavithedal</span>
               </Link>
               <div className="flex flex-col space-y-3">
+                 <form onSubmit={handleSearchSubmit} className="relative w-full flex items-center mb-2">
+                    <Input
+                      type="search"
+                      placeholder="Search..."
+                      className="pl-10"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                    <span className="absolute inset-y-0 left-0 flex items-center py-2 pl-3">
+                      <Search className="h-5 w-5 text-muted-foreground" />
+                    </span>
+                  </form>
                 {navLinks.map((link) => (
                    (!link.adminOnly || isAdmin) && (
                     <Link
