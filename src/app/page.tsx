@@ -36,8 +36,10 @@ export default function Home() {
     }, 1000);
   }, []);
 
+  const heroBooks = books?.slice(0, 5) || [];
+
   const handleSlideChange = useCallback((api: CarouselApi) => {
-    if (api) {
+    if (api && heroBooks.length > 0) {
       const selectedIndex = api.selectedScrollSnap();
       setCurrent(selectedIndex);
       const currentBook = heroBooks[selectedIndex];
@@ -45,7 +47,7 @@ export default function Home() {
         setCurrentThemeColor(currentBook.themeColor);
       }
     }
-  }, [books]); // Dependency on `books` state is correct, will re-create when books are loaded.
+  }, [heroBooks]);
 
   useEffect(() => {
     if (!api) {
@@ -59,7 +61,6 @@ export default function Home() {
   }, [api, handleSlideChange]);
 
   const featuredBooks = books?.slice(0, 10) || [];
-  const heroBooks = books?.slice(0, 5) || [];
 
   return (
     <div className="flex flex-col">
@@ -90,7 +91,7 @@ export default function Home() {
               {isLoadingBooks ? <BookLoader /> : (
                 <Carousel
                   setApi={setApi}
-                  className="w-full"
+                  className="w-full max-w-xs"
                   plugins={[
                     Autoplay({
                       delay: 4000,
