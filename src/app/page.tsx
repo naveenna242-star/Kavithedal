@@ -2,18 +2,19 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import Autoplay from "embla-carousel-autoplay";
 
 import { Button } from '@/components/ui/button';
 import { BookCard } from '@/components/book-card';
 import { BookLoader } from '@/components/book-loader';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { sampleBooks } from '@/lib/sample-data';
 import { useState, useEffect } from 'react';
 import type { Book } from '@/lib/types';
+import { Card, CardContent } from '@/components/ui/card';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
   const [isLoadingBooks, setIsLoadingBooks] = useState(true);
   const [books, setBooks] = useState<Book[]>([]);
 
@@ -26,31 +27,66 @@ export default function Home() {
   }, []);
 
   const featuredBooks = books?.slice(0, 4) || [];
+  const slideshowBooks = books?.slice(0, 5) || [];
 
   return (
     <div className="flex flex-col">
       <section className="relative w-full h-[60vh] text-white">
-        {heroImage && (
-            <Image
-              src={heroImage.imageUrl}
-              alt={heroImage.description}
-              fill
-              className="object-cover"
-              priority
-              data-ai-hint={heroImage.imageHint}
-            />
-        )}
-         <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-center p-4 pt-16">
-          <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight drop-shadow-md">
-            Kavithedal
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg md:text-xl">
-            Discover your next favorite book. Explore our vast collection of literary treasures.
-          </p>
-          <Button asChild className="mt-8" size="lg">
-              <Link href="/books">Explore Books</Link>
-          </Button>
-        </div>
+        <Carousel 
+          className="w-full h-full"
+          plugins={[
+            Autoplay({
+              delay: 5000,
+              stopOnInteraction: true,
+            }),
+          ]}
+          opts={{
+            loop: true,
+          }}
+        >
+          <CarouselContent>
+            {slideshowBooks.map((book) => (
+              <CarouselItem key={book.id}>
+                <div className="relative w-full h-[60vh]">
+                  <Image
+                    src={book.imageUrl}
+                    alt={`Background for ${book.title}`}
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
+                    <div className="container mx-auto px-4 flex flex-col md:flex-row items-center gap-8">
+                       <div className="md:w-1/3 flex justify-center">
+                         <Image
+                          src={book.imageUrl}
+                          alt={`Cover for ${book.title}`}
+                          width={250}
+                          height={375}
+                          className="object-cover rounded-lg shadow-2xl"
+                        />
+                       </div>
+                       <div className="md:w-2/3 text-center md:text-left">
+                          <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight drop-shadow-md">
+                            {book.title}
+                          </h1>
+                          <p className="mt-2 text-lg text-white/90">{book.author}</p>
+                          <p className="mt-4 max-w-xl text-md md:text-lg">
+                            {book.description}
+                          </p>
+                          <Button asChild className="mt-8" size="lg">
+                              <Link href={`/books/${book.id}`}>Discover Book</Link>
+                          </Button>
+                       </div>
+                    </div>
+                  </div>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
+          <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
+        </Carousel>
       </section>
       
       <section className="py-12 md:py-20">
