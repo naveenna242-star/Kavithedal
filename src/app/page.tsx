@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import Autoplay from "embla-carousel-autoplay";
 
 import { Button } from '@/components/ui/button';
 import { BookCard } from '@/components/book-card';
@@ -9,6 +10,11 @@ import { BookLoader } from '@/components/book-loader';
 import { sampleBooks } from '@/lib/sample-data';
 import { useState, useEffect } from 'react';
 import type { Book } from '@/lib/types';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
 
 export default function Home() {
   const [isLoadingBooks, setIsLoadingBooks] = useState(true);
@@ -23,7 +29,7 @@ export default function Home() {
   }, []);
 
   const featuredBooks = books?.slice(0, 10) || [];
-  const heroBooks = books?.slice(0, 3) || [];
+  const heroBooks = books?.slice(0, 5) || [];
 
   return (
     <div className="flex flex-col">
@@ -42,24 +48,34 @@ export default function Home() {
                 <Link href="/books">See More</Link>
               </Button>
             </div>
-            <div className="relative h-64 md:h-full flex items-center justify-center">
-              {heroBooks.map((book, index) => (
-                 <div
-                    key={book.id}
-                    className="absolute w-48 aspect-[2/3] rounded-md shadow-2xl transition-transform duration-500 ease-in-out hover:scale-105"
-                    style={{
-                      transform: `rotate(${index * 15 - 15}deg) translate(${index * 50 - 50}px, ${Math.sin(index) * 20}px)`,
-                      zIndex: heroBooks.length - index,
-                    }}
-                  >
-                    <Image
-                      src={book.imageUrl}
-                      alt={book.title}
-                      fill
-                      className="object-cover rounded-md"
-                    />
-                  </div>
-              ))}
+            <div className="relative h-96 flex items-center justify-center">
+              <Carousel 
+                className="w-full max-w-xs"
+                plugins={[
+                  Autoplay({
+                    delay: 2000,
+                    stopOnInteraction: false,
+                    stopOnMouseEnter: true,
+                  }),
+                ]}
+              >
+                <CarouselContent>
+                  {heroBooks.map((book) => (
+                    <CarouselItem key={book.id}>
+                      <div className="p-1">
+                        <div className="relative aspect-[2/3] w-full rounded-md shadow-2xl">
+                          <Image
+                            src={book.imageUrl}
+                            alt={book.title}
+                            fill
+                            className="object-cover rounded-md"
+                          />
+                        </div>
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+              </Carousel>
             </div>
           </div>
         </div>
