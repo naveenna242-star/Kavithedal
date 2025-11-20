@@ -9,6 +9,7 @@ import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
 import { collection } from 'firebase/firestore';
 import type { Book, SlideshowImage } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { BookLoader } from '@/components/book-loader';
 
 export default function Home() {
   const { firestore } = useFirebase();
@@ -78,7 +79,11 @@ export default function Home() {
           </h2>
           {isLoadingBooks ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {[...Array(4)].map((_, i) => <div key={i} className="w-full h-96 bg-gray-200 rounded-lg animate-pulse" />)}
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="flex justify-center items-center h-96">
+                  <BookLoader />
+                </div>
+              ))}
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -97,5 +102,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

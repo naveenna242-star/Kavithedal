@@ -8,7 +8,7 @@ import { Search } from 'lucide-react';
 import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
 import { collection, query, where } from 'firebase/firestore';
 import type { Book, Category } from '@/lib/types';
-import { Skeleton } from '@/components/ui/skeleton';
+import { BookLoader } from '@/components/book-loader';
 
 export default function BooksPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -77,7 +77,9 @@ export default function BooksPage() {
       {isLoadingBooks ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
           {Array.from({ length: 10 }).map((_, i) => (
-            <Skeleton key={i} className="h-96 w-full" />
+            <div key={i} className="flex justify-center items-center h-96">
+              <BookLoader />
+            </div>
           ))}
         </div>
       ) : filteredBooks && filteredBooks.length > 0 ? (
@@ -94,5 +96,3 @@ export default function BooksPage() {
     </div>
   );
 }
-
-    
