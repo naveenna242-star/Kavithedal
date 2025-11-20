@@ -25,7 +25,6 @@ export default function Home() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
-  const [currentThemeColor, setCurrentThemeColor] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     // Simulate fetching data
@@ -33,9 +32,6 @@ export default function Home() {
       setBooks(sampleBooks);
       setCategories(sampleCategories);
       setIsLoadingBooks(false);
-      if (sampleBooks.length > 0) {
-        setCurrentThemeColor(sampleBooks[0].themeColor);
-      }
     }, 1000);
   }, []);
 
@@ -45,10 +41,6 @@ export default function Home() {
     if (api && heroBooks.length > 0) {
       const selectedIndex = api.selectedScrollSnap();
       setCurrent(selectedIndex);
-      const currentBook = heroBooks[selectedIndex];
-      if (currentBook) {
-        setCurrentThemeColor(currentBook.themeColor);
-      }
     }
   }, [heroBooks]);
 
@@ -70,12 +62,7 @@ export default function Home() {
     <div className="flex flex-col">
       {/* Hero Section */}
       <section
-        className="w-full transition-colors duration-1000 overflow-hidden"
-        style={{
-          background: currentThemeColor
-            ? `linear-gradient(to top, hsl(var(--background)) 20%, hsl(${currentThemeColor}))`
-            : 'hsl(var(--background))',
-        }}
+        className="w-full transition-colors duration-1000 overflow-hidden bg-secondary/50"
       >
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-8 items-center min-h-[70vh]">
