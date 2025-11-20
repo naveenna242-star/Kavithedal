@@ -15,8 +15,9 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 function BooksPageContent() {
   const searchParams = useSearchParams();
   const initialCategory = searchParams.get('category');
+  const initialSearch = searchParams.get('search');
 
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState(initialSearch || '');
   const [selectedCategory, setSelectedCategory] = useState(initialCategory || 'all');
   const [isLoadingBooks, setIsLoadingBooks] = useState(true);
   const [books, setBooks] = useState<Book[]>([]);

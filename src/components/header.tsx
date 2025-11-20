@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { formatDistanceToNow } from 'date-fns';
 import {
   BookOpen,
@@ -29,6 +29,7 @@ import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { useNotifications } from '@/context/notification-context';
 import { ScrollArea } from './ui/scroll-area';
 import { Separator } from './ui/separator';
+import { useState } from 'react';
 
 
 const navLinks = [
@@ -41,8 +42,17 @@ const navLinks = [
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const { cartCount } = useCart();
   const { notifications, markAsRead, unreadCount } = useNotifications();
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/books?search=${encodeURIComponent(searchQuery.trim())}`);
+    }
+  };
 
   const NavLink = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
     <Link
@@ -78,16 +88,18 @@ export function Header() {
         </nav>
 
         <div className="flex flex-1 items-center justify-end space-x-2 md:flex-initial">
-          <div className="relative hidden w-full max-w-sm items-center md:flex">
+          <form onSubmit={handleSearchSubmit} className="relative hidden w-full max-w-sm items-center md:flex">
             <Input
               type="search"
               placeholder="Search..."
               className="pl-10"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
             />
             <span className="absolute inset-y-0 left-0 flex items-center py-2 pl-3">
               <Search className="h-5 w-5 text-muted-foreground" />
             </span>
-          </div>
+          </form>
 
           <Button asChild variant="ghost" size="icon">
             <Link href="#">
