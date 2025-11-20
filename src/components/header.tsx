@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { formatDistanceToNow } from 'date-fns';
 import {
   BookOpen,
   Menu,
@@ -15,6 +16,7 @@ import {
   User,
   Heart,
   Bell,
+  X,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -23,6 +25,11 @@ import { cn } from '@/lib/utils';
 import { Input } from './ui/input';
 import { useCart } from '@/context/cart-context';
 import { Badge } from './ui/badge';
+import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
+import { useNotifications } from '@/context/notification-context';
+import { ScrollArea } from './ui/scroll-area';
+import { Separator } from './ui/separator';
+
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
@@ -35,6 +42,7 @@ const navLinks = [
 export function Header() {
   const pathname = usePathname();
   const { cartCount } = useCart();
+  const { notifications, markAsRead, unreadCount } = useNotifications();
 
   const NavLink = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
     <Link
@@ -51,7 +59,6 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      {/* Main header */}
       <div className="container flex h-20 items-center">
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <BookOpen className="h-8 w-8 text-accent" />
@@ -88,13 +95,51 @@ export function Header() {
               <span className="sr-only">Wishlist</span>
             </Link>
           </Button>
+          
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="ghost" size="icon" className="relative">
+                <Bell className="h-6 w-6" />
+                {unreadCount > 0 && (
+                  <Badge variant="destructive" className="absolute -top-2 -right-2 h-6 w-6 justify-center rounded-full p-0">{unreadCount}</Badge>
+                )}
+                <span className="sr-only">Notifications</span>
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-80 p-0">
+              <div className="p-4">
+                <h4 className="font-medium text-sm">Notifications</h4>
+              </div>
+              <ScrollArea className="h-96">
+                {notifications.length === 0 ? (
+                  <p className="p-4 text-sm text-center text-muted-foreground">No new notifications</p>
+                ) : (
+                  <div className="divide-y divide-border">
+                    {notifications.map(notif => (
+                      <div key={notif.id} className={cn("p-4 flex items-start gap-4", !notif.read && "bg-accent/10")}>
+                        <div className="flex-1">
+                          <p className="text-sm mb-1">{notif.message}</p>
+                          <p className="text-xs text-muted-foreground">{formatDistanceToNow(notif.date, { addSuffix: true })}</p>
+                        </div>
+                        {!notif.read && (
+                          <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => markAsRead(notif.id)}>
+                            <X className="h-4 w-4"/>
+                          </Button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </ScrollArea>
+              <Separator />
+               <div className="p-2 text-center">
+                 <Button variant="link" size="sm" className="text-xs" disabled={notifications.length === 0}>
+                    Mark all as read
+                 </Button>
+               </div>
+            </PopoverContent>
+          </Popover>
 
-           <Button asChild variant="ghost" size="icon" className="relative">
-            <Link href="#">
-              <Bell className="h-6 w-6" />
-              <span className="sr-only">Notifications</span>
-            </Link>
-          </Button>
 
           <Button asChild variant="ghost" size="icon" className="relative">
             <Link href="/cart">

@@ -37,3 +37,10 @@ export type Review = {
     comment: string;
     date: string;
 };
+
+export type Notification = {
+    id: string;
+    message: string;
+    date: Date;
+    read: boolean;
+};

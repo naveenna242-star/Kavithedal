@@ -8,12 +8,32 @@ import { X, Plus, Minus, ShoppingCart, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { useCart } from '@/context/cart-context';
+import { useNotifications } from '@/context/notification-context';
+import { useToast } from '@/hooks/use-toast';
 
 export default function CartPage() {
-  const { cartItems, updateQuantity, removeFromCart, cartTotal } = useCart();
+  const { cartItems, updateQuantity, removeFromCart, cartTotal, clearCart } = useCart();
+  const { addNotification } = useNotifications();
+  const { toast } = useToast();
 
   const shipping = cartItems.length > 0 ? 5.00 : 0;
   const total = cartTotal + shipping;
+
+  const handleCheckout = () => {
+    if (cartItems.length === 0) return;
+    
+    // Simulate order placement
+    addNotification('Your order has been confirmed!');
+    clearCart();
+
+    toast({
+      title: 'Order Placed!',
+      description: 'Thank you for your purchase. Your books are on their way!',
+    });
+
+    // In a real app, you would redirect to an order confirmation page
+    // For now, we stay on the cart page which will now show the empty state.
+  };
 
   if (cartItems.length === 0) {
     return (
@@ -101,7 +121,7 @@ export default function CartPage() {
                </div>
              </CardContent>
              <CardFooter>
-               <Button className="w-full">
+               <Button className="w-full" onClick={handleCheckout}>
                  Proceed to Checkout <ArrowRight className="ml-2 h-4 w-4" />
                </Button>
              </CardFooter>

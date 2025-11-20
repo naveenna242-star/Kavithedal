@@ -4,6 +4,7 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import type { Book, CartItem } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
+import { useNotifications } from './notification-context';
 
 interface CartContextType {
   cartItems: CartItem[];
@@ -20,6 +21,7 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const { toast } = useToast();
+  const { addNotification } = useNotifications();
 
   useEffect(() => {
     // You could load cart from localStorage here if you wanted persistence
@@ -39,15 +41,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
       title: 'Added to Cart',
       description: `"${book.title}" has been added to your cart.`,
     });
+    addNotification(`"${book.title}" was added to your cart.`);
   };
 
   const removeFromCart = (bookId: string) => {
+    const itemToRemove = cartItems.find(item => item.id === bookId);
     setCartItems(prevItems => prevItems.filter(item => item.id !== bookId));
      toast({
       title: 'Item Removed',
       description: 'The item has been removed from your cart.',
       variant: 'destructive'
     });
+    if (itemToRemove) {
+      addNotification(`"${itemToRemove.book.title}" was removed from your cart.`);
+    }
   };
 
   const updateQuantity = (bookId: string, quantity: number) => {
