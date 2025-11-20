@@ -44,7 +44,7 @@ export function Header() {
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <BookOpen className="h-6 w-6 text-primary" />
           <span className="font-bold font-headline text-lg hidden sm:inline-block">
-            Literary Emporium
+            Kavithedal
           </span>
         </Link>
         <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
@@ -75,7 +75,7 @@ export function Header() {
             <SheetContent side="left">
               <Link href="/" className="mb-6 flex items-center space-x-2">
                 <BookOpen className="h-6 w-6 text-primary" />
-                <span className="font-bold font-headline text-lg">Literary Emporium</span>
+                <span className="font-bold font-headline text-lg">Kavithedal</span>
               </Link>
               <div className="flex flex-col space-y-3">
                 {[...navLinks, ...authLinks].map((link) => (
@@ -92,5 +92,3 @@ export function Header() {
     </header>
   );
 }
-
-    

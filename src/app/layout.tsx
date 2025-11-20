@@ -6,7 +6,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
-  title: 'Literary Emporium',
+  title: 'Kavithedal',
   description: 'Your one-stop shop for literary adventures.',
 };
 
@@ -38,5 +38,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-    

@@ -8,7 +8,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="flex items-center mb-6 md:mb-0">
             <BookOpen className="h-8 w-8 text-primary mr-3" />
-            <span className="font-bold font-headline text-xl">Literary Emporium</span>
+            <span className="font-bold font-headline text-xl">Kavithedal</span>
           </div>
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-6 md:mb-0">
             <Link href="/" className="hover:text-primary transition-colors">Home</Link>
@@ -32,11 +32,9 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-border text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Literary Emporium. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Kavithedal. All rights reserved.</p>
         </div>
       </div>
     </footer>
   );
 }
-
-    

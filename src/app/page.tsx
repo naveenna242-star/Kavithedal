@@ -64,7 +64,7 @@ export default function Home() {
         )}
          <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-center p-4">
           <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight drop-shadow-md">
-            Literary Emporium
+            Kavithedal
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl">
             Discover your next favorite book. Explore our vast collection of literary treasures.

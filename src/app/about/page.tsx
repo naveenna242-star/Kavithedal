@@ -7,7 +7,7 @@ export default function AboutPage() {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-12">
-        <h1 className="font-headline text-4xl md:text-5xl font-bold">About Literary Emporium</h1>
+        <h1 className="font-headline text-4xl md:text-5xl font-bold">About Kavithedal</h1>
         <p className="mt-2 text-lg text-muted-foreground">Fueling imaginations since 2024.</p>
       </div>
 
@@ -26,7 +26,7 @@ export default function AboutPage() {
         
         <div className="prose prose-lg max-w-none text-foreground/80 space-y-6">
           <p>
-            Welcome to Literary Emporium, your curated corner for the world's most captivating books.
+            Welcome to Kavithedal, your curated corner for the world's most captivating books.
             Founded on the belief that a good book is a gateway to a thousand different lives, we are
             passionate about connecting readers with stories that inspire, challenge, and entertain.
           </p>
@@ -40,7 +40,7 @@ export default function AboutPage() {
             "A reader lives a thousand lives before he dies... The man who never reads lives only one." - George R.R. Martin
           </blockquote>
           <p>
-            At Literary Emporium, we are more than just a bookstore; we are a community. We believe in the
+            At Kavithedal, we are more than just a bookstore; we are a community. We believe in the
             power of stories to bring people together and foster a love of reading that lasts a lifetime.
             Thank you for being a part of our story. We can't wait to help you find yours.
           </p>
@@ -49,5 +49,3 @@ export default function AboutPage() {
     </div>
   );
 }
-
-    
