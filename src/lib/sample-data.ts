@@ -1,5 +1,5 @@
 
-import { Book, Category, CartItem } from '@/lib/types';
+import { Book, Category, CartItem, Review } from '@/lib/types';
 
 export const sampleCategories: Category[] = [
   { id: '1', name: 'Classic Literature', imageUrl: 'https://picsum.photos/seed/cat1/400/600' },
@@ -180,5 +180,44 @@ export const sampleCartItems: CartItem[] = [
         id: 'ci3',
         book: sampleBooks.find(b => b.id === '7')!,
         quantity: 3
+    }
+];
+
+export const sampleReviews: Review[] = [
+    {
+        id: 'r1',
+        bookId: '1',
+        reviewer: 'Alice',
+        avatarUrl: 'https://picsum.photos/seed/user1/40/40',
+        rating: 5,
+        comment: 'An absolute masterpiece. The prose is beautiful, and the characters are unforgettable. A must-read for any lover of literature.',
+        date: '2024-05-20'
+    },
+    {
+        id: 'r2',
+        bookId: '1',
+        reviewer: 'Bob',
+        avatarUrl: 'https://picsum.photos/seed/user2/40/40',
+        rating: 4,
+        comment: 'A poignant look at the American Dream. The symbolism is rich, though the pacing can be slow at times. Still, a classic for a reason.',
+        date: '2024-05-18'
+    },
+    {
+        id: 'r3',
+        bookId: '2',
+        reviewer: 'Charlie',
+        avatarUrl: 'https://picsum.photos/seed/user3/40/40',
+        rating: 5,
+        comment: 'Chillingly relevant. Orwell\'s vision of the future is a stark warning that everyone should heed. This book has stayed with me for years.',
+        date: '2024-04-10'
+    },
+     {
+        id: 'r4',
+        bookId: '1',
+        reviewer: 'Diana',
+        avatarUrl: 'https://picsum.photos/seed/user4/40/40',
+        rating: 3,
+        comment: 'I found it a bit overrated. The characters felt distant and hard to connect with. Beautiful writing, but the story left me cold.',
+        date: '2024-05-15'
     }
 ];

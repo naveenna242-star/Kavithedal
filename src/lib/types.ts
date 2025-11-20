@@ -27,4 +27,13 @@ export type CartItem = {
     book: Book;
     quantity: number;
 };
-    
+
+export type Review = {
+    id: string;
+    bookId: string;
+    reviewer: string;
+    avatarUrl: string;
+    rating: number;
+    comment: string;
+    date: string;
+};

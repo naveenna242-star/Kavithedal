@@ -2,25 +2,33 @@
 
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
-import { sampleBooks } from '@/lib/sample-data';
-import type { Book } from '@/lib/types';
+import { sampleBooks, sampleReviews } from '@/lib/sample-data';
+import type { Book, Review } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { ShoppingCart, Star, BookOpen } from 'lucide-react';
+import { ShoppingCart, Star, BookOpen, Send } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { BookCard } from '@/components/book-card';
 import Link from 'next/link';
+import { Card, CardContent } from '@/components/ui/card';
+import { Textarea } from '@/components/ui/textarea';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useState } from 'react';
 
 export default function BookDetailPage() {
   const params = useParams();
   const { id } = params;
   const { toast } = useToast();
+  const [rating, setRating] = useState(0);
 
   const book: Book | undefined = sampleBooks.find((b) => b.id === id);
 
   const relatedBooks = book
     ? sampleBooks.filter((b) => b.categoryId === book.categoryId && b.id !== book.id).slice(0, 5)
     : [];
+    
+  const reviews = sampleReviews.filter(r => r.bookId === id);
+  const averageRating = reviews.length > 0 ? reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length : 0;
 
   const handleAddToCart = () => {
     if (!book) return;
@@ -28,6 +36,14 @@ export default function BookDetailPage() {
     toast({
       title: 'Added to Cart',
       description: `${book.title} has been added to your cart.`,
+    });
+  };
+  
+  const handleReviewSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast({
+      title: 'Review Submitted',
+      description: 'Thank you for your feedback!',
     });
   };
 
@@ -66,10 +82,10 @@ export default function BookDetailPage() {
           <div className="flex items-center mt-4 space-x-2">
             <div className="flex items-center">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className={`h-5 w-5 ${i < 4 ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} />
+                <Star key={i} className={`h-5 w-5 ${i < Math.round(averageRating) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} />
               ))}
             </div>
-            <span className="text-sm text-muted-foreground">(123 reviews)</span>
+            <span className="text-sm text-muted-foreground">({reviews.length} reviews)</span>
           </div>
 
           <p className="mt-6 text-3xl font-bold text-primary">${book.price.toFixed(2)}</p>
@@ -88,6 +104,70 @@ export default function BookDetailPage() {
         </div>
       </div>
       
+      {/* Reviews Section */}
+      <div className="mt-16 md:mt-24">
+        <h2 className="font-headline text-3xl font-bold text-center mb-10">Customer Reviews</h2>
+        <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+           <div className="space-y-6">
+             <h3 className="font-headline text-2xl font-bold">What others are saying</h3>
+             {reviews.length > 0 ? (
+                reviews.map(review => (
+                    <Card key={review.id}>
+                        <CardContent className="p-6">
+                             <div className="flex items-start space-x-4">
+                                <Avatar>
+                                    <AvatarImage src={review.avatarUrl} alt={review.reviewer} />
+                                    <AvatarFallback>{review.reviewer.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                                <div className="flex-1">
+                                    <div className="flex justify-between items-center">
+                                        <p className="font-semibold">{review.reviewer}</p>
+                                        <div className="flex items-center">
+                                             {[...Array(5)].map((_, i) => (
+                                                <Star key={i} className={`h-4 w-4 ${i < review.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} />
+                                             ))}
+                                        </div>
+                                    </div>
+                                     <p className="text-sm text-muted-foreground mt-2">{review.comment}</p>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+                ))
+             ) : (
+                <p className="text-muted-foreground">No reviews for this book yet. Be the first!</p>
+             )}
+           </div>
+           <div>
+            <h3 className="font-headline text-2xl font-bold mb-6">Write a review</h3>
+            <Card>
+                <CardContent className="p-6">
+                    <form onSubmit={handleReviewSubmit} className="space-y-4">
+                        <div>
+                            <label className="font-medium mb-2 block">Your Rating</label>
+                            <div className="flex items-center space-x-1">
+                                {[...Array(5)].map((_, i) => (
+                                    <button key={i} type="button" onClick={() => setRating(i + 1)}>
+                                        <Star className={`h-6 w-6 transition-colors ${i < rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300 hover:text-yellow-300'}`} />
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                         <div>
+                            <label htmlFor="comment" className="font-medium mb-2 block">Your Review</label>
+                            <Textarea id="comment" placeholder="Share your thoughts about the book..." required />
+                        </div>
+                        <Button type="submit" className="w-full">
+                            <Send className="mr-2 h-4 w-4"/>
+                            Submit Review
+                        </Button>
+                    </form>
+                </CardContent>
+            </Card>
+           </div>
+        </div>
+      </div>
+
       <div className="mt-16 md:mt-24">
         <h2 className="font-headline text-3xl font-bold text-center mb-10">Related Books</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
