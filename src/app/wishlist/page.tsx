@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -28,7 +29,7 @@ export default function WishlistPage() {
         <h1 className="font-headline text-4xl md:text-5xl font-bold">My Wishlist</h1>
         <p className="mt-2 text-lg text-muted-foreground">Your collection of future reads.</p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
         {wishlistItems.map((book) => (
           <BookCard key={book.id} book={book} />
         ))}

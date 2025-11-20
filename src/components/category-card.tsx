@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -11,7 +12,7 @@ interface CategoryCardProps {
 
 export function CategoryCard({ category }: CategoryCardProps) {
   return (
-    <Card className="group book-card overflow-hidden rounded-lg">
+    <Card className="group book-card overflow-hidden rounded-lg h-full">
       <Link href={`/books?category=${category.id}`} className="flex flex-col h-full">
         <div className="relative aspect-[2/3] w-full bg-muted overflow-hidden">
           {category.imageUrl && (

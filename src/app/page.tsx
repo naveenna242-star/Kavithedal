@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -65,7 +66,7 @@ export default function Home() {
         className="w-full transition-colors duration-1000 overflow-hidden bg-secondary/50"
       >
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-8 items-center min-h-[70vh] py-12 md:py-0">
+          <div className="grid md:grid-cols-2 gap-8 items-center min-h-[60vh] md:min-h-[70vh] py-16 md:py-0">
             <div className="text-center md:text-left">
               <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-foreground">
                 Featured Books
@@ -122,12 +123,12 @@ export default function Home() {
       </section>
 
       {/* Categories Section */}
-      <section className="py-12 md:py-20 bg-background">
+      <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
             Shop by Category
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8">
             {featuredCategories.map((category) => (
               <CategoryCard key={category.id} category={category} />
             ))}
@@ -141,21 +142,21 @@ export default function Home() {
       </section>
 
       {/* Featured Books Section */}
-      <section className="py-12 md:py-20 bg-secondary/50">
+      <section className="py-16 md:py-24 bg-secondary/50">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
             Our Bestsellers
           </h2>
           {isLoadingBooks ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
               {[...Array(10)].map((_, i) => (
-                <div key={i} className="flex justify-center items-center h-96">
+                <div key={i} className="flex justify-center items-center h-full">
                   <BookLoader />
                 </div>
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
               {featuredBooks.map((book) => (
                 <BookCard key={book.id} book={book} />
               ))}

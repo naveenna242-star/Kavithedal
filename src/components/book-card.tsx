@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -33,7 +34,7 @@ export function BookCard({ book }: BookCardProps) {
 
 
   return (
-    <Card className="group book-card overflow-hidden rounded-lg">
+    <Card className="group book-card overflow-hidden rounded-lg h-full">
       <Link href={`/books/${book.id}`} className="flex flex-col h-full">
         <div className="relative aspect-[2/3] w-full bg-muted overflow-hidden">
           {book.imageUrl && (
@@ -51,7 +52,7 @@ export function BookCard({ book }: BookCardProps) {
              </Button>
         </div>
         <CardContent className="p-4 flex-grow flex flex-col">
-          <h3 className="font-headline text-lg leading-tight font-semibold flex-grow">{book.title}</h3>
+          <h3 className="font-headline text-base md:text-lg leading-tight font-semibold flex-grow">{book.title}</h3>
           <p className="text-sm text-muted-foreground mt-1">{book.author}</p>
           <div className="flex justify-between items-end mt-4">
              <p className="text-lg font-bold text-primary">${book.price.toFixed(2)}</p>
