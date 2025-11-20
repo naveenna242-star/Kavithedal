@@ -4,11 +4,11 @@
 
 @layer base {
   :root {
-    --background: 340 40% 98%;
+    --background: 240 100% 99%;
     --foreground: 222.2 84% 4.9%;
-    --card: 340 40% 98%;
+    --card: 240 100% 99%;
     --card-foreground: 222.2 84% 4.9%;
-    --popover: 340 40% 98%;
+    --popover: 240 100% 99%;
     --popover-foreground: 222.2 84% 4.9%;
     --primary: 222.2 47.4% 11.2%; /* Black for buttons/text */
     --primary-foreground: 0 0% 100%;
