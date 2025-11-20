@@ -14,11 +14,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useState } from 'react';
+import { useCart } from '@/context/cart-context';
 
 export default function BookDetailPage() {
   const params = useParams();
   const { id } = params;
   const { toast } = useToast();
+  const { addToCart } = useCart();
   const [rating, setRating] = useState(0);
 
   const book: Book | undefined = sampleBooks.find((b) => b.id === id);
@@ -32,11 +34,7 @@ export default function BookDetailPage() {
 
   const handleAddToCart = () => {
     if (!book) return;
-    console.log(`Add ${book.title} to cart`);
-    toast({
-      title: 'Added to Cart',
-      description: `${book.title} has been added to your cart.`,
-    });
+    addToCart(book);
   };
   
   const handleReviewSubmit = (e: React.FormEvent) => {

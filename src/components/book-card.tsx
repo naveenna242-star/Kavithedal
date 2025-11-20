@@ -5,25 +5,20 @@ import Link from 'next/link';
 import type { Book } from '@/lib/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { useToast } from '@/hooks/use-toast';
 import { ShoppingCart } from 'lucide-react';
+import { useCart } from '@/context/cart-context';
 
 interface BookCardProps {
   book: Book;
 }
 
 export function BookCard({ book }: BookCardProps) {
-  const { toast } = useToast();
+  const { addToCart } = useCart();
 
   const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
-    // Add to cart logic will go here
-    console.log(`Add ${book.title} to cart`);
-    toast({
-      title: 'Added to Cart',
-      description: `${book.title} has been added to your cart.`,
-    });
+    addToCart(book);
   };
 
   return (

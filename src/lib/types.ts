@@ -23,7 +23,7 @@ export type SlideshowImage = {
 };
 
 export type CartItem = {
-    id: string;
+    id: string; // This will be the book's id
     book: Book;
     quantity: number;
 };

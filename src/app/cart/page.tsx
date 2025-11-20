@@ -1,44 +1,19 @@
 'use client';
 
-import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { sampleCartItems } from '@/lib/sample-data';
-import type { CartItem } from '@/lib/types';
 import { X, Plus, Minus, ShoppingCart, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { useToast } from '@/hooks/use-toast';
+import { useCart } from '@/context/cart-context';
 
 export default function CartPage() {
-  const [cartItems, setCartItems] = useState<CartItem[]>(sampleCartItems);
-  const { toast } = useToast();
+  const { cartItems, updateQuantity, removeFromCart, cartTotal } = useCart();
 
-  const handleQuantityChange = (id: string, newQuantity: number) => {
-    if (newQuantity < 1) return;
-    setCartItems(
-      cartItems.map((item) =>
-        item.id === id ? { ...item, quantity: newQuantity } : item
-      )
-    );
-  };
-
-  const handleRemoveItem = (id: string) => {
-    setCartItems(cartItems.filter((item) => item.id !== id));
-    toast({
-      title: 'Item removed',
-      description: 'The item has been removed from your cart.',
-    });
-  };
-
-  const subtotal = cartItems.reduce(
-    (acc, item) => acc + item.book.price * item.quantity,
-    0
-  );
-  const shipping = 5.00;
-  const total = subtotal + shipping;
+  const shipping = cartItems.length > 0 ? 5.00 : 0;
+  const total = cartTotal + shipping;
 
   if (cartItems.length === 0) {
     return (
@@ -80,21 +55,22 @@ export default function CartPage() {
                       <p className="text-sm font-medium mt-1">${item.book.price.toFixed(2)}</p>
                     </div>
                     <div className="flex items-center gap-2 mx-4">
-                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(item.id, item.quantity - 1)}>
+                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
                          <Minus className="h-4 w-4" />
                        </Button>
                        <Input
                          type="number"
                          value={item.quantity}
-                         onChange={(e) => handleQuantityChange(item.id, parseInt(e.target.value, 10))}
+                         onChange={(e) => updateQuantity(item.id, parseInt(e.target.value, 10))}
                          className="h-8 w-14 text-center"
+                         min="1"
                        />
-                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(item.id, item.quantity + 1)}>
+                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
                          <Plus className="h-4 w-4" />
                        </Button>
                     </div>
                     <p className="font-semibold w-20 text-right">${(item.book.price * item.quantity).toFixed(2)}</p>
-                    <Button variant="ghost" size="icon" className="ml-2 text-muted-foreground hover:text-destructive" onClick={() => handleRemoveItem(item.id)}>
+                    <Button variant="ghost" size="icon" className="ml-2 text-muted-foreground hover:text-destructive" onClick={() => removeFromCart(item.id)}>
                       <X className="h-5 w-5" />
                     </Button>
                   </div>
@@ -112,7 +88,7 @@ export default function CartPage() {
              <CardContent className="space-y-4">
                <div className="flex justify-between">
                  <span>Subtotal</span>
-                 <span className="font-medium">${subtotal.toFixed(2)}</span>
+                 <span className="font-medium">${cartTotal.toFixed(2)}</span>
                </div>
                <div className="flex justify-between">
                  <span>Shipping</span>

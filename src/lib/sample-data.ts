@@ -167,17 +167,17 @@ export const sampleBooks: Book[] = [
 
 export const sampleCartItems: CartItem[] = [
     {
-        id: 'ci1',
+        id: '1',
         book: sampleBooks.find(b => b.id === '1')!,
         quantity: 2
     },
     {
-        id: 'ci2',
+        id: '5',
         book: sampleBooks.find(b => b.id === '5')!,
         quantity: 1
     },
     {
-        id: 'ci3',
+        id: '7',
         book: sampleBooks.find(b => b.id === '7')!,
         quantity: 3
     }

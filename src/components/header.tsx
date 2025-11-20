@@ -22,6 +22,8 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { Input } from './ui/input';
+import { useCart } from '@/context/cart-context';
+import { Badge } from './ui/badge';
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
@@ -34,6 +36,7 @@ const navLinks = [
 
 export function Header() {
   const pathname = usePathname();
+  const { cartCount } = useCart();
 
   const NavLink = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
     <Link
@@ -103,9 +106,12 @@ export function Header() {
             </span>
           </div>
 
-          <Button asChild variant="ghost" size="icon">
+          <Button asChild variant="ghost" size="icon" className="relative">
             <Link href="/cart">
               <ShoppingCart className="h-6 w-6" />
+              {cartCount > 0 && (
+                <Badge variant="destructive" className="absolute -top-2 -right-2 h-6 w-6 justify-center rounded-full p-0">{cartCount}</Badge>
+              )}
               <span className="sr-only">Cart</span>
             </Link>
           </Button>
