@@ -44,3 +44,12 @@ export type Notification = {
     date: Date;
     read: boolean;
 };
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  signupDate: string;
+  lastLogin: string;
+  isAdmin: boolean;
+};

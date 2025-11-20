@@ -1,5 +1,5 @@
 
-import { Book, Category, CartItem, Review } from '@/lib/types';
+import { Book, Category, CartItem, Review, User } from '@/lib/types';
 
 export const sampleCategories: Category[] = [
   { id: '1', name: 'Classic Literature', imageUrl: 'https://picsum.photos/seed/cat1/400/600' },
@@ -220,4 +220,47 @@ export const sampleReviews: Review[] = [
         comment: 'I found it a bit overrated. The characters felt distant and hard to connect with. Beautiful writing, but the story left me cold.',
         date: '2024-05-15'
     }
+];
+
+export const sampleUsers: User[] = [
+  {
+    id: 'usr1',
+    name: 'Alice Johnson',
+    email: 'alice.j@example.com',
+    signupDate: '2024-01-15T10:30:00Z',
+    lastLogin: '2024-07-20T15:00:00Z',
+    isAdmin: false,
+  },
+  {
+    id: 'usr2',
+    name: 'Bob Smith',
+    email: 'bob.smith@example.com',
+    signupDate: '2024-02-20T08:00:00Z',
+    lastLogin: '2024-07-19T11:45:00Z',
+    isAdmin: false,
+  },
+  {
+    id: 'usr3',
+    name: 'Charlie Brown',
+    email: 'charlie@example.com',
+    signupDate: '2024-03-10T12:00:00Z',
+    lastLogin: '2024-07-21T09:10:00Z',
+    isAdmin: false,
+  },
+  {
+    id: 'usr4',
+    name: 'Diana Prince',
+    email: 'diana.p@example.com',
+    signupDate: '2024-05-01T18:20:00Z',
+    lastLogin: '2024-07-21T18:30:00Z',
+    isAdmin: false,
+  },
+  {
+    id: 'usr5',
+    name: 'Admin User',
+    email: 'root@kavithedal.com',
+    signupDate: '2024-01-01T00:00:00Z',
+    lastLogin: '2024-07-22T00:00:00Z',
+    isAdmin: true,
+  },
 ];

@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -17,6 +18,7 @@ import {
   Heart,
   Bell,
   X,
+  Users,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -38,7 +40,8 @@ const navLinks = [
   { href: '/books', label: 'Books', icon: Library },
   { href: '/categories', label: 'Categories', icon: LayoutGrid },
   { href: '/about', label: 'About', icon: Info },
-  { href: '/admin', label: 'Admin', icon: Shield, adminOnly: true },
+  { href: '/admin', label: 'Dashboard', icon: Shield, adminOnly: true },
+  { href: '/admin/users', label: 'Users', icon: Users, adminOnly: true },
 ];
 
 export function Header() {
@@ -48,6 +51,9 @@ export function Header() {
   const { wishlistCount } = useWishlist();
   const { notifications, markAsRead, unreadCount } = useNotifications();
   const [searchQuery, setSearchQuery] = useState('');
+  
+  // In a real app, this would come from an auth hook
+  const isAdmin = pathname.startsWith('/admin');
 
   const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -81,7 +87,7 @@ export function Header() {
         
         <nav className="hidden items-center space-x-8 text-base font-medium flex-1 justify-center md:flex">
           {navLinks.map((link) => (
-             !link.adminOnly && (
+             (!link.adminOnly || isAdmin) && (
                 <NavLink key={link.href} href={link.href}>
                   {link.label}
                 </NavLink>
@@ -189,7 +195,7 @@ export function Header() {
               </Link>
               <div className="flex flex-col space-y-3">
                 {navLinks.map((link) => (
-                   !link.adminOnly && (
+                   (!link.adminOnly || isAdmin) && (
                     <Link
                       key={link.href}
                       href={link.href}
