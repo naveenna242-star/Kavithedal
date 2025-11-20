@@ -108,6 +108,12 @@
     transform: translateZ(-1px);
     border-radius: 0 4px 4px 0;
   }
+
+  .animated-gradient {
+    background: linear-gradient(-45deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--secondary)), hsl(var(--background)));
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
+  }
 }
 
 @keyframes book-spin {
@@ -125,5 +131,17 @@
   }
   80%, 100% {
     transform: rotateY(-180deg);
+  }
+}
+
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }
