@@ -50,7 +50,7 @@ export default function Home() {
             </div>
             <div className="relative h-96 flex items-center justify-center">
               <Carousel 
-                className="w-full max-w-xs"
+                className="w-full max-w-[15rem]"
                 plugins={[
                   Autoplay({
                     delay: 2000,
