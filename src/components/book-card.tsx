@@ -33,19 +33,19 @@ export function BookCard({ book }: BookCardProps) {
 
 
   return (
-    <Card className="group overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1">
+    <Card className="group book-card overflow-hidden rounded-lg">
       <Link href={`/books/${book.id}`} className="flex flex-col h-full">
-        <div className="relative aspect-[2/3] w-full bg-muted">
+        <div className="relative aspect-[2/3] w-full bg-muted overflow-hidden">
           {book.imageUrl && (
             <Image
               src={book.imageUrl}
               alt={`Cover of ${book.title}`}
               fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
+              className="object-cover image-zoom"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             />
           )}
-           <Button variant="ghost" size="icon" onClick={handleWishlistToggle} className="absolute top-2 right-2 bg-background/50 backdrop-blur-sm hover:bg-background/70 rounded-full">
+           <Button variant="ghost" size="icon" onClick={handleWishlistToggle} className="absolute top-2 right-2 bg-background/50 backdrop-blur-sm hover:bg-background/70 rounded-full magnetic-effect">
                 <Heart className={cn("h-5 w-5 text-white transition-colors", isInWishlist && 'fill-red-500 text-red-500')} />
                 <span className="sr-only">Toggle Wishlist</span>
              </Button>
@@ -55,7 +55,7 @@ export function BookCard({ book }: BookCardProps) {
           <p className="text-sm text-muted-foreground mt-1">{book.author}</p>
           <div className="flex justify-between items-end mt-4">
              <p className="text-lg font-bold text-primary">${book.price.toFixed(2)}</p>
-             <Button variant="outline" size="icon" onClick={handleAddToCart}>
+             <Button variant="outline" size="icon" onClick={handleAddToCart} className="magnetic-effect">
                 <ShoppingCart className="h-4 w-4" />
                 <span className="sr-only">Add to Cart</span>
              </Button>

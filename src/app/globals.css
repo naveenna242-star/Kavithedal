@@ -114,6 +114,56 @@
     background-size: 400% 400%;
     animation: gradient-animation 15s ease infinite;
   }
+
+  /* 3D Lift and Soft Float */
+  .book-card {
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+    transform-style: preserve-3d;
+  }
+  .book-card:hover {
+    transform: translateY(-8px) translateZ(20px) rotateX(5deg);
+    box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Image Zoom */
+  .image-zoom {
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .group:hover .image-zoom {
+    transform: scale(1.1);
+  }
+
+  /* Border Reveal */
+  .animated-link {
+    position: relative;
+    padding-bottom: 4px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .animated-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: hsl(var(--primary));
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s cubic-bezier(0.86, 0, 0.07, 1);
+  }
+  .animated-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+
+  /* Magnetic Hover */
+  .magnetic-effect {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .magnetic-effect:hover {
+    transform: scale(1.15);
+  }
 }
 
 @keyframes book-spin {

@@ -66,7 +66,7 @@ export function Header() {
     <Link
       href={href}
       className={cn(
-        'transition-colors hover:text-primary',
+        'animated-link',
         pathname === href ? 'text-primary font-semibold' : 'text-foreground/80',
         className
       )}
@@ -112,7 +112,7 @@ export function Header() {
             </span>
           </form>
 
-          <Button asChild variant="ghost" size="icon" className="relative">
+          <Button asChild variant="ghost" size="icon" className="relative magnetic-effect">
             <Link href="/wishlist">
               <Heart className="h-5 w-5" />
               {wishlistCount > 0 && (
@@ -124,7 +124,7 @@ export function Header() {
           
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="ghost" size="icon" className="relative">
+              <Button variant="ghost" size="icon" className="relative magnetic-effect">
                 <Bell className="h-5 w-5" />
                 {unreadCount > 0 && (
                   <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">{unreadCount}</Badge>
@@ -167,7 +167,7 @@ export function Header() {
           </Popover>
 
 
-          <Button asChild variant="ghost" size="icon" className="relative">
+          <Button asChild variant="ghost" size="icon" className="relative magnetic-effect">
             <Link href="/cart">
               <ShoppingCart className="h-5 w-5" />
               {cartCount > 0 && (
@@ -179,7 +179,7 @@ export function Header() {
           
            <Separator orientation="vertical" className="h-6 mx-2 hidden sm:block" />
 
-           <Button asChild variant="ghost" size="icon">
+           <Button asChild variant="ghost" size="icon" className="magnetic-effect">
             <Link href="/login">
               <User className="h-5 w-5" />
               <span className="sr-only">User Profile</span>
@@ -188,7 +188,7 @@ export function Header() {
 
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden hover:bg-muted">
+              <Button variant="ghost" size="icon" className="md:hidden hover:bg-muted magnetic-effect">
                 <Menu />
                 <span className="sr-only">Toggle Menu</span>
               </Button>

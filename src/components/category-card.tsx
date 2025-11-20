@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Category } from '@/lib/types';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 
 interface CategoryCardProps {
   category: Category;
@@ -11,15 +11,15 @@ interface CategoryCardProps {
 
 export function CategoryCard({ category }: CategoryCardProps) {
   return (
-    <Card className="group overflow-hidden rounded-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1">
+    <Card className="group book-card overflow-hidden rounded-lg">
       <Link href={`/books?category=${category.id}`} className="flex flex-col h-full">
-        <div className="relative aspect-[2/3] w-full bg-muted">
+        <div className="relative aspect-[2/3] w-full bg-muted overflow-hidden">
           {category.imageUrl && (
             <Image
               src={category.imageUrl}
               alt={`Image for ${category.name}`}
               fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
+              className="object-cover image-zoom"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             />
           )}

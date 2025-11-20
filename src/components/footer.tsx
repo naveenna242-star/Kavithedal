@@ -11,21 +11,21 @@ export function Footer() {
             <span className="font-bold font-headline text-xl">Kavithedal</span>
           </div>
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-6 md:mb-0">
-            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-            <Link href="/books" className="hover:text-primary transition-colors">Books</Link>
-            <Link href="/categories" className="hover:text-primary transition-colors">Categories</Link>
-            <Link href="/about" className="hover:text-primary transition-colors">About</Link>
+            <Link href="/" className="animated-link">Home</Link>
+            <Link href="/books" className="animated-link">Books</Link>
+            <Link href="/categories" className="animated-link">Categories</Link>
+            <Link href="/about" className="animated-link">About</Link>
           </nav>
           <div className="flex space-x-4">
-            <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors">
+            <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors magnetic-effect">
               <Twitter className="h-6 w-6" />
               <span className="sr-only">Twitter</span>
             </Link>
-            <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors">
+            <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors magnetic-effect">
               <Facebook className="h-6 w-6" />
               <span className="sr-only">Facebook</span>
             </Link>
-            <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors">
+            <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors magnetic-effect">
               <Instagram className="h-6 w-6" />
               <span className="sr-only">Instagram</span>
             </Link>
