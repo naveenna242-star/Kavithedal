@@ -60,6 +60,8 @@ export default function SignUpPage() {
             id: user.uid,
             name: name,
             email: user.email,
+            phoneNumber: '',
+            address: '',
             isAdmin: false,
             signupDate: now,
             lastLogin: now,

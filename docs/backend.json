@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Book": {
@@ -83,6 +84,14 @@
           "type": "string",
           "description": "The email address of the user.",
           "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The user's phone number."
+        },
+        "address": {
+          "type": "string",
+          "description": "The user's physical address."
         },
         "isAdmin": {
           "type": "boolean",

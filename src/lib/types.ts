@@ -1,3 +1,4 @@
+
 export type Book = {
   id: string;
   title: string;
@@ -49,6 +50,8 @@ export type User = {
   id: string;
   name: string;
   email: string | null;
+  phoneNumber?: string;
+  address?: string;
   signupDate: string;
   lastLogin: string;
   isAdmin: boolean;
