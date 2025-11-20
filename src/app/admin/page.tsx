@@ -77,12 +77,12 @@ export default function AdminPage() {
   }
   
   if (isUserLoading || !isAdmin) {
-    return <div className="container mx-auto px-4 py-12 text-center">Loading...</div>;
+    return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
   }
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="text-center mb-10">
+    <div className="container mx-auto px-4 py-12 md:py-20">
+      <div className="text-center mb-12">
         <h1 className="font-headline text-4xl md:text-5xl font-bold">Admin Dashboard</h1>
         <p className="mt-2 text-lg text-muted-foreground">Manage the book catalog.</p>
       </div>

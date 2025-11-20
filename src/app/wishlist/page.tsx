@@ -11,7 +11,7 @@ export default function WishlistPage() {
 
   if (wishlistItems.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-12 text-center">
+      <div className="container mx-auto px-4 py-12 md:py-20 text-center">
         <Heart className="mx-auto h-16 w-16 text-muted-foreground" />
         <h1 className="mt-6 font-headline text-3xl font-bold">Your wishlist is empty</h1>
         <p className="mt-2 text-lg text-muted-foreground">Add some books to your wishlist to see them here.</p>
@@ -23,8 +23,8 @@ export default function WishlistPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="text-center mb-10">
+    <div className="container mx-auto px-4 py-12 md:py-20">
+      <div className="text-center mb-12">
         <h1 className="font-headline text-4xl md:text-5xl font-bold">My Wishlist</h1>
         <p className="mt-2 text-lg text-muted-foreground">Your collection of future reads.</p>
       </div>

@@ -66,8 +66,8 @@ export function Header() {
     <Link
       href={href}
       className={cn(
-        'transition-colors hover:text-accent',
-        pathname === href ? 'text-accent font-semibold' : 'text-foreground/80',
+        'transition-colors hover:text-primary',
+        pathname === href ? 'text-primary font-semibold' : 'text-foreground/80',
         className
       )}
     >
@@ -77,26 +77,29 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center">
-        <Link href="/" className="mr-6 flex items-center space-x-2">
-          <BookOpen className="h-8 w-8 text-accent" />
-          <span className="font-bold font-headline text-2xl hidden sm:inline-block">
-            Kavithedal
-          </span>
-        </Link>
-        
-        <nav className="hidden items-center space-x-8 text-base font-medium flex-1 justify-center md:flex">
-          {navLinks.map((link) => (
-             (!link.adminOnly || isAdmin) && (
-                <NavLink key={link.href} href={link.href}>
-                  {link.label}
-                </NavLink>
-              )
-          ))}
-        </nav>
+      <div className="container flex h-20 items-center justify-between">
+        <div className="flex items-center gap-6">
+          <Link href="/" className="flex items-center space-x-2">
+            <BookOpen className="h-8 w-8 text-primary" />
+            <span className="font-bold font-headline text-2xl hidden sm:inline-block">
+              Kavithedal
+            </span>
+          </Link>
+          
+          <nav className="hidden items-center space-x-6 text-base font-medium md:flex">
+            {navLinks.map((link) => (
+               (!link.adminOnly || isAdmin) && (
+                  <NavLink key={link.href} href={link.href}>
+                    {link.label}
+                  </NavLink>
+                )
+            ))}
+          </nav>
+        </div>
 
-        <div className="flex flex-1 items-center justify-end space-x-2 md:flex-initial">
-          <form onSubmit={handleSearchSubmit} className="relative hidden w-full max-w-sm items-center md:flex">
+
+        <div className="flex items-center justify-end space-x-2">
+          <form onSubmit={handleSearchSubmit} className="relative hidden w-full max-w-xs items-center lg:flex">
             <Input
               type="search"
               placeholder="Search..."
@@ -111,9 +114,9 @@ export function Header() {
 
           <Button asChild variant="ghost" size="icon" className="relative">
             <Link href="/wishlist">
-              <Heart className="h-6 w-6" />
+              <Heart className="h-5 w-5" />
               {wishlistCount > 0 && (
-                <Badge variant="destructive" className="absolute -top-2 -right-2 h-6 w-6 justify-center rounded-full p-0">{wishlistCount}</Badge>
+                <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">{wishlistCount}</Badge>
               )}
               <span className="sr-only">Wishlist</span>
             </Link>
@@ -122,9 +125,9 @@ export function Header() {
           <Popover>
             <PopoverTrigger asChild>
               <Button variant="ghost" size="icon" className="relative">
-                <Bell className="h-6 w-6" />
+                <Bell className="h-5 w-5" />
                 {unreadCount > 0 && (
-                  <Badge variant="destructive" className="absolute -top-2 -right-2 h-6 w-6 justify-center rounded-full p-0">{unreadCount}</Badge>
+                  <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">{unreadCount}</Badge>
                 )}
                 <span className="sr-only">Notifications</span>
               </Button>
@@ -166,17 +169,19 @@ export function Header() {
 
           <Button asChild variant="ghost" size="icon" className="relative">
             <Link href="/cart">
-              <ShoppingCart className="h-6 w-6" />
+              <ShoppingCart className="h-5 w-5" />
               {cartCount > 0 && (
-                <Badge variant="destructive" className="absolute -top-2 -right-2 h-6 w-6 justify-center rounded-full p-0">{cartCount}</Badge>
+                <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">{cartCount}</Badge>
               )}
               <span className="sr-only">Cart</span>
             </Link>
           </Button>
           
+           <Separator orientation="vertical" className="h-6 mx-2 hidden sm:block" />
+
            <Button asChild variant="ghost" size="icon">
             <Link href="/login">
-              <User className="h-6 w-6" />
+              <User className="h-5 w-5" />
               <span className="sr-only">User Profile</span>
             </Link>
           </Button>
@@ -190,7 +195,7 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="left">
               <Link href="/" className="mb-6 flex items-center space-x-2">
-                <BookOpen className="h-6 w-6 text-accent" />
+                <BookOpen className="h-6 w-6 text-primary" />
                 <span className="font-bold font-headline text-lg">Kavithedal</span>
               </Link>
               <div className="flex flex-col space-y-3">
@@ -209,6 +214,7 @@ export function Header() {
                     </Link>
                   )
                 ))}
+                 <Separator className="my-2" />
                  <Link
                       href="/cart"
                       className={cn(
@@ -218,7 +224,17 @@ export function Header() {
                     >
                       <ShoppingCart className="h-5 w-5" />
                       <span>Cart</span>
-                    </Link>
+                  </Link>
+                   <Link
+                      href="/wishlist"
+                      className={cn(
+                        'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
+                        pathname === '/wishlist' ? 'bg-muted' : 'text-foreground/70'
+                      )}
+                    >
+                      <Heart className="h-5 w-5" />
+                      <span>Wishlist</span>
+                  </Link>
               </div>
             </SheetContent>
           </Sheet>

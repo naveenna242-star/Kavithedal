@@ -5,14 +5,14 @@ export default function AboutPage() {
   const aboutImage = PlaceHolderImages.find(p => p.id === 'about-us');
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="container mx-auto px-4 py-12 md:py-20">
       <div className="text-center mb-12">
         <h1 className="font-headline text-4xl md:text-5xl font-bold">About Kavithedal</h1>
         <p className="mt-2 text-lg text-muted-foreground">Fueling imaginations since 2024.</p>
       </div>
 
       <div className="max-w-4xl mx-auto">
-        <div className="relative w-full aspect-video rounded-lg overflow-hidden shadow-lg mb-8">
+        <div className="relative w-full aspect-video rounded-lg overflow-hidden shadow-lg mb-12">
           {aboutImage && (
             <Image
               src={aboutImage.imageUrl}
@@ -36,7 +36,7 @@ export default function AboutPage() {
             each title in our collection, ensuring a high-quality selection that spans every genre, from
             sweeping fantasies to profound classic literature.
           </p>
-          <blockquote className="border-l-4 border-primary pl-4 italic text-foreground">
+          <blockquote className="border-l-4 border-primary pl-6 italic text-foreground">
             "A reader lives a thousand lives before he dies... The man who never reads lives only one." - George R.R. Martin
           </blockquote>
           <p>

@@ -65,8 +65,8 @@ export default function Home() {
         className="w-full transition-colors duration-1000 overflow-hidden bg-secondary/50"
       >
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-8 items-center min-h-[70vh]">
-            <div className="text-center md:text-left py-12">
+          <div className="grid md:grid-cols-2 gap-8 items-center min-h-[70vh] py-12 md:py-0">
+            <div className="text-center md:text-left">
               <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-foreground">
                 Featured Books
               </h1>
@@ -75,7 +75,7 @@ export default function Home() {
                 read from our curated collection of featured books.
               </p>
               <Button asChild className="mt-8" size="lg">
-                <Link href="/books">See More</Link>
+                <Link href="/books">Explore Our Collection</Link>
               </Button>
             </div>
             <div className="relative h-96 flex items-center justify-center">
@@ -124,7 +124,7 @@ export default function Home() {
       {/* Categories Section */}
       <section className="py-12 md:py-20 bg-background">
         <div className="container mx-auto px-4">
-          <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-10">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
             Shop by Category
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
@@ -143,7 +143,7 @@ export default function Home() {
       {/* Featured Books Section */}
       <section className="py-12 md:py-20 bg-secondary/50">
         <div className="container mx-auto px-4">
-          <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-10">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
             Our Bestsellers
           </h2>
           {isLoadingBooks ? (
@@ -162,7 +162,7 @@ export default function Home() {
             </div>
           )}
           <div className="text-center mt-12">
-            <Button asChild variant="outline">
+            <Button asChild>
               <Link href="/books">View All Books</Link>
             </Button>
           </div>

@@ -47,7 +47,7 @@ export default function BookDetailPage() {
 
   if (!book) {
     return (
-      <div className="container mx-auto px-4 py-12 text-center">
+      <div className="container mx-auto px-4 py-12 md:py-20 text-center">
         <BookOpen className="mx-auto h-16 w-16 text-muted-foreground" />
         <h1 className="mt-6 font-headline text-3xl font-bold">Book Not Found</h1>
         <p className="mt-2 text-lg text-muted-foreground">Sorry, we couldn't find the book you were looking for.</p>
@@ -59,7 +59,7 @@ export default function BookDetailPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="container mx-auto px-4 py-12 md:py-20">
       <div className="grid md:grid-cols-3 gap-8 md:gap-12">
         <div className="md:col-span-1">
           <div className="relative aspect-[2/3] w-full max-w-sm mx-auto rounded-lg shadow-2xl overflow-hidden">
@@ -104,7 +104,7 @@ export default function BookDetailPage() {
       
       {/* Reviews Section */}
       <div className="mt-16 md:mt-24">
-        <h2 className="font-headline text-3xl font-bold text-center mb-10">Customer Reviews</h2>
+        <h2 className="font-headline text-3xl font-bold text-center mb-12">Customer Reviews</h2>
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
            <div className="space-y-6">
              <h3 className="font-headline text-2xl font-bold">What others are saying</h3>
@@ -167,7 +167,7 @@ export default function BookDetailPage() {
       </div>
 
       <div className="mt-16 md:mt-24">
-        <h2 className="font-headline text-3xl font-bold text-center mb-10">Related Books</h2>
+        <h2 className="font-headline text-3xl font-bold text-center mb-12">Related Books</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
             {relatedBooks.map((relatedBook) => (
               <BookCard key={relatedBook.id} book={relatedBook} />

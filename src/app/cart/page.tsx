@@ -22,22 +22,23 @@ export default function CartPage() {
   const handleCheckout = () => {
     if (cartItems.length === 0) return;
     
-    // Simulate order placement
-    addNotification('Your order has been confirmed!');
+    // In a real app, this is where you'd trigger payment processing.
+    // For this demo, we'll just show notifications and clear the cart.
     clearCart();
+    addNotification('Your order has been confirmed!');
 
     toast({
       title: 'Order Placed!',
       description: 'Thank you for your purchase. Your books are on their way!',
     });
 
-    // In a real app, you would redirect to an order confirmation page
-    // For now, we stay on the cart page which will now show the empty state.
+    // In a real app, you would redirect to an order confirmation page.
+    // router.push('/order-confirmation/some-order-id');
   };
 
   if (cartItems.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-12 text-center">
+      <div className="container mx-auto px-4 py-12 md:py-20 text-center">
         <ShoppingCart className="mx-auto h-16 w-16 text-muted-foreground" />
         <h1 className="mt-6 font-headline text-3xl font-bold">Your cart is empty</h1>
         <p className="mt-2 text-lg text-muted-foreground">Looks like you haven't added anything to your cart yet.</p>
@@ -49,19 +50,19 @@ export default function CartPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="text-center mb-10">
+    <div className="container mx-auto px-4 py-12 md:py-20">
+      <div className="text-center mb-12">
         <h1 className="font-headline text-4xl md:text-5xl font-bold">Shopping Cart</h1>
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-8">
+      <div className="grid lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2">
           <Card>
             <CardContent className="p-0">
               <div className="divide-y divide-border">
                 {cartItems.map((item) => (
-                  <div key={item.id} className="flex items-center p-4">
-                    <div className="relative h-24 w-16 rounded-md overflow-hidden">
+                  <div key={item.id} className="flex items-center p-6 space-x-6">
+                    <div className="relative h-24 w-16 rounded-md overflow-hidden flex-shrink-0">
                       <Image
                         src={item.book.imageUrl}
                         alt={item.book.title}
@@ -69,28 +70,28 @@ export default function CartPage() {
                         className="object-cover"
                       />
                     </div>
-                    <div className="flex-grow ml-4">
+                    <div className="flex-grow">
                       <h3 className="font-semibold">{item.book.title}</h3>
                       <p className="text-sm text-muted-foreground">{item.book.author}</p>
                       <p className="text-sm font-medium mt-1">${item.book.price.toFixed(2)}</p>
                     </div>
-                    <div className="flex items-center gap-2 mx-4">
-                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
+                    <div className="flex items-center gap-2">
+                       <Button variant="outline" size="icon" className="h-8 w-8 flex-shrink-0" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
                          <Minus className="h-4 w-4" />
                        </Button>
                        <Input
                          type="number"
                          value={item.quantity}
-                         onChange={(e) => updateQuantity(item.id, parseInt(e.target.value, 10))}
+                         onChange={(e) => updateQuantity(item.id, parseInt(e.target.value, 10) || 1)}
                          className="h-8 w-14 text-center"
                          min="1"
                        />
-                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
+                       <Button variant="outline" size="icon" className="h-8 w-8 flex-shrink-0" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
                          <Plus className="h-4 w-4" />
                        </Button>
                     </div>
-                    <p className="font-semibold w-20 text-right">${(item.book.price * item.quantity).toFixed(2)}</p>
-                    <Button variant="ghost" size="icon" className="ml-2 text-muted-foreground hover:text-destructive" onClick={() => removeFromCart(item.id)}>
+                    <p className="font-semibold w-24 text-right">${(item.book.price * item.quantity).toFixed(2)}</p>
+                    <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => removeFromCart(item.id)}>
                       <X className="h-5 w-5" />
                     </Button>
                   </div>
@@ -101,7 +102,7 @@ export default function CartPage() {
         </div>
         
         <div className="lg:col-span-1">
-           <Card>
+           <Card className="sticky top-24">
              <CardHeader>
                <CardTitle className="font-headline text-2xl">Order Summary</CardTitle>
              </CardHeader>

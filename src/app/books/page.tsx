@@ -46,7 +46,7 @@ function BooksPageContent() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative h-64 w-full bg-muted flex items-center justify-center">
+      <section className="relative h-64 md:h-80 w-full bg-muted flex items-center justify-center">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
@@ -57,14 +57,14 @@ function BooksPageContent() {
           />
         )}
         <div className="absolute inset-0 bg-black/50" />
-        <div className="relative text-center text-white z-10">
+        <div className="relative text-center text-white z-10 p-4">
           <h1 className="font-headline text-4xl md:text-5xl font-bold">Our Collection</h1>
           <p className="mt-2 text-lg text-white/80">Find your next literary adventure.</p>
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-12">
-        <div className="flex flex-col md:flex-row gap-4 mb-8 sticky top-16 bg-background/90 py-4 z-10">
+      <div className="container mx-auto px-4 py-12 md:py-16">
+        <div className="flex flex-col md:flex-row gap-4 mb-10 sticky top-[81px] bg-background/95 backdrop-blur-sm py-4 z-20">
           <div className="relative flex-grow">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input

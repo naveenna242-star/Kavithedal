@@ -27,12 +27,12 @@ export default function AdminUsersPage() {
   }, [isUserLoading, isAdmin, router]);
 
   if (isUserLoading || !isAdmin) {
-    return <div className="container mx-auto px-4 py-12 text-center">Loading...</div>;
+    return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
   }
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="text-center mb-10">
+    <div className="container mx-auto px-4 py-12 md:py-20">
+      <div className="text-center mb-12">
         <h1 className="font-headline text-4xl md:text-5xl font-bold">User Management</h1>
         <p className="mt-2 text-lg text-muted-foreground">View and manage user accounts.</p>
       </div>
