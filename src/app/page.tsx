@@ -4,6 +4,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Autoplay from 'embla-carousel-autoplay';
+import { useRef } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { BookCard } from '@/components/book-card';
@@ -60,6 +61,10 @@ export default function Home() {
 
   const featuredBooks = books?.slice(0, 10) || [];
   const featuredCategories = categories?.slice(0, 5) || [];
+  
+  const autoplayPlugin = useRef(
+    Autoplay({ delay: 2000, stopOnInteraction: true, stopOnMouseEnter: true, })
+  );
 
   return (
     <div className="flex flex-col">
@@ -86,13 +91,7 @@ export default function Home() {
                 <Carousel
                   setApi={setApi}
                   className="w-full max-w-md"
-                  plugins={[
-                    Autoplay({
-                      delay: 4000,
-                      stopOnInteraction: true,
-                      stopOnMouseEnter: true,
-                    }),
-                  ]}
+                  plugins={[autoplayPlugin.current]}
                   opts={{
                     loop: true,
                     align: 'center',
