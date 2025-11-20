@@ -39,8 +39,9 @@ export default function Home() {
 
   const handleSlideChange = useCallback((api: CarouselApi) => {
     if (api) {
-      setCurrent(api.selectedScrollSnap());
-      const currentBook = heroBooks[api.selectedScrollSnap()];
+      const selectedIndex = api.selectedScrollSnap();
+      setCurrent(selectedIndex);
+      const currentBook = heroBooks[selectedIndex];
       if (currentBook) {
         setCurrentThemeColor(currentBook.themeColor);
       }
@@ -74,7 +75,7 @@ export default function Home() {
       >
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-8 items-center min-h-[70vh]">
-            <div className="text-center md:text-left text-primary-foreground py-12">
+            <div className="text-center md:text-left py-12">
               <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-foreground">
                 Featured Books
               </h1>
@@ -82,7 +83,7 @@ export default function Home() {
                 Discover worlds of wonder and adventure. Find your next great
                 read from our curated collection of featured books.
               </p>
-              <Button asChild className="mt-8 bg-primary text-primary-foreground hover:bg-primary/90" size="lg">
+              <Button asChild className="mt-8" size="lg">
                 <Link href="/books">See More</Link>
               </Button>
             </div>
@@ -90,7 +91,7 @@ export default function Home() {
               {isLoadingBooks ? <BookLoader /> : (
                 <Carousel
                   setApi={setApi}
-                  className="w-full"
+                  className="w-full max-w-xs"
                   plugins={[
                     Autoplay({
                       delay: 4000,
@@ -105,7 +106,7 @@ export default function Home() {
                 >
                   <CarouselContent className="-ml-4">
                     {heroBooks.map((book, index) => (
-                      <CarouselItem key={book.id} className="basis-1/2 md:basis-1/3 book-slide">
+                      <CarouselItem key={book.id} className="basis-full book-slide">
                          <div
                             className={cn(
                               "transition-transform duration-500 ease-in-out book-slide-content",
