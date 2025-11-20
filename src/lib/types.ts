@@ -48,7 +48,7 @@ export type Notification = {
 export type User = {
   id: string;
   name: string;
-  email: string;
+  email: string | null;
   signupDate: string;
   lastLogin: string;
   isAdmin: boolean;

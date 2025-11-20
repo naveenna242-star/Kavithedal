@@ -75,9 +75,9 @@
           "type": "string",
           "description": "Unique identifier for the User entity."
         },
-        "username": {
+        "name": {
           "type": "string",
-          "description": "The username of the user."
+          "description": "The name of the user."
         },
         "email": {
           "type": "string",
@@ -87,13 +87,25 @@
         "isAdmin": {
           "type": "boolean",
           "description": "Indicates whether the user is an administrator."
+        },
+        "signupDate": {
+          "type": "string",
+          "description": "The date the user signed up.",
+          "format": "date-time"
+        },
+        "lastLogin": {
+          "type": "string",
+          "description": "The date the user last logged in.",
+          "format": "date-time"
         }
       },
       "required": [
         "id",
-        "username",
+        "name",
         "email",
-        "isAdmin"
+        "isAdmin",
+        "signupDate",
+        "lastLogin"
       ]
     },
     "CartItem": {

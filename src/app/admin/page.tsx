@@ -22,7 +22,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import type { Book, Category } from '@/lib/types';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { sampleBooks, sampleCategories } from '@/lib/sample-data';
+import { useCollection, useFirestore, useUser, useMemoFirebase } from '@/firebase';
+import { collection, addDoc } from 'firebase/firestore';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
@@ -36,19 +37,33 @@ const formSchema = z.object({
 export default function AdminPage() {
   const { toast } = useToast();
   const router = useRouter();
-  
-  const [books, setBooks] = useState<Book[]>(sampleBooks);
-  const [categories, setCategories] = useState<Category[]>(sampleCategories);
+  const firestore = useFirestore();
+  const { user, isUserLoading } = useUser();
+  const [isAdmin, setIsAdmin] = useState(false);
 
-  // In a real app, this would come from an auth hook
-  const isUserLoading = false;
-  const isAdmin = true;
+  const booksQuery = useMemoFirebase(() => collection(firestore, 'books'), [firestore]);
+  const { data: books, isLoading: isLoadingBooks } = useCollection<Book>(booksQuery);
+
+  const categoriesQuery = useMemoFirebase(() => collection(firestore, 'categories'), [firestore]);
+  const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
   useEffect(() => {
-    if (!isUserLoading && !isAdmin) {
-      router.push('/login');
+    if (!isUserLoading) {
+      if (!user) {
+        router.push('/login');
+      } else {
+        // In a real app, you'd check a custom claim or a document in Firestore
+        // For now, we'll check the email.
+        const adminEmail = "naveenna242@gmail.com";
+        const userIsAdmin = user.email === adminEmail;
+        if (!userIsAdmin) {
+          router.push('/');
+        } else {
+          setIsAdmin(true);
+        }
+      }
     }
-  }, [isUserLoading, isAdmin, router]);
+  }, [user, isUserLoading, router]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -62,18 +77,22 @@ export default function AdminPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    const newBook: Book = {
-      id: (books.length + 1).toString(),
-      ...values,
-    };
-    setBooks([newBook, ...books]);
-
-    toast({
-      title: 'Book Added!',
-      description: `"${values.title}" has been successfully added.`,
-    });
-    form.reset();
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    try {
+      const booksCollection = collection(firestore, 'books');
+      await addDoc(booksCollection, values);
+      toast({
+        title: 'Book Added!',
+        description: `"${values.title}" has been successfully added.`,
+      });
+      form.reset();
+    } catch(e: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Error adding book',
+        description: e.message || "There was an error adding the book."
+      });
+    }
   }
   
   if (isUserLoading || !isAdmin) {
@@ -204,7 +223,11 @@ export default function AdminPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {books?.map((book) => (
+                  {isLoadingBooks ? (
+                    <TableRow>
+                      <TableCell colSpan={4} className="text-center">Loading books...</TableCell>
+                    </TableRow>
+                  ) : books?.map((book) => (
                     <TableRow key={book.id}>
                       <TableCell className="font-medium">{book.title}</TableCell>
                       <TableCell>{book.author}</TableCell>

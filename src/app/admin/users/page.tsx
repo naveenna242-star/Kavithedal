@@ -7,26 +7,36 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import type { User } from '@/lib/types';
 import { useRouter } from 'next/navigation';
-import { sampleUsers } from '@/lib/sample-data';
 import { format } from 'date-fns';
+import { useCollection, useFirestore, useUser, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
 export default function AdminUsersPage() {
   const router = useRouter();
-  const [users, setUsers] = useState<User[]>([]);
-
-  // In a real app, this would come from an auth hook
-  const isUserLoading = false;
-  const isAdmin = true;
+  const firestore = useFirestore();
+  const { user, isUserLoading } = useUser();
+  const [isAdmin, setIsAdmin] = useState(false);
+  
+  const usersQuery = useMemoFirebase(() => collection(firestore, 'users'), [firestore]);
+  const { data: users, isLoading: isLoadingUsers } = useCollection<User>(usersQuery);
 
   useEffect(() => {
-    if (!isUserLoading && !isAdmin) {
-      router.push('/login');
-    } else {
-        setUsers(sampleUsers);
+     if (!isUserLoading) {
+      if (!user) {
+        router.push('/login');
+      } else {
+        const adminEmail = "naveenna242@gmail.com";
+        const userIsAdmin = user.email === adminEmail;
+        if (!userIsAdmin) {
+          router.push('/');
+        } else {
+          setIsAdmin(true);
+        }
+      }
     }
-  }, [isUserLoading, isAdmin, router]);
+  }, [user, isUserLoading, router]);
 
-  if (isUserLoading || !isAdmin) {
+  if (isUserLoading || !isAdmin || isLoadingUsers) {
     return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
   }
 
@@ -53,7 +63,7 @@ export default function AdminUsersPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {users.map((user) => (
+              {users?.map((user) => (
                 <TableRow key={user.id}>
                   <TableCell className="font-medium">{user.name}</TableCell>
                   <TableCell>{user.email}</TableCell>

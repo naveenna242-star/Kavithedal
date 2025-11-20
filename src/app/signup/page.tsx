@@ -10,8 +10,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { UserPlus } from 'lucide-react';
-import { useAuth } from '@/firebase';
+import { useAuth, useFirestore } from '@/firebase';
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
 
 export default function SignUpPage() {
   const [name, setName] = useState('');
@@ -21,6 +22,7 @@ export default function SignUpPage() {
   const router = useRouter();
   const { toast } = useToast();
   const auth = useAuth();
+  const firestore = useFirestore();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,8 +50,21 @@ export default function SignUpPage() {
     
     try {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        await updateProfile(userCredential.user, { displayName: name });
+        const user = userCredential.user;
+        await updateProfile(user, { displayName: name });
         
+        // Save user data to Firestore
+        const userRef = doc(firestore, 'users', user.uid);
+        const now = new Date().toISOString();
+        await setDoc(userRef, {
+            id: user.uid,
+            name: name,
+            email: user.email,
+            isAdmin: false,
+            signupDate: now,
+            lastLogin: now,
+        });
+
         toast({
             title: 'Sign Up Successful!',
             description: 'You can now log in with your new account.',

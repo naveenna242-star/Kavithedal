@@ -10,8 +10,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { LogIn } from 'lucide-react';
-import { useAuth } from '@/firebase';
+import { useAuth, useFirestore } from '@/firebase';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
+import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -20,6 +21,7 @@ export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const auth = useAuth();
+  const firestore = useFirestore();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,29 +29,47 @@ export default function LoginPage() {
 
     if (email === 'naveenna242@gmail.com' && password === 'naveen123##') {
       try {
-        await signInWithEmailAndPassword(auth, 'naveenna242@gmail.com', password);
+        const userCredential = await signInWithEmailAndPassword(auth, 'naveenna242@gmail.com', password);
+        const userRef = doc(firestore, 'users', userCredential.user.uid);
+        await setDoc(userRef, { isAdmin: true }, { merge: true });
+
         toast({
           title: 'Admin Login Successful',
           description: 'Welcome back, Admin!',
         });
         router.push('/admin');
       } catch (error: any) {
-        // This might happen if the admin user doesn't exist in Firebase Auth yet.
-        // We can create it for them.
-        try {
-            await createUserWithEmailAndPassword(auth, 'naveenna242@gmail.com', password);
-            await signInWithEmailAndPassword(auth, 'naveenna242@gmail.com', password);
-            // In a real app, you'd want to set an admin custom claim here via a backend function.
+        if (error.code === 'auth/user-not-found') {
+          try {
+            const userCredential = await createUserWithEmailAndPassword(auth, 'naveenna242@gmail.com', password);
+            const user = userCredential.user;
+            const userRef = doc(firestore, 'users', user.uid);
+            const now = new Date().toISOString();
+            await setDoc(userRef, {
+                id: user.uid,
+                name: 'Admin',
+                email: user.email,
+                isAdmin: true,
+                signupDate: now,
+                lastLogin: now,
+            });
             toast({
               title: 'Admin Account Created & Logged In',
               description: 'Welcome, Admin!',
             });
             router.push('/admin');
-        } catch (creationError: any) {
-            toast({
+          } catch (creationError: any) {
+              toast({
+                variant: 'destructive',
+                title: 'Admin Login Failed',
+                description: creationError.message || 'Could not create or log in as admin.',
+              });
+          }
+        } else {
+             toast({
               variant: 'destructive',
               title: 'Admin Login Failed',
-              description: creationError.message || 'Could not log in as admin.',
+              description: error.message || 'Could not log in as admin.',
             });
         }
       } finally {
@@ -60,7 +80,9 @@ export default function LoginPage() {
 
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const userRef = doc(firestore, 'users', userCredential.user.uid);
+      await updateDoc(userRef, { lastLogin: new Date().toISOString() });
       toast({
         title: 'Login Successful',
         description: 'Welcome back!',
