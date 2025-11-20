@@ -20,6 +20,7 @@ export const sampleBooks: Book[] = [
     description: 'A novel about the American dream, set in the Roaring Twenties. It tells the story of the mysterious millionaire Jay Gatsby and his obsession for the beautiful Daisy Buchanan.',
     categoryId: '1',
     imageUrl: 'https://picsum.photos/seed/book1/400/600',
+    themeColor: '210 40% 96.1%', // Light Grayish Blue
   },
   {
     id: '2',
@@ -29,6 +30,7 @@ export const sampleBooks: Book[] = [
     description: 'A dystopian novel set in Airstrip One, a province of the superstate Oceania in a world of perpetual war, omnipresent government surveillance, and public manipulation.',
     categoryId: '2',
     imageUrl: 'https://picsum.photos/seed/book2/400/600',
+    themeColor: '20 50% 95%', // Soft Orange
   },
   {
     id: '3',
@@ -38,6 +40,7 @@ export const sampleBooks: Book[] = [
     description: 'A novel about the seriousness of the issues of rape and racial inequality. The story is told through the eyes of a young girl, Scout Finch.',
     categoryId: '1',
     imageUrl: 'https://picsum.photos/seed/book3/400/600',
+    themeColor: '50 30% 94%', // Pale Yellow
   },
   {
     id: '4',
@@ -47,6 +50,7 @@ export const sampleBooks: Book[] = [
     description: 'A story about adolescent alienation and loss of innocence. The protagonist, Holden Caulfield, has become an icon for teenage rebellion.',
     categoryId: '3',
     imageUrl: 'https://picsum.photos/seed/book4/400/600',
+    themeColor: '350 40% 96%', // Soft Pink
   },
   {
     id: '5',
@@ -56,6 +60,7 @@ export const sampleBooks: Book[] = [
     description: 'A romantic novel of manners, which charts the emotional development of the protagonist, Elizabeth Bennet, who learns the error of making hasty judgments.',
     categoryId: '4',
     imageUrl: 'https://picsum.photos/seed/book5/400/600',
+    themeColor: '120 20% 95%', // Mint Green
   },
   {
     id: '6',
@@ -65,6 +70,7 @@ export const sampleBooks: Book[] = [
     description: "The narrative of the sailor Ishmael's quest to find the white whale Moby Dick, on the Pequod, captained by the monomaniacal Captain Ahab.",
     categoryId: '5',
     imageUrl: 'https://picsum.photos/seed/book6/400/600',
+    themeColor: '210 40% 96.1%', // Light Grayish Blue
   },
   {
     id: '7',
@@ -73,7 +79,8 @@ export const sampleBooks: Book[] = [
     price: 11.99,
     description: "A fantasy novel about the hobbit Bilbo Baggins, who is swept into an epic quest to reclaim the lost Dwarf Kingdom of Erebor from the fearsome dragon Smaug.",
     categoryId: '6',
-    imageUrl: "https://picsum.photos/seed/book7/400/600"
+    imageUrl: "https://picsum.photos/seed/book7/400/600",
+    themeColor: '50 30% 94%', // Pale Yellow
   },
   {
     id: '8',
@@ -82,7 +89,8 @@ export const sampleBooks: Book[] = [
     price: 9.50,
     description: "A Gothic novel that tells the story of Victor Frankenstein, a young scientist who creates a sapient creature in an unorthodox scientific experiment.",
     categoryId: '7',
-    imageUrl: "https://picsum.photos/seed/book8/400/600"
+    imageUrl: "https://picsum.photos/seed/book8/400/600",
+    themeColor: '20 50% 95%', // Soft Orange
   },
   {
     id: '9',
@@ -92,6 +100,7 @@ export const sampleBooks: Book[] = [
     description: 'A science fiction novel set in the distant future amidst a feudal interstellar society in which various noble houses control planetary fiefs.',
     categoryId: '8',
     imageUrl: 'https://picsum.photos/seed/book9/400/600',
+    themeColor: '350 40% 96%', // Soft Pink
   },
   {
     id: '10',
@@ -101,5 +110,6 @@ export const sampleBooks: Book[] = [
     description: 'A wild, passionate story of the intense and almost demonic love between Catherine Earnshaw and Heathcliff, a foundling adopted by Catherine\'s father.',
     categoryId: '7',
     imageUrl: 'https://picsum.photos/seed/book10/400/600',
+    themeColor: '120 20% 95%', // Mint Green
   },
 ];

@@ -8,25 +8,52 @@ import { Button } from '@/components/ui/button';
 import { BookCard } from '@/components/book-card';
 import { BookLoader } from '@/components/book-loader';
 import { sampleBooks } from '@/lib/sample-data';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import type { Book } from '@/lib/types';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  type CarouselApi,
 } from "@/components/ui/carousel";
 
 export default function Home() {
   const [isLoadingBooks, setIsLoadingBooks] = useState(true);
   const [books, setBooks] = useState<Book[]>([]);
+  const [api, setApi] = useState<CarouselApi>()
+  const [currentThemeColor, setCurrentThemeColor] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     // Simulate fetching data
     setTimeout(() => {
       setBooks(sampleBooks);
       setIsLoadingBooks(false);
+      if (sampleBooks.length > 0) {
+        setCurrentThemeColor(sampleBooks[0].themeColor);
+      }
     }, 1000);
   }, []);
+
+  const handleSlideChange = useCallback((api: CarouselApi) => {
+    if (api && books.length > 0) {
+      const currentSlide = api.selectedScrollSnap();
+      const currentBook = books[currentSlide];
+      if (currentBook) {
+        setCurrentThemeColor(currentBook.themeColor);
+      }
+    }
+  }, [books]);
+
+  useEffect(() => {
+    if (!api) {
+      return;
+    }
+    handleSlideChange(api);
+    api.on("select", handleSlideChange);
+    return () => {
+      api.off("select", handleSlideChange);
+    };
+  }, [api, handleSlideChange]);
 
   const featuredBooks = books?.slice(0, 10) || [];
   const heroBooks = books?.slice(0, 5) || [];
@@ -34,26 +61,34 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="w-full animated-gradient">
+      <section 
+        className="w-full transition-all duration-1000"
+        style={{
+          background: currentThemeColor 
+            ? `linear-gradient(to right, hsl(${currentThemeColor}), hsl(var(--background)))`
+            : 'hsl(var(--background))',
+        }}
+      >
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-8 items-center min-h-[60vh]">
             <div className="text-center md:text-left text-primary-foreground py-12">
-              <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-white">
+              <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-foreground">
                 Featured Books
               </h1>
-              <p className="mt-4 max-w-lg mx-auto md:mx-0 text-lg text-white/80">
+              <p className="mt-4 max-w-lg mx-auto md:mx-0 text-lg text-foreground/80">
                 Discover worlds of wonder and adventure. Find your next great read from our curated collection of featured books.
               </p>
-              <Button asChild className="mt-8 bg-white text-primary hover:bg-white/90" size="lg">
+              <Button asChild className="mt-8 bg-primary text-primary-foreground hover:bg-primary/90" size="lg">
                 <Link href="/books">See More</Link>
               </Button>
             </div>
             <div className="relative h-96 flex items-center justify-center">
               <Carousel 
+                setApi={setApi}
                 className="w-full max-w-[15rem]"
                 plugins={[
                   Autoplay({
-                    delay: 2000,
+                    delay: 3000,
                     stopOnInteraction: false,
                     stopOnMouseEnter: true,
                   }),
