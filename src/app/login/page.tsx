@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -10,7 +11,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { LogIn } from 'lucide-react';
 import { useAuth } from '@/firebase';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -24,9 +25,9 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
 
-    if (email === 'root' && password === 'gaara123##') {
+    if (email === 'naveenna242@gmail.com' && password === 'naveen123##') {
       try {
-        await signInWithEmailAndPassword(auth, 'root@kavithedal.com', password);
+        await signInWithEmailAndPassword(auth, 'naveenna242@gmail.com', password);
         toast({
           title: 'Admin Login Successful',
           description: 'Welcome back, Admin!',
@@ -36,8 +37,8 @@ export default function LoginPage() {
         // This might happen if the admin user doesn't exist in Firebase Auth yet.
         // We can create it for them.
         try {
-            await auth.createUserWithEmailAndPassword(auth, 'root@kavithedal.com', password);
-            await signInWithEmailAndPassword(auth, 'root@kavithedal.com', password);
+            await createUserWithEmailAndPassword(auth, 'naveenna242@gmail.com', password);
+            await signInWithEmailAndPassword(auth, 'naveenna242@gmail.com', password);
             // In a real app, you'd want to set an admin custom claim here via a backend function.
             toast({
               title: 'Admin Account Created & Logged In',
