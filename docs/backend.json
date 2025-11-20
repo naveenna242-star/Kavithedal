@@ -1,0 +1,369 @@
+{
+  "entities": {
+    "Book": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Book",
+      "type": "object",
+      "description": "Represents a book in the Literary Emporium.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Book entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the book."
+        },
+        "author": {
+          "type": "string",
+          "description": "The author of the book."
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the book."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the book."
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Reference to Category. (Relationship: Category 1:N Book)"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the book's image."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "author",
+        "price",
+        "description",
+        "categoryId",
+        "imageUrl"
+      ]
+    },
+    "Category": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Category",
+      "type": "object",
+      "description": "Represents a category of books.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Category entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the category."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Literary Emporium.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "The username of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user.",
+          "format": "email"
+        },
+        "isAdmin": {
+          "type": "boolean",
+          "description": "Indicates whether the user is an administrator."
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "isAdmin"
+      ]
+    },
+    "CartItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CartItem",
+      "type": "object",
+      "description": "Represents an item in the user's shopping cart.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CartItem entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N CartItem)"
+        },
+        "bookId": {
+          "type": "string",
+          "description": "Reference to Book. (Relationship: Book 1:N CartItem)"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The quantity of the book in the cart."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "bookId",
+        "quantity"
+      ]
+    },
+    "Order": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Order",
+      "type": "object",
+      "description": "Represents an order placed by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Order entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Order)"
+        },
+        "orderDate": {
+          "type": "string",
+          "description": "The date the order was placed.",
+          "format": "date-time"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "The total amount of the order."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "The payment method used for the order (e.g., COD)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "orderDate",
+        "totalAmount",
+        "paymentMethod"
+      ]
+    },
+    "OrderItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "OrderItem",
+      "type": "object",
+      "description": "Represents a single item within an order.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the OrderItem entity."
+        },
+        "orderId": {
+          "type": "string",
+          "description": "Reference to Order. (Relationship: Order 1:N OrderItem)"
+        },
+        "bookId": {
+          "type": "string",
+          "description": "Reference to Book. (Relationship: Book 1:N OrderItem)"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The quantity of the book in the order item."
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the book in the order item."
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "bookId",
+        "quantity",
+        "price"
+      ]
+    },
+    "SlideshowImage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SlideshowImage",
+      "type": "object",
+      "description": "Represents an image in the website slideshow.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SlideshowImage entity."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image."
+        },
+        "altText": {
+          "type": "string",
+          "description": "Alternative text for the image."
+        },
+        "linkUrl": {
+          "type": "string",
+          "description": "URL that the image links to, if any."
+        }
+      },
+      "required": [
+        "id",
+        "imageUrl",
+        "altText"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/books/{bookId}",
+        "definition": {
+          "entityName": "Book",
+          "schema": {
+            "$ref": "#/backend/entities/Book"
+          },
+          "description": "Stores book details. Accessible to all users for reading, but only admins can create, update, or delete.",
+          "params": [
+            {
+              "name": "bookId",
+              "description": "Unique identifier for the book."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/categories/{categoryId}",
+        "definition": {
+          "entityName": "Category",
+          "schema": {
+            "$ref": "#/backend/entities/Category"
+          },
+          "description": "Stores book categories. Accessible to all users for reading, but only admins can create, update, or delete.",
+          "params": [
+            {
+              "name": "categoryId",
+              "description": "Unique identifier for the category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user information, including the 'isAdmin' flag for role-based access control. The user can update their own document. Admins also have access.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "Unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/cartItems/{cartItemId}",
+        "definition": {
+          "entityName": "CartItem",
+          "schema": {
+            "$ref": "#/backend/entities/CartItem"
+          },
+          "description": "Stores cart items for each user. Path-based ownership ensures only the user can access their cart items.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "Unique identifier for the user."
+            },
+            {
+              "name": "cartItemId",
+              "description": "Unique identifier for the cart item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/orders/{orderId}",
+        "definition": {
+          "entityName": "Order",
+          "schema": {
+            "$ref": "#/backend/entities/Order"
+          },
+          "description": "Stores orders for each user. Path-based ownership ensures only the user can access their order history.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "Unique identifier for the user."
+            },
+            {
+              "name": "orderId",
+              "description": "Unique identifier for the order."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/orders/{orderId}/orderItems/{orderItemId}",
+        "definition": {
+          "entityName": "OrderItem",
+          "schema": {
+            "$ref": "#/backend/entities/OrderItem"
+          },
+          "description": "Stores order items for each order. Nested under the order for easy retrieval of order details.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "Unique identifier for the user."
+            },
+            {
+              "name": "orderId",
+              "description": "Unique identifier for the order."
+            },
+            {
+              "name": "orderItemId",
+              "description": "Unique identifier for the order item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/slideshowImages/{imageId}",
+        "definition": {
+          "entityName": "SlideshowImage",
+          "schema": {
+            "$ref": "#/backend/entities/SlideshowImage"
+          },
+          "description": "Stores slideshow images for the website. Accessible to all users for reading, but only admins can create, update, or delete.",
+          "params": [
+            {
+              "name": "imageId",
+              "description": "Unique identifier for the slideshow image."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the book selling website 'Literary Emporium' with a focus on secure and efficient data access. The structure adheres to Authorization Independence by denormalizing necessary authorization data, enabling secure `list` operations (QAPs), and utilizing structural segregation for simplified security rules.\n\n1.  **Books & Categories:** Books are stored in a top-level `/books` collection. Each book document includes a `categoryId` to reference the category it belongs to. Categories are stored in the `/categories` collection.  This facilitates easy browsing and filtering.\n2.  **User Data:** User data, including the `isAdmin` flag, is stored in `/users/{userId}`. This path-based ownership ensures that only the user or an admin can access user-specific information. The `isAdmin` attribute is included to simply the rule evaluation.\n3.  **Cart Items:** Cart items are stored in `/users/{userId}/cartItems/{cartItemId}`. This hierarchical structure provides path-based ownership, ensuring that only the user can access their cart items. \n4.  **Orders & Order Items:**  Orders are stored in `/users/{userId}/orders/{orderId}`, with order items nested under each order in `/users/{userId}/orders/{orderId}/orderItems/{orderItemId}`.  This hierarchical structure enforces ownership and allows retrieval of order history per user.  This structure also makes it easy to calculate `totalAmount` inside Order documents. No complex aggregations are needed.\n5.  **Slideshow Images:** Slideshow images are stored in a top-level `/slideshowImages` collection. This allows for easy management of slideshow content by admins.\n\n**Authorization Independence & QAPs:**\n*   The structure avoids `get()` calls in security rules by storing the `isAdmin` flag directly in the user document. This ensures authorization decisions can be made independently without relying on hierarchical data access.\n*   QAPs are achieved through structural segregation.  Public data like books and categories are in top-level collections with appropriate rules for read access. User-specific data resides in collections under `/users/{userId}`, enforcing clear ownership and secure listing.\n\nThis design ensures scalability, security, and debuggability by adhering to the core design principles and strategy mandates."
+  }
+}

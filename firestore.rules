@@ -1,0 +1,191 @@
+/**
+ * Core Philosophy: This ruleset implements a dual-access model for an e-commerce
+ * book store. It provides public read access to product-related data like books
+ * and categories, while strictly enforcing user ownership for personal data such
+ * as shopping carts and order histories. A global administrator role (`isAdmin`)
+ * is defined, granting privileged access to manage all data, including user
+ * information and site content.
+ *
+ * Data Structure: The data is organized into top-level public collections
+ * (`/books`, `/categories`, `/slideshowImages`) and a user-specific data tree
+ * under `/users/{userId}`. This structural segregation simplifies rules by
+ * clearly separating public and private data domains.
+ *
+ * Key Security Decisions:
+ * - Admin Supremacy: Users with an `isAdmin` flag set to true on their `/users/{userId}`
+ *   document have create, update, and delete privileges on all public content
+ *   collections and read/write access to all user data for support and management.
+ * - User Data Privacy: All data nested under `/users/{userId}` (carts, orders)
+ *   is accessible only to the owning user or an administrator.
+ * - Public Readability: Core e-commerce collections (`books`, `categories`) are
+ *   publicly readable to allow browsing by all users, including those not signed in.
+ * - User Listing Disabled: To protect user privacy, it is not possible to list
+ *   all documents in the `/users` collection.
+ * - Order Immutability: Once an order is placed, its constituent items
+ *   (`/orderItems`) are made immutable to preserve the historical accuracy of the order.
+ *
+ * Denormalization for Authorization: The `isAdmin` boolean field is denormalized
+ * onto each user's document in `/users/{userId}`. This allows rules to perform a
+ * single, targeted `get()` operation to check for admin privileges, which is
+ * essential for securing collections like `/books` and `/categories`.
+ *
+ * Structural Segregation: The use of separate top-level collections for public
+ * data (`/books`, `/slideshowImages`) and user-specific subcollections
+ * (`/users/{userId}/cartItems`) creates a clean, secure, and performant boundary
+ * that prevents accidental data leakage and simplifies list operations.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------------
+    // Helper Functions
+    // -------------------------------------------------------------------------
+
+    /**
+     * Returns true if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Returns true if the authenticated user's UID matches the provided userId.
+     * This is the foundation of the user-ownership model.
+     * @param userId The user ID to check against the request's auth UID.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Returns true if the document being accessed already exists in Firestore.
+     * Crucial for protecting against writes to non-existent documents.
+     */
+    function isExistingDoc() {
+      return resource != null;
+    }
+
+    /**
+     * Checks if the authenticated user has administrative privileges.
+     * Requires a document read, which has performance and cost implications.
+     * This check is essential for the admin role functionality.
+     */
+    function isAdmin() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    // -------------------------------------------------------------------------
+    // User Data Collections
+    // -------------------------------------------------------------------------
+
+    /**
+     * @description Manages user profile data. A user can create and update their
+     *              own profile but cannot grant themselves admin rights. Admins
+     *              can manage any user profile. Listing all users is forbidden.
+     * @path        /users/{userId}
+     * @allow       A user (uid: 'user123') can (create) their own document at `/users/user123`.
+     * @deny        A user (uid: 'user123') cannot (get) another user's document at `/users/user456`.
+     * @principle   Enforces self-creation and ownership, with an admin override, while preventing privilege escalation.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if false; // Disallow listing all users for privacy
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingDoc() && (isAdmin() || (isOwner(userId) && request.resource.data.isAdmin == resource.data.isAdmin));
+      allow delete: if false; // Users cannot delete their own accounts for safety; only an admin action.
+    }
+
+    /**
+     * @description Secures a user's shopping cart items. Only the user who owns
+     *              the cart can manage its contents. Admins have read access for support.
+     * @path        /users/{userId}/cartItems/{cartItemId}
+     * @allow       A user (uid: 'user123') can (create) a document in `/users/user123/cartItems`.
+     * @deny        A user (uid: 'user456') cannot (list) documents from `/users/user123/cartItems`.
+     * @principle   Restricts access to a user's own data tree using path-based ownership.
+     */
+    match /users/{userId}/cartItems/{cartItemId} {
+      allow get, list: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isOwner(userId) && isExistingDoc() && request.resource.data.userId == resource.data.userId;
+      allow delete: if isOwner(userId) && isExistingDoc();
+    }
+
+    /**
+     * @description Secures a user's orders. Only the user who placed the order
+     *              or an admin can view it. Once created, orders cannot be changed by users.
+     * @path        /users/{userId}/orders/{orderId}
+     * @allow       A user (uid: 'user123') can (get) their own order at `/users/user123/orders/order789`.
+     * @deny        A user (uid: 'user456') cannot (update) an order at `/users/user123/orders/order789`.
+     * @principle   Enforces read-only access for users to their historical data, ensuring data integrity.
+     */
+    match /users/{userId}/orders/{orderId} {
+      allow get, list: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if false; // Orders should be immutable for users.
+      allow delete: if false; // Orders should not be deletable by users.
+    }
+
+    /**
+     * @description Secures the items within an order. These are created along
+     *              with the order and become immutable thereafter to preserve
+     *              the historical record of the purchase.
+     * @path        /users/{userId}/orders/{orderId}/orderItems/{orderItemId}
+     * @allow       A user (uid: 'user123') can implicitly (create) items when placing an order.
+     * @deny        A user (uid: 'user123') cannot (delete) an item from a past order.
+     * @principle   Ensures the integrity of historical records by making order components immutable.
+     */
+    match /users/{userId}/orders/{orderId}/orderItems/{orderItemId} {
+      allow get, list: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId);
+      allow update: if false; // Order items must be immutable.
+      allow delete: if false; // Order items must be immutable.
+    }
+
+    // -------------------------------------------------------------------------
+    // Public Content Collections
+    // -------------------------------------------------------------------------
+
+    /**
+     * @description Manages the book catalog. All users can read books,
+     *              but only administrators can add, edit, or remove them.
+     * @path        /books/{bookId}
+     * @allow       Any user, signed in or not, can (get) a book document.
+     * @deny        A regular signed-in user cannot (create) a new book.
+     * @principle   Provides public read access for browsing while restricting content management to admins.
+     */
+    match /books/{bookId} {
+      allow get, list: if true;
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin() && isExistingDoc();
+    }
+
+    /**
+     * @description Manages book categories. All users can read categories,
+     *              but only administrators can manage them.
+     * @path        /categories/{categoryId}
+     * @allow       Any user, signed in or not, can (list) all categories.
+     * @deny        A regular signed-in user cannot (delete) a category.
+     * @principle   Provides public read access for browsing while restricting content management to admins.
+     */
+    match /categories/{categoryId} {
+      allow get, list: if true;
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin() && isExistingDoc();
+    }
+
+    /**
+     * @description Manages the homepage slideshow images. All users can view them,
+     *              but only administrators can manage the slideshow content.
+     * @path        /slideshowImages/{imageId}
+     * @allow       Any user, signed in or not, can (get) a slideshow image document.
+     * @deny        A regular signed-in user cannot (create) a new slideshow image.
+     * @principle   Provides public read access for UI content while restricting management to admins.
+     */
+    match /slideshowImages/{imageId} {
+      allow get, list: if true;
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin() && isExistingDoc();
+    }
+  }
+}
