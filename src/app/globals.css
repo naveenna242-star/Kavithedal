@@ -110,7 +110,7 @@
   }
 
   .animated-gradient {
-    background: linear-gradient(-45deg, #fce4ec, #f8bbd0, #e91e63, #ad1457);
+    background: linear-gradient(-45deg, #ffc0cb, #e6e6fa, #d8bfd8, #d3d3d3);
     background-size: 400% 400%;
     animation: gradient-animation 15s ease infinite;
   }
