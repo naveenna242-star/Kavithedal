@@ -1,37 +1,36 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { BookCard } from '@/components/book-card';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Search } from 'lucide-react';
-import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
-import { collection, query, where } from 'firebase/firestore';
 import type { Book, Category } from '@/lib/types';
 import { BookLoader } from '@/components/book-loader';
+import { sampleBooks, sampleCategories } from '@/lib/sample-data';
 
 export default function BooksPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [isLoadingBooks, setIsLoadingBooks] = useState(true);
+  const [books, setBooks] = useState<Book[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
 
-  const { firestore } = useFirebase();
+  useEffect(() => {
+    // Simulate fetching data
+    setTimeout(() => {
+      setBooks(sampleBooks);
+      setCategories(sampleCategories);
+      setIsLoadingBooks(false);
+    }, 1000);
+  }, []);
 
-  const booksQuery = useMemoFirebase(
-    () => (firestore ? collection(firestore, 'books') : null),
-    [firestore]
-  );
-  const { data: books, isLoading: isLoadingBooks } = useCollection<Book>(booksQuery);
-
-  const categoriesQuery = useMemoFirebase(
-    () => (firestore ? collection(firestore, 'categories') : null),
-    [firestore]
-  );
-  const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
   const filteredBooks = books?.filter((book) => {
     const matchesSearch =
       book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       book.author.toLowerCase().includes(searchTerm.toLowerCase());
+    const categoryName = categories.find(c => c.id === book.categoryId)?.name || '';
     const matchesCategory =
       selectedCategory === 'all' || book.categoryId === selectedCategory;
     return matchesSearch && matchesCategory;
@@ -61,15 +60,11 @@ export default function BooksPage() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Categories</SelectItem>
-            {isLoadingCategories ? (
-              <SelectItem value="loading" disabled>Loading...</SelectItem>
-            ) : (
-              categories?.map((category) => (
-                <SelectItem key={category.id} value={category.id}>
-                  {category.name}
-                </SelectItem>
-              ))
-            )}
+            {categories?.map((category) => (
+              <SelectItem key={category.id} value={category.id}>
+                {category.name}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </div>

@@ -5,21 +5,25 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { BookCard } from '@/components/book-card';
-import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
-import type { Book } from '@/lib/types';
 import { BookLoader } from '@/components/book-loader';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { sampleBooks } from '@/lib/sample-data';
+import { useState, useEffect } from 'react';
+import type { Book } from '@/lib/types';
+
 
 export default function Home() {
-  const { firestore } = useFirebase();
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
+  const [isLoadingBooks, setIsLoadingBooks] = useState(true);
+  const [books, setBooks] = useState<Book[]>([]);
 
-  const booksQuery = useMemoFirebase(
-    () => (firestore ? collection(firestore, 'books') : null),
-    [firestore]
-  );
-  const { data: books, isLoading: isLoadingBooks } = useCollection<Book>(booksQuery);
+  useEffect(() => {
+    // Simulate fetching data
+    setTimeout(() => {
+      setBooks(sampleBooks);
+      setIsLoadingBooks(false);
+    }, 1000);
+  }, []);
 
   const featuredBooks = books?.slice(0, 4) || [];
 

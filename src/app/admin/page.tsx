@@ -19,11 +19,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useCollection, useFirebase, addDocumentNonBlocking, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
 import type { Book, Category } from '@/lib/types';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { sampleBooks, sampleCategories } from '@/lib/sample-data';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
@@ -36,23 +35,14 @@ const formSchema = z.object({
 
 export default function AdminPage() {
   const { toast } = useToast();
-  const { firestore, user, isUserLoading } = useFirebase();
   const router = useRouter();
+  
+  const [books, setBooks] = useState<Book[]>(sampleBooks);
+  const [categories, setCategories] = useState<Category[]>(sampleCategories);
 
-  const booksQuery = useMemoFirebase(
-    () => (firestore ? collection(firestore, 'books') : null),
-    [firestore]
-  );
-  const { data: books } = useCollection<Book>(booksQuery);
-
-  const categoriesQuery = useMemoFirebase(
-    () => (firestore ? collection(firestore, 'categories') : null),
-    [firestore]
-  );
-  const { data: categories } = useCollection<Category>(categoriesQuery);
-
-  // TODO: Replace with actual admin check from user profile
-  const isAdmin = true; // user?.isAdmin;
+  // In a real app, this would come from an auth hook
+  const isUserLoading = false;
+  const isAdmin = true;
 
   useEffect(() => {
     if (!isUserLoading && !isAdmin) {
@@ -73,8 +63,12 @@ export default function AdminPage() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    if (!firestore) return;
-    addDocumentNonBlocking(collection(firestore, 'books'), values);
+    const newBook: Book = {
+      id: (books.length + 1).toString(),
+      ...values,
+    };
+    setBooks([newBook, ...books]);
+
     toast({
       title: 'Book Added!',
       description: `"${values.title}" has been successfully added.`,
@@ -229,5 +223,3 @@ export default function AdminPage() {
     </div>
   );
 }
-
-    

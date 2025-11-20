@@ -1,12 +1,12 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, BookText, Drama, Globe, Heart, Rocket, Skull, Compass, Landmark } from 'lucide-react';
-import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
 import type { Category } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
+import { sampleCategories } from '@/lib/sample-data';
 
 const categoryIcons: { [key: string]: React.ElementType } = {
   'Classic Literature': Landmark,
@@ -21,13 +21,16 @@ const categoryIcons: { [key: string]: React.ElementType } = {
 };
 
 export default function CategoriesPage() {
-  const { firestore } = useFirebase();
-  
-  const categoriesQuery = useMemoFirebase(
-    () => (firestore ? collection(firestore, 'categories') : null),
-    [firestore]
-  );
-  const { data: categories, isLoading } = useCollection<Category>(categoriesQuery);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate fetching data
+    setTimeout(() => {
+      setCategories(sampleCategories);
+      setIsLoading(false);
+    }, 500);
+  }, []);
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -67,5 +70,3 @@ export default function CategoriesPage() {
     </div>
   );
 }
-
-    
