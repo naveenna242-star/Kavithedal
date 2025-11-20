@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
 import { CartProvider } from '@/context/cart-context';
 import { NotificationProvider } from '@/context/notification-context';
+import { WishlistProvider } from '@/context/wishlist-context';
 
 export const metadata: Metadata = {
   title: 'Kavithedal',
@@ -30,14 +31,16 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <FirebaseClientProvider>
           <NotificationProvider>
-            <CartProvider>
-              <div className="min-h-screen flex flex-col">
-                <Header />
-                <main className="flex-1">{children}</main>
-                <Footer />
-              </div>
-              <Toaster />
-            </CartProvider>
+            <WishlistProvider>
+              <CartProvider>
+                <div className="min-h-screen flex flex-col">
+                  <Header />
+                  <main className="flex-1">{children}</main>
+                  <Footer />
+                </div>
+                <Toaster />
+              </CartProvider>
+            </WishlistProvider>
           </NotificationProvider>
         </FirebaseClientProvider>
       </body>

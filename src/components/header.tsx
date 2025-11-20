@@ -30,6 +30,7 @@ import { useNotifications } from '@/context/notification-context';
 import { ScrollArea } from './ui/scroll-area';
 import { Separator } from './ui/separator';
 import { useState } from 'react';
+import { useWishlist } from '@/context/wishlist-context';
 
 
 const navLinks = [
@@ -44,6 +45,7 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { cartCount } = useCart();
+  const { wishlistCount } = useWishlist();
   const { notifications, markAsRead, unreadCount } = useNotifications();
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -101,9 +103,12 @@ export function Header() {
             </span>
           </form>
 
-          <Button asChild variant="ghost" size="icon">
-            <Link href="#">
+          <Button asChild variant="ghost" size="icon" className="relative">
+            <Link href="/wishlist">
               <Heart className="h-6 w-6" />
+              {wishlistCount > 0 && (
+                <Badge variant="destructive" className="absolute -top-2 -right-2 h-6 w-6 justify-center rounded-full p-0">{wishlistCount}</Badge>
+              )}
               <span className="sr-only">Wishlist</span>
             </Link>
           </Button>
