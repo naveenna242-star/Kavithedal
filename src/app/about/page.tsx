@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function AboutPage() {
-  const aboutImage = PlaceHolderImages.find(p => p.id === 'hero');
+  const aboutImage = PlaceHolderImages.find(p => p.id === 'about-us');
 
   return (
     <div className="container mx-auto px-4 py-12">
