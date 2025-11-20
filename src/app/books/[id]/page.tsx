@@ -1,12 +1,12 @@
 'use client';
 
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { sampleBooks, sampleReviews } from '@/lib/sample-data';
 import type { Book, Review } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { ShoppingCart, Star, BookOpen, Send } from 'lucide-react';
+import { ShoppingCart, Star, BookOpen, Send, Zap } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { BookCard } from '@/components/book-card';
 import Link from 'next/link';
@@ -18,6 +18,7 @@ import { useCart } from '@/context/cart-context';
 
 export default function BookDetailPage() {
   const params = useParams();
+  const router = useRouter();
   const { id } = params;
   const { toast } = useToast();
   const { addToCart } = useCart();
@@ -35,6 +36,12 @@ export default function BookDetailPage() {
   const handleAddToCart = () => {
     if (!book) return;
     addToCart(book);
+  };
+
+  const handleBuyNow = () => {
+    if (!book) return;
+    addToCart(book);
+    router.push('/cart');
   };
   
   const handleReviewSubmit = (e: React.FormEvent) => {
@@ -95,10 +102,16 @@ export default function BookDetailPage() {
             <p>{book.description}</p>
           </div>
 
-          <Button size="lg" className="mt-8" onClick={handleAddToCart}>
-            <ShoppingCart className="mr-2 h-5 w-5" />
-            Add to Cart
-          </Button>
+          <div className="flex items-center gap-4 mt-8">
+            <Button size="lg" variant="outline" onClick={handleAddToCart}>
+              <ShoppingCart className="mr-2 h-5 w-5" />
+              Add to Cart
+            </Button>
+             <Button size="lg" onClick={handleBuyNow}>
+                <Zap className="mr-2 h-5 w-5" />
+                Buy Now
+              </Button>
+          </div>
         </div>
       </div>
       
