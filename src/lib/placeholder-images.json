@@ -3,104 +3,68 @@
     {
       "id": "hero",
       "description": "A cozy library with shelves full of books",
-      "imageUrl": "https://images.unsplash.com/photo-1572499234610-4b7fd450e8bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb3p5JTIwbGlicmFyeXxlbnwwfHx8fDE3NjM1NzA0MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1739015829043-f09c90b2cd71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb3p5JTIwbGlicmFyeXxlbnwwfHx8fDE3NjM1NzA0MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cozy library"
     },
     {
       "id": "book-1",
-      "description": "Book cover for The Great Gatsby",
-      "imageUrl": "https://images.unsplash.com/photo-1613235120967-e2c32a7da2c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhcnQlMjBkZWNvfGVufDB8fHx8MTc2MzU4NTA4MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Cover of The Great Gatsby",
+      "imageUrl": "https://images.unsplash.com/photo-1584448033614-882b971a36f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhcnQlMjBkZWNvfGVufDB8fHx8MTc2MzU4NTA4MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "art deco"
     },
     {
       "id": "book-2",
-      "description": "Book cover for 1984",
-      "imageUrl": "https://images.unsplash.com/photo-1741722209858-6885b26183ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZHlzdG9waWFuJTIwZXllfGVufDB8fHx8MTc2MzYyMzk3MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Cover of 1984",
+      "imageUrl": "https://images.unsplash.com/photo-1580506903256-ba681359cf24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkeXN0b3BpYW4lMjBleWV8ZW58MHx8fHwxNzYzNjIzOTcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "dystopian eye"
     },
     {
       "id": "book-3",
-      "description": "Book cover for To Kill a Mockingbird",
-      "imageUrl": "https://images.unsplash.com/photo-1506697511679-63f3321b80e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0cmVlJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjM2MjM5NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Cover of To Kill a Mockingbird",
+      "imageUrl": "https://images.unsplash.com/photo-1520264914976-a1ddb24d2114?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0cmVlJTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3NjM2MjM5NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "tree silhouette"
     },
     {
       "id": "book-4",
-      "description": "Book cover for The Catcher in the Rye",
-      "imageUrl": "https://images.unsplash.com/photo-1702481921659-db8fa007400b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyZWQlMjBjYXJvdXNlbHxlbnwwfHx8fDE3NjM1Njc5MzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Cover of The Catcher in the Rye",
+      "imageUrl": "https://images.unsplash.com/photo-1584013482381-2c276a6fe3ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyZWQlMjBjYXJvdXNlbHxlbnwwfHx8fDE3NjM1Njc5MzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "red carousel"
     },
     {
       "id": "book-5",
-      "description": "Book cover for Pride and Prejudice",
-      "imageUrl": "https://images.unsplash.com/photo-1596419900471-7e24d0b18c07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZWdlbmN5JTIwZHJlc3N8ZW58MHx8fHwxNzYzNjIzOTcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "regency dress"
+      "description": "Cover of Pride and Prejudice",
+      "imageUrl": "https://images.unsplash.com/photo-1734968433921-67876ff7d935?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZWdlbmN5JTIwY291cGxlfGVufDB8fHx8MTc2MzUzMzM4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "regency couple"
     },
     {
       "id": "book-6",
-      "description": "Book cover for Moby Dick",
-      "imageUrl": "https://images.unsplash.com/photo-1608157618044-199e0353bd0f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3aGl0ZSUyMHdoYWxlfGVufDB8fHx8MTc2MzUzMjg3OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "white whale"
+      "description": "Cover of The Hobbit",
+      "imageUrl": "https://images.unsplash.com/photo-1668359206013-f2194d11a4cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmYW50YXN5JTIwbGFuZHNjYXBlfGVufDB8fHx8MTc2MzU4OTI5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fantasy landscape"
     },
     {
       "id": "book-7",
-      "description": "Book cover for The Lord of the Rings",
-      "imageUrl": "https://images.unsplash.com/photo-1618845072579-853968656c0e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZmFudGFzeSUyMHJpbmd8ZW58MHx8fHwxNzYzNjIzOTcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "fantasy ring"
-    },
-    {
-      "id": "book-8",
-      "description": "Book cover for Jane Eyre",
-      "imageUrl": "https://images.unsplash.com/photo-1546270828-376a33ded32d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxnb3RoaWMlMjBtYW5zaW9ufGVufDB8fHx8MTc2MzUzMzIwOHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "gothic mansion"
-    },
-    {
-      "id": "book-9",
-      "description": "Book cover for Brave New World",
-      "imageUrl": "https://images.unsplash.com/photo-1512364615838-8088a04a778b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmdXR1cmlzdGljJTIwY2l0eXxlbnwwfHx8fDE3NjM1NDg1NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "futuristic city"
-    },
-    {
-      "id": "book-10",
-      "description": "Book cover for The Hobbit",
-      "imageUrl": "https://images.unsplash.com/photo-1566307392642-46a2e4baeb80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkcmFnb24lMjBtb3VudGFpbnxlbnwwfHx8fDE3NjM2MjM5NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "dragon mountain"
-    },
-    {
-      "id": "book-11",
-      "description": "Book cover for Fahrenheit 451",
-      "imageUrl": "https://images.unsplash.com/photo-1612049078689-5ed259d12eb3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxidXJuaW5nJTIwYm9va3xlbnwwfHx8fDE3NjM1Njc5MzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Cover of Fahrenheit 451",
+      "imageUrl": "https://images.unsplash.com/photo-1533233108922-f4a1b7453a37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YnVybmluZyUyMGJvb2t8ZW58MHx8fHwxNzYzNjI0NjE3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "burning book"
     },
     {
-      "id": "book-12",
-      "description": "Book cover for Wuthering Heights",
-      "imageUrl": "https://images.unsplash.com/photo-1550945080-5338b0a6018b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdG9ybXklMjBtb29yc3xlbnwwfHx8fDE3NjM2MjM5NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "stormy moors"
+      "id": "book-8",
+      "description": "Cover of Moby Dick",
+      "imageUrl": "https://images.unsplash.com/photo-1612443385320-5b5a3fbf6725?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3aGl0ZSUyMHdoYWxlfGVufDB8fHx8MTc2MzUzMjg3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "white whale"
     },
     {
-      "id": "book-13",
-      "description": "Book cover for Frankenstein",
-      "imageUrl": "https://images.unsplash.com/photo-1720711621736-3c3f4714b2f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsaWdodG5pbmclMjBzdG9ybXxlbnwwfHx8fDE3NjM1MzI1MDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "lightning storm"
+      "id": "book-9",
+      "description": "Cover of War and Peace",
+      "imageUrl": "https://images.unsplash.com/photo-1582125169519-c47250c15941?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxuYXBvbGVvbmljJTIwc29sZGllcnxlbnwwfHx8fDE3NjM2MjQ2MTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "napoleonic soldier"
     },
     {
-      "id": "book-14",
-      "description": "Book cover for The Adventures of Huckleberry Finn",
-      "imageUrl": "https://images.unsplash.com/photo-1604972306551-76bdfd46a002?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyaXZlciUyMHJhZnR8ZW58MHx8fHwxNzYzNjIzOTcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "river raft"
-    },
-    {
-      "id": "book-15",
-      "description": "Book cover for Don Quixote",
-      "imageUrl": "https://images.unsplash.com/photo-1708621841780-55cd35f4b573?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3aW5kbWlsbCUyMGtuaWdodHxlbnwwfHx8fDE3NjM1MzI4Nzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "windmill knight"
-    },
-    {
-      "id": "book-16",
-      "description": "Book cover for Dune",
-      "imageUrl": "https://images.unsplash.com/photo-1588224259254-e389f9973adf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXNlcnQlMjBwbGFuZXR8ZW58MHx8fHwxNzYzNjIzOTcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "desert planet"
+      "id": "book-10",
+      "description": "Cover of The Lord of the Rings",
+      "imageUrl": "https://images.unsplash.com/photo-1665077713402-ad959854d778?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmYW50YXN5JTIwcmluZ3xlbnwwfHx8fDE3NjM2MjM5NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fantasy ring"
     }
   ]
 }

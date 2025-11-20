@@ -2,21 +2,38 @@
 
 import { useState } from 'react';
 import { BookCard } from '@/components/book-card';
-import { books, categories } from '@/lib/data';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Search } from 'lucide-react';
+import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
+import { collection, query, where } from 'firebase/firestore';
+import type { Book, Category } from '@/lib/types';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function BooksPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
 
-  const filteredBooks = books.filter((book) => {
+  const { firestore } = useFirebase();
+
+  const booksQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'books') : null),
+    [firestore]
+  );
+  const { data: books, isLoading: isLoadingBooks } = useCollection<Book>(booksQuery);
+
+  const categoriesQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'categories') : null),
+    [firestore]
+  );
+  const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
+
+  const filteredBooks = books?.filter((book) => {
     const matchesSearch =
       book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       book.author.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory =
-      selectedCategory === 'all' || book.category === selectedCategory;
+      selectedCategory === 'all' || book.categoryId === selectedCategory;
     return matchesSearch && matchesCategory;
   });
 
@@ -44,16 +61,26 @@ export default function BooksPage() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Categories</SelectItem>
-            {categories.map((category) => (
-              <SelectItem key={category} value={category}>
-                {category}
-              </SelectItem>
-            ))}
+            {isLoadingCategories ? (
+              <SelectItem value="loading" disabled>Loading...</SelectItem>
+            ) : (
+              categories?.map((category) => (
+                <SelectItem key={category.id} value={category.id}>
+                  {category.name}
+                </SelectItem>
+              ))
+            )}
           </SelectContent>
         </Select>
       </div>
 
-      {filteredBooks.length > 0 ? (
+      {isLoadingBooks ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+          {Array.from({ length: 10 }).map((_, i) => (
+            <Skeleton key={i} className="h-96 w-full" />
+          ))}
+        </div>
+      ) : filteredBooks && filteredBooks.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
           {filteredBooks.map((book) => (
             <BookCard key={book.id} book={book} />
@@ -67,3 +94,5 @@ export default function BooksPage() {
     </div>
   );
 }
+
+    

@@ -17,38 +17,73 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { books, categories } from '@/lib/data';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useCollection, useFirebase, addDocumentNonBlocking, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
+import type { Book, Category } from '@/lib/types';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
   author: z.string().min(2, { message: 'Author must be at least 2 characters.' }),
-  category: z.string().min(1, { message: 'Please select a category.' }),
+  categoryId: z.string().min(1, { message: 'Please select a category.' }),
   price: z.coerce.number().positive({ message: 'Price must be a positive number.' }),
   description: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
+  imageUrl: z.string().url({ message: 'Please enter a valid image URL.' }),
 });
 
 export default function AdminPage() {
   const { toast } = useToast();
+  const { firestore, user, isUserLoading } = useFirebase();
+  const router = useRouter();
+
+  const booksQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'books') : null),
+    [firestore]
+  );
+  const { data: books } = useCollection<Book>(booksQuery);
+
+  const categoriesQuery = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'categories') : null),
+    [firestore]
+  );
+  const { data: categories } = useCollection<Category>(categoriesQuery);
+
+  // TODO: Replace with actual admin check from user profile
+  const isAdmin = true; // user?.isAdmin;
+
+  useEffect(() => {
+    if (!isUserLoading && !isAdmin) {
+      router.push('/login');
+    }
+  }, [isUserLoading, isAdmin, router]);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: '',
       author: '',
-      category: '',
+      categoryId: '',
       price: 0,
       description: '',
+      imageUrl: '',
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    if (!firestore) return;
+    addDocumentNonBlocking(collection(firestore, 'books'), values);
     toast({
       title: 'Book Added!',
-      description: `"${values.title}" has been successfully added to the database.`,
+      description: `"${values.title}" has been successfully added.`,
     });
     form.reset();
+  }
+  
+  if (isUserLoading || !isAdmin) {
+    return <div className="container mx-auto px-4 py-12 text-center">Loading...</div>;
   }
 
   return (
@@ -95,7 +130,7 @@ export default function AdminPage() {
                   />
                   <FormField
                     control={form.control}
-                    name="category"
+                    name="categoryId"
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Category</FormLabel>
@@ -106,7 +141,7 @@ export default function AdminPage() {
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            {categories.map(cat => <SelectItem key={cat} value={cat}>{cat}</SelectItem>)}
+                            {categories?.map(cat => <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>)}
                           </SelectContent>
                         </Select>
                         <FormMessage />
@@ -139,6 +174,19 @@ export default function AdminPage() {
                       </FormItem>
                     )}
                   />
+                   <FormField
+                    control={form.control}
+                    name="imageUrl"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Image URL</FormLabel>
+                        <FormControl>
+                          <Input placeholder="https://example.com/image.jpg" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                   <Button type="submit" className="w-full">Add Book</Button>
                 </form>
               </Form>
@@ -162,7 +210,7 @@ export default function AdminPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {books.slice(0, 5).map((book) => (
+                  {books?.map((book) => (
                     <TableRow key={book.id}>
                       <TableCell className="font-medium">{book.title}</TableCell>
                       <TableCell>{book.author}</TableCell>
@@ -181,3 +229,5 @@ export default function AdminPage() {
     </div>
   );
 }
+
+    
