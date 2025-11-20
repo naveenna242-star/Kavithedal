@@ -17,20 +17,7 @@ import {
   type CarouselApi,
 } from '@/components/ui/carousel';
 import { cn } from '@/lib/utils';
-import { Card, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, BookText, Drama, Globe, Heart, Rocket, Skull, Compass, Landmark } from 'lucide-react';
-
-const categoryIcons: { [key: string]: React.ElementType } = {
-  'Classic Literature': Landmark,
-  'Dystopian Fiction': Globe,
-  'Coming-of-Age': Drama,
-  'Romance': Heart,
-  'Adventure': Compass,
-  'Fantasy': Rocket,
-  'Gothic Fiction': Skull,
-  'Science Fiction': Rocket,
-  'Default': BookText,
-};
+import { CategoryCard } from '@/components/category-card';
 
 export default function Home() {
   const [isLoadingBooks, setIsLoadingBooks] = useState(true);
@@ -77,7 +64,7 @@ export default function Home() {
   }, [api, handleSlideChange]);
 
   const featuredBooks = books?.slice(0, 10) || [];
-  const featuredCategories = categories?.slice(0, 8) || [];
+  const featuredCategories = categories?.slice(0, 5) || [];
 
   return (
     <div className="flex flex-col">
@@ -153,25 +140,10 @@ export default function Home() {
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-10">
             Shop by Category
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {featuredCategories.map((category) => {
-              const Icon = categoryIcons[category.name] || categoryIcons['Default'];
-              return (
-                <Link href={`/books?category=${category.id}`} key={category.id}>
-                  <Card className="group h-full transition-all duration-300 ease-in-out hover:shadow-xl hover:border-primary hover:-translate-y-1">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0">
-                      <div className="flex items-center space-x-4">
-                        <div className="p-3 rounded-full bg-primary/10 text-primary">
-                          <Icon className="h-6 w-6" />
-                        </div>
-                        <CardTitle className="font-body text-lg font-bold">{category.name}</CardTitle>
-                      </div>
-                      <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                    </CardHeader>
-                  </Card>
-                </Link>
-              );
-            })}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+            {featuredCategories.map((category) => (
+              <CategoryCard key={category.id} category={category} />
+            ))}
           </div>
            <div className="text-center mt-12">
             <Button asChild variant="outline">

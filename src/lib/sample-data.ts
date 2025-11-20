@@ -2,14 +2,14 @@
 import { Book, Category } from '@/lib/types';
 
 export const sampleCategories: Category[] = [
-  { id: '1', name: 'Classic Literature' },
-  { id: '2', name: 'Dystopian Fiction' },
-  { id: '3', name: 'Coming-of-Age' },
-  { id: '4', name: 'Romance' },
-  { id: '5', name: 'Adventure' },
-  { id: '6', name: 'Fantasy' },
-  { id: '7', name: 'Gothic Fiction' },
-  { id: '8', name: 'Science Fiction' },
+  { id: '1', name: 'Classic Literature', imageUrl: 'https://picsum.photos/seed/cat1/400/600' },
+  { id: '2', name: 'Dystopian Fiction', imageUrl: 'https://picsum.photos/seed/cat2/400/600' },
+  { id: '3', name: 'Coming-of-Age', imageUrl: 'https://picsum.photos/seed/cat3/400/600' },
+  { id: '4', name: 'Romance', imageUrl: 'https://picsum.photos/seed/cat4/400/600' },
+  { id: '5', name: 'Adventure', imageUrl: 'https://picsum.photos/seed/cat5/400/600' },
+  { id: '6', name: 'Fantasy', imageUrl: 'https://picsum.photos/seed/cat6/400/600' },
+  { id: '7', name: 'Gothic Fiction', imageUrl: 'https://picsum.photos/seed/cat7/400/600' },
+  { id: '8', name: 'Science Fiction', imageUrl: 'https://picsum.photos/seed/cat8/400/600' },
 ];
 
 export const sampleBooks: Book[] = [

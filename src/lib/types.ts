@@ -12,6 +12,7 @@ export type Book = {
 export type Category = {
     id: string;
     name: string;
+    imageUrl?: string;
 };
 
 export type SlideshowImage = {
