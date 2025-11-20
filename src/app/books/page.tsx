@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import { BookCard } from '@/components/book-card';
 import { Input } from '@/components/ui/input';
@@ -11,9 +12,12 @@ import { BookLoader } from '@/components/book-loader';
 import { sampleBooks, sampleCategories } from '@/lib/sample-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-export default function BooksPage() {
+function BooksPageContent() {
+  const searchParams = useSearchParams();
+  const initialCategory = searchParams.get('category');
+
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory || 'all');
   const [isLoadingBooks, setIsLoadingBooks] = useState(true);
   const [books, setBooks] = useState<Book[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -34,7 +38,6 @@ export default function BooksPage() {
     const matchesSearch =
       book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       book.author.toLowerCase().includes(searchTerm.toLowerCase());
-    const categoryName = categories.find(c => c.id === book.categoryId)?.name || '';
     const matchesCategory =
       selectedCategory === 'all' || book.categoryId === selectedCategory;
     return matchesSearch && matchesCategory;
@@ -107,5 +110,13 @@ export default function BooksPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function BooksPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <BooksPageContent />
+    </Suspense>
   );
 }
