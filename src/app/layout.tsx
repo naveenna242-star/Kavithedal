@@ -7,6 +7,7 @@ import { FirebaseClientProvider } from '@/firebase';
 import { CartProvider } from '@/context/cart-context';
 import { NotificationProvider } from '@/context/notification-context';
 import { WishlistProvider } from '@/context/wishlist-context';
+import { WhatsAppButton } from '@/components/whatsapp-button';
 
 export const metadata: Metadata = {
   title: 'Kavithedal',
@@ -39,6 +40,7 @@ export default function RootLayout({
                   <Footer />
                 </div>
                 <Toaster />
+                <WhatsAppButton />
               </CartProvider>
             </WishlistProvider>
           </NotificationProvider>
