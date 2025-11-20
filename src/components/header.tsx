@@ -28,6 +28,7 @@ const navLinks = [
   { href: '/books', label: 'Books', icon: Library },
   { href: '/categories', label: 'Categories', icon: LayoutGrid },
   { href: '/about', label: 'About', icon: Info },
+  { href: '/cart', label: 'Cart', icon: ShoppingCart },
   { href: '/admin', label: 'Admin', icon: Shield, adminOnly: true },
 ];
 
@@ -102,9 +103,11 @@ export function Header() {
             </span>
           </div>
 
-          <Button variant="ghost" size="icon">
-            <ShoppingCart className="h-6 w-6" />
-            <span className="sr-only">Cart</span>
+          <Button asChild variant="ghost" size="icon">
+            <Link href="/cart">
+              <ShoppingCart className="h-6 w-6" />
+              <span className="sr-only">Cart</span>
+            </Link>
           </Button>
 
           <Sheet>

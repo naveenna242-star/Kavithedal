@@ -22,4 +22,9 @@ export type SlideshowImage = {
     linkUrl?: string;
 };
 
+export type CartItem = {
+    id: string;
+    book: Book;
+    quantity: number;
+};
     

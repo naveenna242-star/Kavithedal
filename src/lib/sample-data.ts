@@ -1,5 +1,5 @@
 
-import { Book, Category } from '@/lib/types';
+import { Book, Category, CartItem } from '@/lib/types';
 
 export const sampleCategories: Category[] = [
   { id: '1', name: 'Classic Literature', imageUrl: 'https://picsum.photos/seed/cat1/400/600' },
@@ -163,4 +163,22 @@ export const sampleBooks: Book[] = [
     imageUrl: 'https://picsum.photos/seed/book10/400/600',
     themeColor: '120 20% 95%', // Mint Green
   },
+];
+
+export const sampleCartItems: CartItem[] = [
+    {
+        id: 'ci1',
+        book: sampleBooks.find(b => b.id === '1')!,
+        quantity: 2
+    },
+    {
+        id: 'ci2',
+        book: sampleBooks.find(b => b.id === '5')!,
+        quantity: 1
+    },
+    {
+        id: 'ci3',
+        book: sampleBooks.find(b => b.id === '7')!,
+        quantity: 3
+    }
 ];
