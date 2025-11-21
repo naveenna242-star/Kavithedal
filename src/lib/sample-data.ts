@@ -41,6 +41,12 @@ export const sampleCategories: Category[] = [
   { id: '37', name: 'Hard Sci-Fi', imageUrl: 'https://picsum.photos/seed/cat37/400/600' },
   { id: '38', name: 'Fiction', imageUrl: 'https://picsum.photos/seed/cat38/400/600' },
   { id: '39', name: 'Science', imageUrl: 'https://picsum.photos/seed/cat39/400/600' },
+  { id: '40', name: 'Physics', imageUrl: 'https://picsum.photos/seed/cat40/400/600' },
+  { id: '41', name: 'Chemistry', imageUrl: 'https://picsum.photos/seed/cat41/400/600' },
+  { id: '42', name: 'Biology', imageUrl: 'https://picsum.photos/seed/cat42/400/600' },
+  { id: '43', name: 'Astronomy', imageUrl: 'https://picsum.photos/seed/cat43/400/600' },
+  { id: '44', name: 'Geology', imageUrl: 'https://picsum.photos/seed/cat44/400/600' },
+  { id: '45', name: 'Mathematics', imageUrl: 'https://picsum.photos/seed/cat45/400/600' },
   { id: '101', name: 'Young Adult', imageUrl: 'https://picsum.photos/seed/cat101/400/600' },
 ];
 
