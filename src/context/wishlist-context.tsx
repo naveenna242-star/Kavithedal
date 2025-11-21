@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import type { Book } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { useNotifications } from './notification-context';
@@ -19,6 +19,29 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
   const [wishlistItems, setWishlistItems] = useState<Book[]>([]);
   const { toast } = useToast();
   const { addNotification } = useNotifications();
+  const [isInitialized, setIsInitialized] = useState(false);
+
+  useEffect(() => {
+    try {
+      const storedWishlist = localStorage.getItem('kavithedal-wishlist');
+      if (storedWishlist) {
+        setWishlistItems(JSON.parse(storedWishlist));
+      }
+    } catch (error) {
+      console.error("Failed to load wishlist from localStorage", error);
+    }
+    setIsInitialized(true);
+  }, []);
+
+  useEffect(() => {
+    if (isInitialized) {
+      try {
+        localStorage.setItem('kavithedal-wishlist', JSON.stringify(wishlistItems));
+      } catch (error) {
+        console.error("Failed to save wishlist to localStorage", error);
+      }
+    }
+  }, [wishlistItems, isInitialized]);
 
   const isBookInWishlist = (bookId: string) => {
     return wishlistItems.some(item => item.id === bookId);
