@@ -115,89 +115,91 @@ export function Header() {
       <div className="container flex h-20 items-center justify-between">
         {/* Left Section (Logo and Mobile Menu) */}
         <div className="flex items-center gap-4">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden hover:bg-muted magnetic-effect">
-                <Menu />
-                <span className="sr-only">Toggle Menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left">
-              <Link href="/" className="mb-6 flex items-center space-x-2">
-                <BookOpen className="h-6 w-6 text-primary" />
-                <span className="font-bold font-headline text-lg">Kavithedal</span>
-              </Link>
-              <div className="flex flex-col space-y-3">
-                 <form onSubmit={handleSearchSubmit} className="relative w-full flex items-center mb-2">
-                    <Input
-                      type="search"
-                      placeholder="Search..."
-                      className="pl-10"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                    />
-                    <span className="absolute inset-y-0 left-0 flex items-center py-2 pl-3">
-                      <Search className="h-5 w-5 text-muted-foreground" />
-                    </span>
-                  </form>
-                {navLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={cn(
-                        'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
-                        pathname === link.href ? 'bg-muted' : 'text-foreground/70'
-                      )}
-                    >
-                      <link.icon className="h-5 w-5" />
-                      <span>{link.label}</span>
-                    </Link>
-                ))}
-                 <Separator className="my-2" />
+          {isClient && (
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="md:hidden hover:bg-muted magnetic-effect">
+                  <Menu />
+                  <span className="sr-only">Toggle Menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left">
+                <Link href="/" className="mb-6 flex items-center space-x-2">
+                  <BookOpen className="h-6 w-6 text-primary" />
+                  <span className="font-bold font-headline text-lg">Kavithedal</span>
+                </Link>
+                <div className="flex flex-col space-y-3">
+                   <form onSubmit={handleSearchSubmit} className="relative w-full flex items-center mb-2">
+                      <Input
+                        type="search"
+                        placeholder="Search..."
+                        className="pl-10"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                      />
+                      <span className="absolute inset-y-0 left-0 flex items-center py-2 pl-3">
+                        <Search className="h-5 w-5 text-muted-foreground" />
+                      </span>
+                    </form>
+                  {navLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className={cn(
+                          'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
+                          pathname === link.href ? 'bg-muted' : 'text-foreground/70'
+                        )}
+                      >
+                        <link.icon className="h-5 w-5" />
+                        <span>{link.label}</span>
+                      </Link>
+                  ))}
+                   <Separator className="my-2" />
 
-                {isAdmin && (
-                    <>
-                        {adminNavLinks.map(link => (
-                             <Link
-                                key={link.href}
-                                href={link.href}
-                                className={cn(
-                                    'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
-                                    pathname === link.href ? 'bg-muted' : 'text-foreground/70'
-                                )}
-                                >
-                                <link.icon className="h-5 w-5" />
-                                <span>{link.label}</span>
-                            </Link>
-                        ))}
-                        <Separator className="my-2" />
-                    </>
-                )}
+                  {isAdmin && (
+                      <>
+                          {adminNavLinks.map(link => (
+                               <Link
+                                  key={link.href}
+                                  href={link.href}
+                                  className={cn(
+                                      'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
+                                      pathname === link.href ? 'bg-muted' : 'text-foreground/70'
+                                  )}
+                                  >
+                                  <link.icon className="h-5 w-5" />
+                                  <span>{link.label}</span>
+                              </Link>
+                          ))}
+                          <Separator className="my-2" />
+                      </>
+                  )}
 
 
-                 <Link
-                      href="/cart"
-                      className={cn(
-                        'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
-                        pathname === '/cart' ? 'bg-muted' : 'text-foreground/70'
-                      )}
-                    >
-                      <ShoppingCart className="h-5 w-5" />
-                      <span>Cart</span>
-                  </Link>
                    <Link
-                      href="/wishlist"
-                      className={cn(
-                        'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
-                        pathname === '/wishlist' ? 'bg-muted' : 'text-foreground/70'
-                      )}
-                    >
-                      <Heart className="h-5 w-5" />
-                      <span>Wishlist</span>
-                  </Link>
-              </div>
-            </SheetContent>
-          </Sheet>
+                        href="/cart"
+                        className={cn(
+                          'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
+                          pathname === '/cart' ? 'bg-muted' : 'text-foreground/70'
+                        )}
+                      >
+                        <ShoppingCart className="h-5 w-5" />
+                        <span>Cart</span>
+                    </Link>
+                     <Link
+                        href="/wishlist"
+                        className={cn(
+                          'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
+                          pathname === '/wishlist' ? 'bg-muted' : 'text-foreground/70'
+                        )}
+                      >
+                        <Heart className="h-5 w-5" />
+                        <span>Wishlist</span>
+                    </Link>
+                </div>
+              </SheetContent>
+            </Sheet>
+          )}
           <Link href="/" className="flex items-center space-x-2">
             <BookOpen className="h-8 w-8 text-primary" />
             <span className="font-bold font-headline text-2xl hidden sm:inline-block">
@@ -233,7 +235,7 @@ export function Header() {
           <Button asChild variant="ghost" size="icon" className="relative magnetic-effect">
             <Link href="/wishlist">
               <Heart className="h-5 w-5" />
-              {wishlistCount > 0 && (
+              {isClient && wishlistCount > 0 && (
                 <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">{wishlistCount}</Badge>
               )}
               <span className="sr-only">Wishlist</span>
@@ -244,7 +246,7 @@ export function Header() {
             <PopoverTrigger asChild>
               <Button variant="ghost" size="icon" className="relative magnetic-effect">
                 <Bell className="h-5 w-5" />
-                {unreadCount > 0 && (
+                {isClient && unreadCount > 0 && (
                   <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">{unreadCount}</Badge>
                 )}
                 <span className="sr-only">Notifications</span>
@@ -288,7 +290,7 @@ export function Header() {
           <Button asChild variant="ghost" size="icon" className="relative magnetic-effect">
             <Link href="/cart">
               <ShoppingCart className="h-5 w-5" />
-              {cartCount > 0 && (
+              {isClient && cartCount > 0 && (
                 <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">{cartCount}</Badge>
               )}
               <span className="sr-only">Cart</span>
