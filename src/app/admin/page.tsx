@@ -80,7 +80,7 @@ export default function AdminPage() {
     defaultValues: {
       title: '',
       author: '',
-      categoryIds: [],
+      categoryIds: ["1"],
       price: 0,
       description: '',
       imageUrl: '',
@@ -161,22 +161,25 @@ export default function AdminPage() {
                   <FormField
                     control={form.control}
                     name="categoryIds"
-                    render={() => (
+                    render={({ field }) => (
                       <FormItem>
                          <FormLabel>Categories</FormLabel>
                           <Popover>
                             <PopoverTrigger asChild>
-                              <Button
-                                variant="outline"
-                                className="w-full justify-start font-normal"
-                              >
-                                {form.watch('categoryIds').length > 0
-                                  ? `${form.watch('categoryIds').length} selected`
-                                  : "Select categories"}
-                                <ChevronsUpDown className="ml-auto h-4 w-4 shrink-0 opacity-50" />
-                              </Button>
+                              <FormControl>
+                                <Button
+                                  variant="outline"
+                                  role="combobox"
+                                  className="w-full justify-between font-normal"
+                                >
+                                  {field.value.length > 0
+                                    ? `${field.value.length} selected`
+                                    : "Select categories"}
+                                  <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                </Button>
+                              </FormControl>
                             </PopoverTrigger>
-                            <PopoverContent className="p-0">
+                            <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
                               <Command>
                                 <CommandInput placeholder="Search categories..." />
                                 <CommandList>
@@ -184,37 +187,32 @@ export default function AdminPage() {
                                   <CommandGroup>
                                     <ScrollArea className="h-48">
                                       {categories?.map((category) => (
-                                         <FormField
+                                          <CommandItem
                                             key={category.id}
-                                            control={form.control}
-                                            name="categoryIds"
-                                            render={({ field }) => {
-                                              return (
-                                                <FormItem
-                                                  key={category.id}
-                                                  className="flex flex-row items-start space-x-3 space-y-0 p-2"
-                                                >
-                                                  <FormControl>
-                                                    <Checkbox
-                                                      checked={field.value?.includes(category.id)}
-                                                      onCheckedChange={(checked) => {
-                                                        return checked
-                                                          ? field.onChange([...field.value, category.id])
-                                                          : field.onChange(
-                                                              field.value?.filter(
-                                                                (value) => value !== category.id
-                                                              )
-                                                            )
-                                                      }}
-                                                    />
-                                                  </FormControl>
-                                                  <FormLabel className="font-normal">
-                                                    {category.name}
-                                                  </FormLabel>
-                                                </FormItem>
-                                              )
+                                            onSelect={() => {
+                                                const currentIds = field.value || [];
+                                                const newIds = currentIds.includes(category.id)
+                                                ? currentIds.filter((id) => id !== category.id)
+                                                : [...currentIds, category.id];
+                                                field.onChange(newIds);
                                             }}
-                                          />
+                                            >
+                                                <Checkbox
+                                                    className="mr-2"
+                                                    checked={field.value?.includes(category.id)}
+                                                    onCheckedChange={(checked) => {
+                                                        const currentIds = field.value || [];
+                                                        return checked
+                                                        ? field.onChange([...currentIds, category.id])
+                                                        : field.onChange(
+                                                            currentIds.filter(
+                                                                (value) => value !== category.id
+                                                            )
+                                                            )
+                                                    }}
+                                                />
+                                                <span>{category.name}</span>
+                                            </CommandItem>
                                       ))}
                                     </ScrollArea>
                                   </CommandGroup>
@@ -311,5 +309,3 @@ export default function AdminPage() {
     </div>
   );
 }
-
-    
