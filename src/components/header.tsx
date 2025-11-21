@@ -212,7 +212,7 @@ export function Header() {
         <div className="flex items-center justify-end gap-4 shrink-0">
           <Popover open={isSearchOpen} onOpenChange={setIsSearchOpen}>
             <PopoverTrigger asChild>
-               <Button variant="ghost" size="icon" className="magnetic-effect">
+               <Button variant="ghost" size="icon" className="magnetic-effect animate-pulse-glow">
                   <Search className="h-5 w-5" />
                   <span className="sr-only">Search</span>
                 </Button>
@@ -234,7 +234,7 @@ export function Header() {
             </PopoverContent>
           </Popover>
 
-          <Button asChild variant="ghost" size="icon" className="relative magnetic-effect">
+          <Button asChild variant="ghost" size="icon" className="relative magnetic-effect animate-pulse-glow">
             <Link href="/wishlist">
               <Heart className="h-5 w-5" />
               {isClient && wishlistCount > 0 && (
@@ -246,7 +246,7 @@ export function Header() {
           
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="ghost" size="icon" className="relative magnetic-effect">
+              <Button variant="ghost" size="icon" className="relative magnetic-effect animate-pulse-glow">
                 <Bell className="h-5 w-5" />
                 {isClient && unreadCount > 0 && (
                   <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">{unreadCount}</Badge>
@@ -289,7 +289,7 @@ export function Header() {
           </Popover>
 
 
-          <Button asChild variant="ghost" size="icon" className="relative magnetic-effect">
+          <Button asChild variant="ghost" size="icon" className="relative magnetic-effect animate-pulse-glow">
             <Link href="/cart">
               <ShoppingCart className="h-5 w-5" />
               {isClient && cartCount > 0 && (
@@ -305,7 +305,7 @@ export function Header() {
               user ? (
                 <Popover>
                   <PopoverTrigger asChild>
-                     <Button variant="ghost" className="relative h-10 w-10 rounded-full magnetic-effect p-0">
+                     <Button variant="ghost" className="relative h-10 w-10 rounded-full magnetic-effect p-0 animate-pulse-glow">
                         <Avatar>
                             <AvatarImage src={user.photoURL || undefined} alt={user.displayName || user.email || 'User'} />
                             <AvatarFallback>{user.displayName?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
@@ -344,7 +344,7 @@ export function Header() {
                   </PopoverContent>
                 </Popover>
               ) : (
-                <Button asChild variant="ghost" size="icon" className="magnetic-effect">
+                <Button asChild variant="ghost" size="icon" className="magnetic-effect animate-pulse-glow">
                   <Link href="/login">
                     <UserIcon className="h-5 w-5" />
                     <span className="sr-only">User Profile</span>

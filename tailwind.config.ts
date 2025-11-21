@@ -102,12 +102,27 @@ export default {
           'from': { '--angle': '0deg' },
           'to': { '--angle': '360deg' },
         },
+        'move-particles': {
+          '0%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+          '100%': { backgroundPosition: '0% 50%' },
+        },
+        'pulse-glow': {
+          '0%, 100%': {
+            filter: 'drop-shadow(0 0 3px hsl(var(--primary) / 0.6))',
+          },
+          '50%': {
+            filter: 'drop-shadow(0 0 6px hsl(var(--primary) / 1))',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'slide-down-and-fade-in': 'slide-down-and-fade-in 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
         'gradient-rotate': 'gradient-rotate 20s linear infinite',
+        'move-particles': 'move-particles 20s linear infinite',
+        'pulse-glow': 'pulse-glow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
       backgroundSize: {
         '400': '400% 400%',
