@@ -172,7 +172,7 @@ export default function AdminPage() {
                                   role="combobox"
                                   className="w-full justify-between font-normal"
                                 >
-                                  {field.value.length > 0
+                                  {field.value?.length > 0
                                     ? `${field.value.length} selected`
                                     : "Select categories"}
                                   <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
@@ -186,34 +186,31 @@ export default function AdminPage() {
                                   <CommandEmpty>No categories found.</CommandEmpty>
                                   <CommandGroup>
                                     <ScrollArea className="h-48">
-                                      {categories?.map((category) => (
+                                      {categories?.map((category) => {
+                                        const isSelected = field.value?.includes(category.id);
+                                        return (
                                           <CommandItem
                                             key={category.id}
                                             onSelect={() => {
-                                                const currentIds = field.value || [];
-                                                const newIds = currentIds.includes(category.id)
-                                                ? currentIds.filter((id) => id !== category.id)
-                                                : [...currentIds, category.id];
-                                                field.onChange(newIds);
+                                              if (isSelected) {
+                                                field.onChange(field.value?.filter((id) => id !== category.id));
+                                              } else {
+                                                field.onChange([...(field.value || []), category.id]);
+                                              }
                                             }}
-                                            >
-                                                <Checkbox
-                                                    className="mr-2"
-                                                    checked={field.value?.includes(category.id)}
-                                                    onCheckedChange={(checked) => {
-                                                        const currentIds = field.value || [];
-                                                        return checked
-                                                        ? field.onChange([...currentIds, category.id])
-                                                        : field.onChange(
-                                                            currentIds.filter(
-                                                                (value) => value !== category.id
-                                                            )
-                                                            )
-                                                    }}
-                                                />
-                                                <span>{category.name}</span>
-                                            </CommandItem>
-                                      ))}
+                                          >
+                                            <div className={cn(
+                                                "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
+                                                isSelected
+                                                ? "bg-primary text-primary-foreground"
+                                                : "opacity-50 [&_svg]:invisible"
+                                            )}>
+                                                <Check className="h-4 w-4" />
+                                            </div>
+                                            <span>{category.name}</span>
+                                          </CommandItem>
+                                        );
+                                      })}
                                     </ScrollArea>
                                   </CommandGroup>
                                 </CommandList>
