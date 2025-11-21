@@ -19,6 +19,8 @@ import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { collection, addDoc, doc, setDoc } from 'firebase/firestore';
 import type { Order, User } from '@/lib/types';
 import { LoadingSpinner } from '@/components/loading-spinner';
+import { generateOrderConfirmationEmail } from '@/ai/flows/order-confirmation-email';
+
 
 export default function CartPage() {
   const router = useRouter();
@@ -78,8 +80,9 @@ export default function CartPage() {
       }
 
       const ordersCollection = collection(firestore, 'users', user.uid, 'orders');
-      const newOrder: Omit<Order, 'id'> = {
+      const newOrderData: Omit<Order, 'id'> = {
           userId: user.uid,
+          email: user.email || 'No email',
           orderDate: new Date().toISOString(),
           totalAmount: total,
           shippingAddress: address,
@@ -95,7 +98,30 @@ export default function CartPage() {
           })),
       };
 
-      await addDoc(ordersCollection, newOrder);
+      const orderRef = await addDoc(ordersCollection, newOrderData);
+
+      // Simulate sending confirmation email
+      try {
+        const emailContent = await generateOrderConfirmationEmail({
+          orderId: orderRef.id,
+          customerName: user.displayName || 'Valued Customer',
+          totalAmount: total,
+          shippingAddress: address,
+          items: cartItems.map(item => ({
+            title: item.book.title,
+            quantity: item.quantity,
+            price: item.book.price
+          }))
+        });
+        console.log("--- SIMULATED EMAIL ---");
+        console.log("To:", user.email);
+        console.log("Subject:", emailContent.subject);
+        console.log("Body:", emailContent.body);
+        console.log("-----------------------");
+      } catch (emailError) {
+        console.error("Failed to generate confirmation email content:", emailError);
+        // Don't block the user flow if email generation fails
+      }
 
       clearCart();
       addNotification('Your order has been confirmed!');
