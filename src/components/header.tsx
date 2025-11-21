@@ -114,7 +114,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 animate-slide-down-and-fade-in">
       <div className="container flex h-20 items-center">
         {/* Left Section (Logo and Mobile Menu) */}
-        <div className="flex items-center gap-4 flex-1 md:flex-none">
+        <div className="flex items-center gap-4 shrink-0">
           {isClient && (
             <Sheet>
               <SheetTrigger asChild>
@@ -218,7 +218,7 @@ export function Header() {
         </nav>
 
         {/* Right Section (Search, Icons, User) */}
-        <div className="flex items-center justify-end gap-2 md:gap-4 flex-1 md:flex-none">
+        <div className="flex items-center justify-end gap-4 shrink-0">
           <form onSubmit={handleSearchSubmit} className="relative hidden w-full max-w-xs items-center md:flex">
             <Input
               type="search"
