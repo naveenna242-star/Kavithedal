@@ -30,6 +30,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { sampleCategories } from '@/lib/sample-data';
+import { LoadingSpinner } from '@/components/loading-spinner';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
@@ -106,7 +107,7 @@ export default function AdminPage() {
   }
   
   if (isUserLoading || isUserDataLoading || !userData) {
-    return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
+    return <LoadingSpinner />;
   }
   
   if (!userData.isAdmin) {

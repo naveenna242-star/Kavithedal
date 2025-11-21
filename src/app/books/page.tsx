@@ -12,6 +12,7 @@ import type { Book, Category } from '@/lib/types';
 import { BookLoader } from '@/components/book-loader';
 import { sampleBooks, sampleCategories } from '@/lib/sample-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { LoadingSpinner } from '@/components/loading-spinner';
 
 function BooksPageContent() {
   const searchParams = useSearchParams();
@@ -117,7 +118,7 @@ function BooksPageContent() {
 
 export default function BooksPage() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<LoadingSpinner />}>
       <BooksPageContent />
     </Suspense>
   );

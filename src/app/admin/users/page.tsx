@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
 import { useCollection, useFirestore, useUser, useMemoFirebase, useDoc } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
+import { LoadingSpinner } from '@/components/loading-spinner';
 
 export default function AdminUsersPage() {
   const router = useRouter();
@@ -42,7 +43,7 @@ export default function AdminUsersPage() {
 
   // Show loading state until we are certain about the user's admin status and users are loading
   if (isUserLoading || isUserDataLoading || isLoadingUsers || !userData) {
-    return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
+    return <LoadingSpinner />;
   }
   
   // Final check to prevent non-admins from seeing the page content before redirect

@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
+import { LoadingSpinner } from '@/components/loading-spinner';
 
 function OrderItemDetails({ item }: { item: any }) {
   return (
@@ -64,7 +65,7 @@ export default function AdminOrdersPage() {
 
   // Show loading state until we are certain about the user's admin status and orders are loading
   if (isUserLoading || isUserDataLoading || isLoadingOrders || !userData) {
-    return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
+    return <LoadingSpinner />;
   }
   
   // Final check to prevent non-admins from seeing the page content before redirect

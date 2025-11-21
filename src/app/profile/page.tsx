@@ -19,6 +19,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useWishlist } from '@/context/wishlist-context';
 import { BookCard } from '@/components/book-card';
 import { OrderHistory } from '@/components/order-history';
+import { LoadingSpinner } from '@/components/loading-spinner';
 
 function ProfileForm() {
   const { user } = useUser();
@@ -137,7 +138,7 @@ export default function ProfilePage() {
   };
 
   if (isUserLoading || !user) {
-    return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
+    return <LoadingSpinner />;
   }
 
   return (
