@@ -31,5 +31,9 @@ export {
     ShoppingBag,
     Check,
     ChevronsUpDown,
-    Zap
+    Zap,
+    Edit,
+    Trash2
 } from 'lucide-react';
+
+    
