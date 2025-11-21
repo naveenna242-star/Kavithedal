@@ -70,9 +70,25 @@ export default function Home() {
     <div className="flex flex-col">
       {/* Hero Section */}
       <section
-        className="w-full transition-colors duration-1000 overflow-hidden bg-secondary/50"
+        className="w-full relative transition-colors duration-1000 overflow-hidden bg-background"
       >
-        <div className="container mx-auto px-4">
+        <div className="liquid-container">
+          <div className="liquid-shape"></div>
+          <div className="liquid-shape"></div>
+          <div className="liquid-shape"></div>
+        </div>
+        {/* SVG for goo effect */}
+        <svg style={{ position: 'absolute', width: 0, height: 0 }}>
+          <defs>
+            <filter id="goo">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+              <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+              <feBlend in="SourceGraphic" in2="goo" />
+            </filter>
+          </defs>
+        </svg>
+
+        <div className="relative container mx-auto px-4 z-10">
           <div className="grid md:grid-cols-2 gap-8 items-center min-h-[60vh] md:min-h-[70vh] py-16 md:py-0">
             <div className="text-center md:text-left">
               <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-foreground">
