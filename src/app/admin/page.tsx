@@ -21,15 +21,15 @@ import { useToast } from '@/hooks/use-toast';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import type { Book, Category, User } from '@/lib/types';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useCollection, useFirestore, useUser, useMemoFirebase, useDoc } from '@/firebase';
 import { collection, addDoc, doc } from 'firebase/firestore';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Check, ChevronsUpDown } from 'lucide-react';
-import { Checkbox } from '@/components/ui/checkbox';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { sampleCategories } from '@/lib/sample-data';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
@@ -55,21 +55,20 @@ export default function AdminPage() {
   const { data: books, isLoading: isLoadingBooks } = useCollection<Book>(booksQuery);
 
   const categoriesQuery = useMemoFirebase(() => collection(firestore, 'categories'), [firestore]);
-  const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
+  const { data: dbCategories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
+
+  const categories = dbCategories && dbCategories.length > 0 ? dbCategories : sampleCategories;
 
   useEffect(() => {
-    // Wait until both user and user data are loaded
     if (isUserLoading || isUserDataLoading) {
-      return; // Still loading, do nothing yet.
+      return;
     }
 
-    // If there is no user, redirect to login
     if (!user) {
       router.push('/login');
       return;
     }
 
-    // If user data is loaded and the user is not an admin, redirect to home
     if (userData && !userData.isAdmin) {
       router.push('/');
     }
@@ -106,12 +105,10 @@ export default function AdminPage() {
     }
   }
   
-  // Show loading state until we are certain about the user's admin status
   if (isUserLoading || isUserDataLoading || !userData) {
     return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
   }
   
-  // Final check to prevent non-admins from seeing the page content before redirect
   if (!userData.isAdmin) {
      return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Redirecting...</div>;
   }
@@ -192,11 +189,10 @@ export default function AdminPage() {
                                           <CommandItem
                                             key={category.id}
                                             onSelect={() => {
-                                              if (isSelected) {
-                                                field.onChange(field.value?.filter((id) => id !== category.id));
-                                              } else {
-                                                field.onChange([...(field.value || []), category.id]);
-                                              }
+                                              const newSelection = isSelected
+                                                ? field.value?.filter((id) => id !== category.id)
+                                                : [...(field.value || []), category.id];
+                                              field.onChange(newSelection);
                                             }}
                                           >
                                             <div className={cn(
