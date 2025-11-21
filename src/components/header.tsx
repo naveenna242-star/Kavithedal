@@ -107,16 +107,10 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center">
+      <div className="container flex h-20 items-center justify-between">
         {/* Left Section (Logo and Mobile Menu) */}
-        <div className="flex items-center gap-4 md:gap-6">
-          <Link href="/" className="flex items-center space-x-2">
-            <BookOpen className="h-8 w-8 text-primary" />
-            <span className="font-bold font-headline text-2xl hidden sm:inline-block">
-              Kavithedal
-            </span>
-          </Link>
-           <Sheet>
+        <div className="flex items-center gap-4">
+          <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden hover:bg-muted magnetic-effect">
                 <Menu />
@@ -199,10 +193,16 @@ export function Header() {
               </div>
             </SheetContent>
           </Sheet>
+          <Link href="/" className="flex items-center space-x-2">
+            <BookOpen className="h-8 w-8 text-primary" />
+            <span className="font-bold font-headline text-2xl hidden sm:inline-block">
+              Kavithedal
+            </span>
+          </Link>
         </div>
 
         {/* Center Section (Desktop Navigation) */}
-        <nav className="hidden items-center justify-center flex-1 space-x-6 text-base font-medium md:flex">
+        <nav className="hidden items-center justify-center flex-1 space-x-8 text-base font-medium md:flex">
             {navLinks.map((link) => (
                 <NavLink key={link.href} href={link.href}>
                     {link.label}
@@ -211,7 +211,7 @@ export function Header() {
         </nav>
 
         {/* Right Section (Search, Icons, User) */}
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-2 md:gap-4">
           <form onSubmit={handleSearchSubmit} className="relative hidden w-full max-w-xs items-center md:flex">
             <Input
               type="search"
