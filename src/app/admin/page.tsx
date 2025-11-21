@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -19,11 +20,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import type { Book, Category } from '@/lib/types';
+import type { Book, Category, User } from '@/lib/types';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { useCollection, useFirestore, useUser, useMemoFirebase } from '@/firebase';
-import { collection, addDoc } from 'firebase/firestore';
+import { useCollection, useFirestore, useUser, useMemoFirebase, useDoc } from '@/firebase';
+import { collection, addDoc, doc } from 'firebase/firestore';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
@@ -41,6 +42,9 @@ export default function AdminPage() {
   const { user, isUserLoading } = useUser();
   const [isAdmin, setIsAdmin] = useState(false);
 
+  const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
+
   const booksQuery = useMemoFirebase(() => collection(firestore, 'books'), [firestore]);
   const { data: books, isLoading: isLoadingBooks } = useCollection<Book>(booksQuery);
 
@@ -48,22 +52,16 @@ export default function AdminPage() {
   const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
   useEffect(() => {
-    if (!isUserLoading) {
+    if (!isUserLoading && !isUserDataLoading) {
       if (!user) {
         router.push('/login');
+      } else if (!userData?.isAdmin) {
+        router.push('/');
       } else {
-        // In a real app, you'd check a custom claim or a document in Firestore
-        // For now, we'll check the email.
-        const adminEmail = "naveenna242@gmail.com";
-        const userIsAdmin = user.email === adminEmail;
-        if (!userIsAdmin) {
-          router.push('/');
-        } else {
-          setIsAdmin(true);
-        }
+        setIsAdmin(true);
       }
     }
-  }, [user, isUserLoading, router]);
+  }, [user, isUserLoading, userData, isUserDataLoading, router]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -95,7 +93,7 @@ export default function AdminPage() {
     }
   }
   
-  if (isUserLoading || !isAdmin) {
+  if (isUserLoading || isUserDataLoading || !isAdmin) {
     return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
   }
 

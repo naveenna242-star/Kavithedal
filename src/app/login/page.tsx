@@ -10,9 +10,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { LogIn } from 'lucide-react';
-import { useAuth, useFirestore } from '@/firebase';
+import { useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
+import type { User } from '@/lib/types';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -27,73 +28,45 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
 
-    if (email === 'naveenna242@gmail.com' && password === 'naveen123##') {
-      try {
-        const userCredential = await signInWithEmailAndPassword(auth, 'naveenna242@gmail.com', password);
-        const userRef = doc(firestore, 'users', userCredential.user.uid);
-        await setDoc(userRef, { isAdmin: true }, { merge: true });
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      const userRef = doc(firestore, 'users', user.uid);
+      
+      // Check if user is admin
+      const userDoc = await getDoc(userRef);
+      const userData = userDoc.data() as User;
 
-        toast({
+      if (userData?.isAdmin) {
+         await updateDoc(userRef, { lastLogin: new Date().toISOString() });
+         toast({
           title: 'Admin Login Successful',
           description: 'Welcome back, Admin!',
         });
         router.push('/admin');
-      } catch (error: any) {
-        if (error.code === 'auth/user-not-found') {
-          try {
-            const userCredential = await createUserWithEmailAndPassword(auth, 'naveenna242@gmail.com', password);
-            const user = userCredential.user;
-            const userRef = doc(firestore, 'users', user.uid);
-            const now = new Date().toISOString();
-            await setDoc(userRef, {
-                id: user.uid,
-                name: 'Admin',
-                email: user.email,
-                isAdmin: true,
-                signupDate: now,
-                lastLogin: now,
-            });
-            toast({
-              title: 'Admin Account Created & Logged In',
-              description: 'Welcome, Admin!',
-            });
-            router.push('/admin');
-          } catch (creationError: any) {
-              toast({
-                variant: 'destructive',
-                title: 'Admin Login Failed',
-                description: creationError.message || 'Could not create or log in as admin.',
-              });
-          }
-        } else {
-             toast({
-              variant: 'destructive',
-              title: 'Admin Login Failed',
-              description: error.message || 'Could not log in as admin.',
-            });
-        }
-      } finally {
-        setIsLoading(false);
+      } else {
+         await updateDoc(userRef, { lastLogin: new Date().toISOString() });
+         toast({
+          title: 'Login Successful',
+          description: 'Welcome back!',
+        });
+        router.push('/');
       }
-      return;
-    }
 
-
-    try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      const userRef = doc(firestore, 'users', userCredential.user.uid);
-      await updateDoc(userRef, { lastLogin: new Date().toISOString() });
-      toast({
-        title: 'Login Successful',
-        description: 'Welcome back!',
-      });
-      router.push('/');
     } catch (error: any) {
-      toast({
-        variant: 'destructive',
-        title: 'Login Failed',
-        description: error.message || 'Invalid email or password. Please try again.',
-      });
+      if (error.code === 'auth/user-not-found') {
+        toast({
+          variant: 'destructive',
+          title: 'Login Failed',
+          description: 'No account found with this email. Please sign up.',
+        });
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Login Failed',
+          description: error.message || 'Invalid email or password. Please try again.',
+        });
+      }
     } finally {
       setIsLoading(false);
     }

@@ -8,33 +8,32 @@ import { Badge } from '@/components/ui/badge';
 import type { User } from '@/lib/types';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
-import { useCollection, useFirestore, useUser, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { useCollection, useFirestore, useUser, useMemoFirebase, useDoc } from '@/firebase';
+import { collection, doc } from 'firebase/firestore';
 
 export default function AdminUsersPage() {
   const router = useRouter();
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
   const [isAdmin, setIsAdmin] = useState(false);
+
+  const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
   
-  const usersQuery = useMemoFirebase(() => collection(firestore, 'users'), [firestore]);
+  const usersQuery = useMemoFirebase(() => isAdmin ? collection(firestore, 'users') : null, [firestore, isAdmin]);
   const { data: users, isLoading: isLoadingUsers } = useCollection<User>(usersQuery);
 
   useEffect(() => {
-     if (!isUserLoading) {
+     if (!isUserLoading && !isUserDataLoading) {
       if (!user) {
         router.push('/login');
+      } else if (!userData?.isAdmin) {
+        router.push('/');
       } else {
-        const adminEmail = "naveenna242@gmail.com";
-        const userIsAdmin = user.email === adminEmail;
-        if (!userIsAdmin) {
-          router.push('/');
-        } else {
-          setIsAdmin(true);
-        }
+        setIsAdmin(true);
       }
     }
-  }, [user, isUserLoading, router]);
+  }, [user, isUserLoading, userData, isUserDataLoading, router]);
 
   if (isUserLoading || !isAdmin || isLoadingUsers) {
     return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
@@ -63,14 +62,14 @@ export default function AdminUsersPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {users?.map((user) => (
-                <TableRow key={user.id}>
-                  <TableCell className="font-medium">{user.name}</TableCell>
-                  <TableCell>{user.email}</TableCell>
-                  <TableCell>{format(new Date(user.signupDate), 'PPP')}</TableCell>
-                  <TableCell>{format(new Date(user.lastLogin), 'PPP p')}</TableCell>
+              {users?.map((u) => (
+                <TableRow key={u.id}>
+                  <TableCell className="font-medium">{u.name}</TableCell>
+                  <TableCell>{u.email}</TableCell>
+                  <TableCell>{format(new Date(u.signupDate), 'PPP')}</TableCell>
+                  <TableCell>{format(new Date(u.lastLogin), 'PPP p')}</TableCell>
                   <TableCell className="text-right">
-                    {user.isAdmin ? (
+                    {u.isAdmin ? (
                       <Badge variant="destructive">Admin</Badge>
                     ) : (
                       <Badge variant="secondary">Customer</Badge>
