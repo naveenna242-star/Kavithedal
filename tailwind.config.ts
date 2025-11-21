@@ -99,16 +99,18 @@ export default {
           }
         },
         'gradient': {
-          '0%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-          '100%': { backgroundPosition: '0% 50%' },
+          '0%': { backgroundPosition: '0% 0%' },
+          '25%': { backgroundPosition: '50% 50%' },
+          '50%': { backgroundPosition: '100% 100%' },
+          '75%': { backgroundPosition: '50% 50%' },
+          '100%': { backgroundPosition: '0% 0%' },
         }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'slide-down-and-fade-in': 'slide-down-and-fade-in 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-        'gradient-bg': 'gradient 15s ease infinite',
+        'gradient-bg': 'gradient 20s ease infinite',
       },
       backgroundSize: {
         '400': '400% 400%',
@@ -117,5 +119,3 @@ export default {
   },
   plugins: [require('tailwindcss-animate')],
 } satisfies Config;
-
-    

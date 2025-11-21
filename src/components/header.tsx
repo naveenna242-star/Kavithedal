@@ -113,8 +113,8 @@ export function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 animate-slide-down-and-fade-in animate-gradient-bg">
-      <div className="container flex h-20 items-center justify-between">
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 bg-gradient-to-br from-primary/10 via-background to-accent/10 backdrop-blur supports-[backdrop-filter]:bg-background/60 animate-slide-down-and-fade-in animate-gradient-bg bg-400">
+      <div className="container flex h-20 items-center">
         {/* Left Section (Logo and Mobile Menu) */}
         <div className="flex items-center gap-4 shrink-0">
           {isClient && (
@@ -208,7 +208,7 @@ export function Header() {
         </nav>
 
         {/* Right Section (Search, Icons, User) */}
-        <div className="flex items-center justify-end gap-4 shrink-0">
+        <div className="flex items-center justify-end gap-2 shrink-0">
           <Popover open={isSearchOpen} onOpenChange={setIsSearchOpen}>
             <PopoverTrigger asChild>
                <Button variant="ghost" size="icon" className="magnetic-effect">
