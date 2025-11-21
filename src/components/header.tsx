@@ -125,67 +125,70 @@ export function Header() {
                   <span className="sr-only">Toggle Menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="bg-cream-100">
-                <Link href="/" className="mb-6 flex items-center space-x-2">
-                  <BookOpen className="h-6 w-6 text-primary" />
-                  <span className="font-bold font-headline text-lg">Kavithedal</span>
-                </Link>
-                <div className="flex flex-col space-y-3">
-                  {navLinks.map((link) => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        className={cn(
-                          'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
-                          pathname === link.href ? 'bg-muted' : 'text-foreground/70'
-                        )}
-                      >
-                        <link.icon className="h-5 w-5" />
-                        <span>{link.label}</span>
-                      </Link>
-                  ))}
-                   <Separator className="my-2" />
-
-                  {isAdmin && (
-                      <>
-                          {adminNavLinks.map(link => (
-                               <Link
-                                  key={link.href}
-                                  href={link.href}
-                                  className={cn(
-                                      'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
-                                      pathname === link.href ? 'bg-muted' : 'text-foreground/70'
-                                  )}
-                                  >
-                                  <link.icon className="h-5 w-5" />
-                                  <span>{link.label}</span>
-                              </Link>
-                          ))}
-                          <Separator className="my-2" />
-                      </>
-                  )}
-
-
-                   <Link
-                        href="/cart"
-                        className={cn(
-                          'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
-                          pathname === '/cart' ? 'bg-muted' : 'text-foreground/70'
-                        )}
-                      >
-                        <ShoppingCart className="h-5 w-5" />
-                        <span>Cart</span>
+              <SheetContent side="left" className="bg-cream-100 bg-[url('https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400')] bg-cover bg-center">
+                 <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
+                 <div className="relative h-full overflow-y-auto">
+                    <Link href="/" className="mb-6 flex items-center space-x-2">
+                    <BookOpen className="h-6 w-6 text-primary" />
+                    <span className="font-bold font-headline text-lg">Kavithedal</span>
                     </Link>
-                     <Link
-                        href="/wishlist"
-                        className={cn(
-                          'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
-                          pathname === '/wishlist' ? 'bg-muted' : 'text-foreground/70'
-                        )}
-                      >
-                        <Heart className="h-5 w-5" />
-                        <span>Wishlist</span>
-                    </Link>
+                    <div className="flex flex-col space-y-3">
+                    {navLinks.map((link) => (
+                        <Link
+                            key={link.href}
+                            href={link.href}
+                            className={cn(
+                            'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted/50',
+                            pathname === link.href ? 'bg-muted/50' : 'text-foreground/70'
+                            )}
+                        >
+                            <link.icon className="h-5 w-5" />
+                            <span>{link.label}</span>
+                        </Link>
+                    ))}
+                    <Separator className="my-2" />
+
+                    {isAdmin && (
+                        <>
+                            {adminNavLinks.map(link => (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className={cn(
+                                        'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted/50',
+                                        pathname === link.href ? 'bg-muted/50' : 'text-foreground/70'
+                                    )}
+                                    >
+                                    <link.icon className="h-5 w-5" />
+                                    <span>{link.label}</span>
+                                </Link>
+                            ))}
+                            <Separator className="my-2" />
+                        </>
+                    )}
+
+
+                    <Link
+                            href="/cart"
+                            className={cn(
+                            'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted/50',
+                            pathname === '/cart' ? 'bg-muted/50' : 'text-foreground/70'
+                            )}
+                        >
+                            <ShoppingCart className="h-5 w-5" />
+                            <span>Cart</span>
+                        </Link>
+                        <Link
+                            href="/wishlist"
+                            className={cn(
+                            'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted/50',
+                            pathname === '/wishlist' ? 'bg-muted/50' : 'text-foreground/70'
+                            )}
+                        >
+                            <Heart className="h-5 w-5" />
+                            <span>Wishlist</span>
+                        </Link>
+                    </div>
                 </div>
               </SheetContent>
             </Sheet>
@@ -354,3 +357,5 @@ export function Header() {
     </header>
   );
 }
+
+    
