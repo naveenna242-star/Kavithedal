@@ -174,16 +174,25 @@
     transform: scale(1.15);
   }
 
-  .bg-particle-gradient {
-    background-image: 
-      radial-gradient(circle at 10% 20%, hsla(var(--primary), 0.5) 1px, transparent 1px),
-      radial-gradient(circle at 80% 30%, hsla(var(--accent), 0.5) 1px, transparent 1px),
-      radial-gradient(circle at 30% 90%, hsla(var(--primary), 0.3) 1px, transparent 1px),
-      radial-gradient(circle at 50% 50%, hsla(var(--accent), 0.3) 1px, transparent 1px),
-      radial-gradient(circle at 90% 80%, hsla(var(--primary), 0.4) 1px, transparent 1px);
-    background-size: 300px 300px, 400px 400px, 250px 250px, 350px 350px, 200px 200px;
+  .animated-wave {
+    background: linear-gradient(-45deg, hsla(var(--c1, var(--primary))), hsla(var(--c2, var(--accent))), hsla(var(--c3, var(--secondary))), hsla(var(--c4, var(--background))));
+    background-size: 400% 400%;
+    animation: wave-animation 15s ease infinite;
   }
 }
+
+@keyframes wave-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 
 @keyframes book-spin {
   0% {
@@ -200,14 +209,5 @@
   }
   80%, 100% {
     transform: rotateY(-180deg);
-  }
-}
-
-@keyframes move-particles {
-  0% {
-    background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
-  }
-  100% {
-    background-position: -300px -300px, -400px -400px, 250px -250px, 350px -350px, -200px 200px;
   }
 }
