@@ -86,7 +86,7 @@ export default function LoginPage() {
 
     } catch (error: any) {
       // Special case: If admin tries to log in and doesn't exist, create the account.
-      if (email === 'naveenna242@gmail.com' && error.code === 'auth/user-not-found') {
+      if (email === 'naveenprakash1424@gmail.com' && error.code === 'auth/user-not-found') {
         await handleAdminSetup();
       } else if (error.code === 'auth/user-not-found') {
         toast({
