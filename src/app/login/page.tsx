@@ -12,7 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { LogIn, Eye, EyeOff } from 'lucide-react';
 import { useAuth, useFirestore } from '@/firebase';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
-import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 import type { User } from '@/lib/types';
 
 export default function LoginPage() {
@@ -31,14 +31,16 @@ export default function LoginPage() {
       const user = userCredential.user;
       const userRef = doc(firestore, 'users', user.uid);
       const now = new Date().toISOString();
+      
+      // Use setDoc to create the admin user with isAdmin: true
       await setDoc(userRef, { 
         isAdmin: true,
         id: user.uid,
         email: user.email,
-        name: 'Admin',
+        name: 'Admin', // Default name for admin
         signupDate: now,
         lastLogin: now,
-      }, { merge: true });
+      });
 
       toast({
         title: 'Admin Account Created',
@@ -65,7 +67,8 @@ export default function LoginPage() {
       const user = userCredential.user;
       const userRef = doc(firestore, 'users', user.uid);
       
-      await updateDoc(userRef, { lastLogin: new Date().toISOString() });
+      // Use setDoc with merge: true to safely update or create the document.
+      await setDoc(userRef, { lastLogin: new Date().toISOString() }, { merge: true });
       
       const userDoc = await getDoc(userRef);
       const userData = userDoc.data() as User;
@@ -88,17 +91,17 @@ export default function LoginPage() {
       // Special case: If admin tries to log in and doesn't exist, create the account.
       if (email === 'naveenprakash1424@gmail.com' && error.code === 'auth/user-not-found') {
         await handleAdminSetup();
-      } else if (error.code === 'auth/user-not-found') {
+      } else if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
         toast({
           variant: 'destructive',
           title: 'Login Failed',
-          description: 'No account found with this email. Please sign up.',
+          description: 'Invalid email or password. Please try again or sign up.',
         });
       } else {
         toast({
           variant: 'destructive',
           title: 'Login Failed',
-          description: error.message || 'Invalid email or password. Please try again.',
+          description: error.message || 'An unexpected error occurred.',
         });
       }
     } finally {
