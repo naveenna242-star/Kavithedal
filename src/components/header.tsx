@@ -114,7 +114,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 bg-gradient-to-br from-primary/10 via-background to-accent/10 backdrop-blur supports-[backdrop-filter]:bg-background/60 animate-slide-down-and-fade-in animate-gradient-bg bg-400">
-      <div className="container flex h-20 items-center">
+      <div className="container flex h-20 items-center justify-between">
         {/* Left Section (Logo and Mobile Menu) */}
         <div className="flex items-center gap-4 shrink-0">
           {isClient && (
