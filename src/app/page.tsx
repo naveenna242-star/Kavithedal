@@ -9,7 +9,6 @@ import { useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { BookCard } from '@/components/book-card';
 import { BookLoader } from '@/components/book-loader';
-import { sampleBooks, sampleCategories } from '@/lib/sample-data';
 import { useState, useEffect, useCallback } from 'react';
 import type { Book, Category } from '@/lib/types';
 import {
@@ -22,22 +21,20 @@ import {
 } from '@/components/ui/carousel';
 import { cn } from '@/lib/utils';
 import { CategoryCard } from '@/components/category-card';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, limit, query } from 'firebase/firestore';
 
 export default function Home() {
-  const [isLoadingBooks, setIsLoadingBooks] = useState(true);
-  const [books, setBooks] = useState<Book[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
 
-  useEffect(() => {
-    // Simulate fetching data
-    setTimeout(() => {
-      setBooks(sampleBooks);
-      setCategories(sampleCategories);
-      setIsLoadingBooks(false);
-    }, 1000);
-  }, []);
+  const firestore = useFirestore();
+
+  const booksQuery = useMemoFirebase(() => query(collection(firestore, 'books'), limit(10)), [firestore]);
+  const { data: books, isLoading: isLoadingBooks } = useCollection<Book>(booksQuery);
+
+  const categoriesQuery = useMemoFirebase(() => query(collection(firestore, 'categories'), limit(5)), [firestore]);
+  const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
   const heroBooks = books?.slice(0, 5) || [];
 
@@ -60,7 +57,7 @@ export default function Home() {
   }, [api, handleSlideChange]);
 
   const featuredBooks = books?.slice(0, 10) || [];
-  const featuredCategories = categories?.slice(0, 5) || [];
+  const featuredCategories = categories || [];
   
   const autoplayPlugin = useRef(
     Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true })
@@ -133,9 +130,17 @@ export default function Home() {
             Shop by Category
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8">
-            {featuredCategories.map((category) => (
-              <CategoryCard key={category.id} category={category} />
-            ))}
+            {isLoadingCategories ? (
+               [...Array(5)].map((_, i) => (
+                <div key={i} className="flex justify-center items-center h-full">
+                  <div className="w-full aspect-[2/3] bg-muted rounded-lg animate-pulse" />
+                </div>
+              ))
+            ) : (
+              featuredCategories.map((category) => (
+                <CategoryCard key={category.id} category={category} />
+              ))
+            )}
           </div>
            <div className="text-center mt-12">
             <Button asChild variant="outline">
@@ -176,3 +181,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

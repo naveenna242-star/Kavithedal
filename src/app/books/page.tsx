@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import { BookCard } from '@/components/book-card';
@@ -10,9 +10,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Search } from 'lucide-react';
 import type { Book, Category } from '@/lib/types';
 import { BookLoader } from '@/components/book-loader';
-import { sampleBooks, sampleCategories } from '@/lib/sample-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { LoadingSpinner } from '@/components/loading-spinner';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
 function BooksPageContent() {
   const searchParams = useSearchParams();
@@ -21,21 +22,16 @@ function BooksPageContent() {
 
   const [searchTerm, setSearchTerm] = useState(initialSearch || '');
   const [selectedCategory, setSelectedCategory] = useState(initialCategory || 'all');
-  const [isLoadingBooks, setIsLoadingBooks] = useState(true);
-  const [books, setBooks] = useState<Book[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
+  
+  const firestore = useFirestore();
+
+  const booksQuery = useMemoFirebase(() => collection(firestore, 'books'), [firestore]);
+  const { data: books, isLoading: isLoadingBooks } = useCollection<Book>(booksQuery);
+
+  const categoriesQuery = useMemoFirebase(() => collection(firestore, 'categories'), [firestore]);
+  const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
   const heroImage = PlaceHolderImages.find(p => p.id === 'books-hero');
-
-  useEffect(() => {
-    // Simulate fetching data
-    setTimeout(() => {
-      setBooks(sampleBooks);
-      setCategories(sampleCategories);
-      setIsLoadingBooks(false);
-    }, 1000);
-  }, []);
-
 
   const filteredBooks = books?.filter((book) => {
     const matchesSearch =
@@ -92,7 +88,7 @@ function BooksPageContent() {
           </Select>
         </div>
 
-        {isLoadingBooks ? (
+        {isLoadingBooks || isLoadingCategories ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
             {Array.from({ length: 10 }).map((_, i) => (
                <div key={i} className="flex justify-center items-center h-full">
@@ -123,3 +119,5 @@ export default function BooksPage() {
     </Suspense>
   );
 }
+
+    

@@ -3,7 +3,7 @@
 
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { sampleBooks, sampleReviews } from '@/lib/sample-data';
+import { sampleReviews } from '@/lib/sample-data';
 import type { Book, Review } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -14,8 +14,12 @@ import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useCart } from '@/context/cart-context';
+import { useDoc, useFirestore, useMemoFirebase, useCollection } from '@/firebase';
+import { doc, collection, query, where, limit } from 'firebase/firestore';
+import { LoadingSpinner } from '@/components/loading-spinner';
+import { BookLoader } from '@/components/book-loader';
 
 export default function BookDetailPage() {
   const params = useParams();
@@ -25,12 +29,27 @@ export default function BookDetailPage() {
   const { addToCart } = useCart();
   const [rating, setRating] = useState(0);
 
-  const book: Book | undefined = sampleBooks.find((b) => b.id === id);
+  const firestore = useFirestore();
 
-  const relatedBooks = book
-    ? sampleBooks.filter((b) => b.categoryIds.some(catId => book.categoryIds.includes(catId)) && b.id !== book.id).slice(0, 5)
-    : [];
-    
+  const bookRef = useMemoFirebase(() => {
+    if (!firestore || !id) return null;
+    return doc(firestore, 'books', id as string);
+  }, [firestore, id]);
+
+  const { data: book, isLoading: isLoadingBook } = useDoc<Book>(bookRef);
+
+  const relatedBooksQuery = useMemoFirebase(() => {
+    if (!firestore || !book || book.categoryIds.length === 0) return null;
+    return query(
+      collection(firestore, 'books'),
+      where('categoryIds', 'array-contains-any', book.categoryIds),
+      where('__name__', '!=', book.id),
+      limit(5)
+    );
+  }, [firestore, book]);
+
+  const { data: relatedBooks, isLoading: isLoadingRelated } = useCollection<Book>(relatedBooksQuery);
+
   const reviews = sampleReviews.filter(r => r.bookId === id);
   const averageRating = reviews.length > 0 ? reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length : 0;
 
@@ -52,6 +71,10 @@ export default function BookDetailPage() {
       description: 'Thank you for your feedback!',
     });
   };
+
+  if (isLoadingBook) {
+    return <LoadingSpinner />;
+  }
 
   if (!book) {
     return (
@@ -183,12 +206,20 @@ export default function BookDetailPage() {
       <div className="mt-16 md:mt-24">
         <h2 className="font-headline text-3xl font-bold text-center mb-12">Related Books</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
-            {relatedBooks.map((relatedBook) => (
-              <BookCard key={relatedBook.id} book={relatedBook} />
-            ))}
+            {isLoadingRelated ? (
+              Array.from({ length: 5 }).map((_, i) => <BookLoader key={i} />)
+            ) : relatedBooks && relatedBooks.length > 0 ? (
+              relatedBooks.map((relatedBook) => (
+                <BookCard key={relatedBook.id} book={relatedBook} />
+              ))
+            ) : (
+              <p>No related books found.</p>
+            )}
           </div>
       </div>
 
     </div>
   );
 }
+
+    
