@@ -1,23 +1,17 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
-import type { Category } from '@/lib/types';
-import { Skeleton } from '@/components/ui/skeleton';
-import { sampleCategories } from '@/lib/sample-data';
 import { CategoryCard } from '@/components/category-card';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import type { Category } from '@/lib/types';
+import { collection } from 'firebase/firestore';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function CategoriesPage() {
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const firestore = useFirestore();
 
-  useEffect(() => {
-    // Simulate fetching data
-    setTimeout(() => {
-      setCategories(sampleCategories);
-      setIsLoading(false);
-    }, 500);
-  }, []);
+  const categoriesQuery = useMemoFirebase(() => collection(firestore, 'categories'), [firestore]);
+  const { data: categories, isLoading } = useCollection<Category>(categoriesQuery);
 
   return (
     <div className="container mx-auto px-4 py-12 md:py-20">
@@ -28,16 +22,22 @@ export default function CategoriesPage() {
 
       {isLoading ? (
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className="h-96 w-full" />
+          {Array.from({ length: 10 }).map((_, i) => (
+             <div key={i} className="flex justify-center items-center h-full">
+                <Skeleton className="h-96 w-full" />
+              </div>
           ))}
         </div>
-      ) : (
+      ) : categories && categories.length > 0 ? (
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
-          {categories?.map((category) => (
+          {categories.map((category) => (
             <CategoryCard key={category.id} category={category} />
           ))}
         </div>
+      ) : (
+         <div className="text-center py-20">
+            <p className="text-xl text-muted-foreground">No categories found.</p>
+          </div>
       )}
     </div>
   );
