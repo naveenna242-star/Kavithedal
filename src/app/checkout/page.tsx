@@ -7,7 +7,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { useCart } from '@/context/cart-context';
@@ -20,6 +19,8 @@ import { LoadingSpinner } from '@/components/loading-spinner';
 import { generateOrderConfirmationEmail } from '@/ai/flows/order-confirmation-email';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useEffect, useState } from 'react';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 
 const addressSchema = z.object({
   fullName: z.string().min(2, { message: "Full name must be at least 2 characters." }),
@@ -33,6 +34,7 @@ const addressSchema = z.object({
   state: z.string().min(2, { message: "Please enter a state." }),
 });
 
+type CheckoutStep = 'address' | 'payment';
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -42,6 +44,8 @@ export default function CheckoutPage() {
   const { addNotification } = useNotifications();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [step, setStep] = useState<CheckoutStep>('address');
+  const [paymentMethod, setPaymentMethod] = useState<Order['paymentMethod']>('COD');
 
   const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
@@ -84,25 +88,30 @@ export default function CheckoutPage() {
   }, [user, isUserLoading, router]);
 
   useEffect(() => {
-    // Only redirect if the cart is empty *after* initial loading is done
-    if (!isUserLoading && cartItems.length === 0) {
+    if (!isUserLoading && !isUserDataLoading && cartItems.length === 0) {
       router.push('/books');
     }
-  }, [isUserLoading, cartItems, router]);
+  }, [isUserLoading, isUserDataLoading, cartItems.length, router]);
 
 
   const shipping = cartItems.length > 0 ? 5.00 : 0;
   const total = cartTotal + shipping;
+  
+  const handleAddressSubmit = (values: z.infer<typeof addressSchema>) => {
+    // This function just moves to the next step
+    setStep('payment');
+  }
 
-  async function onSubmit(values: z.infer<typeof addressSchema>) {
+  async function handlePlaceOrder() {
     if (!user || !userDocRef) {
       toast({ variant: 'destructive', title: 'Authentication Error', description: 'You must be logged in to place an order.' });
       return;
     }
     setIsSubmitting(true);
+    const addressValues = form.getValues();
 
     try {
-        await setDoc(userDocRef, { address: values, phoneNumber: values.mobileNumber, name: values.fullName }, { merge: true });
+        await setDoc(userDocRef, { address: addressValues, phoneNumber: addressValues.mobileNumber, name: addressValues.fullName }, { merge: true });
         
         const ordersCollection = collection(firestore, 'users', user.uid, 'orders');
         const newOrder: Omit<Order, 'id'> = {
@@ -110,8 +119,8 @@ export default function CheckoutPage() {
             email: user.email || 'No email',
             orderDate: new Date().toISOString(),
             totalAmount: total,
-            shippingAddress: values,
-            paymentMethod: 'COD', // Assuming Cash on Delivery
+            shippingAddress: addressValues,
+            paymentMethod: paymentMethod,
             status: 'Processing',
             items: cartItems.map(item => ({
                 id: item.book.id,
@@ -128,9 +137,9 @@ export default function CheckoutPage() {
         try {
             const emailContent = await generateOrderConfirmationEmail({
               orderId: orderRef.id,
-              customerName: values.fullName,
+              customerName: addressValues.fullName,
               totalAmount: total,
-              shippingAddress: `${values.flat}, ${values.area}, ${values.city}, ${values.state} ${values.pincode}`,
+              shippingAddress: `${addressValues.flat}, ${addressValues.area}, ${addressValues.city}, ${addressValues.state} ${addressValues.pincode}`,
               items: cartItems.map(item => ({ title: item.book.title, quantity: item.quantity, price: item.book.price }))
             });
             console.log("--- SIMULATED EMAIL ---", emailContent);
@@ -153,13 +162,14 @@ export default function CheckoutPage() {
   if (isUserLoading || isUserDataLoading || !user || cartItems.length === 0) {
     return <LoadingSpinner />;
   }
-
+  
+  const addressValues = form.getValues();
 
   return (
     <div className="container mx-auto px-4 py-12 md:py-20">
       <div className="text-center mb-12">
         <h1 className="font-headline text-4xl md:text-5xl font-bold">
-          Shipping Details
+          {step === 'address' ? 'Shipping Details' : 'Payment Method'}
         </h1>
       </div>
 
@@ -167,82 +177,112 @@ export default function CheckoutPage() {
         <div className="lg:col-span-2">
              <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline text-2xl">Delivery Address</CardTitle>
+                    <CardTitle className="font-headline text-2xl">
+                       {step === 'address' ? 'Delivery Address' : 'Confirm Order'}
+                    </CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Form {...form}>
-                        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                           <div className="grid md:grid-cols-2 gap-4">
-                                <FormField control={form.control} name="country" render={({ field }) => (
+                    {step === 'address' ? (
+                        <Form {...form}>
+                            <form id="address-form" onSubmit={form.handleSubmit(handleAddressSubmit)} className="space-y-4">
+                               <div className="grid md:grid-cols-2 gap-4">
+                                    <FormField control={form.control} name="country" render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Country</FormLabel>
+                                            <FormControl><Input placeholder="e.g. India" {...field} /></FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}/>
+                                    <FormField control={form.control} name="fullName" render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Full Name</FormLabel>
+                                            <FormControl><Input placeholder="e.g. Jane Doe" {...field} /></FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}/>
+                               </div>
+                                 <FormField control={form.control} name="mobileNumber" render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Country</FormLabel>
-                                        <FormControl><Input placeholder="e.g. India" {...field} /></FormControl>
+                                        <FormLabel>Mobile Number</FormLabel>
+                                        <FormControl><Input type="tel" placeholder="e.g. 123-456-7890" {...field} /></FormControl>
                                         <FormMessage />
                                     </FormItem>
                                 )}/>
-                                <FormField control={form.control} name="fullName" render={({ field }) => (
+                                <FormField control={form.control} name="flat" render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Full Name</FormLabel>
-                                        <FormControl><Input placeholder="e.g. Jane Doe" {...field} /></FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}/>
-                           </div>
-                             <FormField control={form.control} name="mobileNumber" render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Mobile Number</FormLabel>
-                                    <FormControl><Input type="tel" placeholder="e.g. 123-456-7890" {...field} /></FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}/>
-                            <FormField control={form.control} name="flat" render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Flat, House no., Building, Company, Apartment</FormLabel>
-                                    <FormControl><Input {...field} /></FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}/>
-                            <FormField control={form.control} name="area" render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Area, Street, Sector, Village</FormLabel>
-                                    <FormControl><Input {...field} /></FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}/>
-                             <FormField control={form.control} name="landmark" render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Landmark</FormLabel>
-                                    <FormControl><Input placeholder="e.g. Near City Park" {...field} /></FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}/>
-                             <div className="grid md:grid-cols-3 gap-4">
-                                <FormField control={form.control} name="pincode" render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Pincode</FormLabel>
+                                        <FormLabel>Flat, House no., Building, Company, Apartment</FormLabel>
                                         <FormControl><Input {...field} /></FormControl>
                                         <FormMessage />
                                     </FormItem>
                                 )}/>
-                                <FormField control={form.control} name="city" render={({ field }) => (
+                                <FormField control={form.control} name="area" render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Town/City</FormLabel>
+                                        <FormLabel>Area, Street, Sector, Village</FormLabel>
                                         <FormControl><Input {...field} /></FormControl>
                                         <FormMessage />
                                     </FormItem>
                                 )}/>
-                                <FormField control={form.control} name="state" render={({ field }) => (
+                                 <FormField control={form.control} name="landmark" render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>State</FormLabel>
-                                        <FormControl><Input {...field} /></FormControl>
+                                        <FormLabel>Landmark</FormLabel>
+                                        <FormControl><Input placeholder="e.g. Near City Park" {...field} /></FormControl>
                                         <FormMessage />
                                     </FormItem>
                                 )}/>
+                                 <div className="grid md:grid-cols-3 gap-4">
+                                    <FormField control={form.control} name="pincode" render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Pincode</FormLabel>
+                                            <FormControl><Input {...field} /></FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}/>
+                                    <FormField control={form.control} name="city" render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Town/City</FormLabel>
+                                            <FormControl><Input {...field} /></FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}/>
+                                    <FormField control={form.control} name="state" render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>State</FormLabel>
+                                            <FormControl><Input {...field} /></FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}/>
+                                </div>
+                            </form>
+                        </Form>
+                    ) : (
+                        <div className="space-y-6">
+                            <div>
+                                <h3 className="font-semibold mb-2">Shipping to:</h3>
+                                <div className="text-sm text-muted-foreground p-4 rounded-md border bg-muted">
+                                    <p className="font-bold">{addressValues.fullName}</p>
+                                    <p>{addressValues.flat}, {addressValues.area}</p>
+                                    <p>{addressValues.city}, {addressValues.state} - {addressValues.pincode}</p>
+                                    <p>{addressValues.country}</p>
+                                    <p>Mobile: {addressValues.mobileNumber}</p>
+                                </div>
+                                <Button variant="link" className="p-0 h-auto mt-2" onClick={() => setStep('address')}>Edit Address</Button>
                             </div>
-                            
-                            {/* The submit button is in the order summary card */}
-                        </form>
-                    </Form>
+                            <Separator />
+                            <div>
+                                <h3 className="font-semibold mb-4">Choose Payment Method</h3>
+                                <RadioGroup defaultValue="COD" onValueChange={(value: Order['paymentMethod']) => setPaymentMethod(value)}>
+                                    <div className="flex items-center space-x-2">
+                                        <RadioGroupItem value="COD" id="cod" />
+                                        <Label htmlFor="cod">Cash on Delivery</Label>
+                                    </div>
+                                    <div className="flex items-center space-x-2">
+                                        <RadioGroupItem value="Online" id="online" disabled />
+                                        <Label htmlFor="online" className="text-muted-foreground">Online Pay (Coming Soon)</Label>
+                                    </div>
+                                </RadioGroup>
+                            </div>
+                        </div>
+                    )}
                 </CardContent>
              </Card>
         </div>
@@ -268,9 +308,15 @@ export default function CheckoutPage() {
                </div>
              </CardContent>
              <CardFooter>
-                <Button className="w-full" onClick={form.handleSubmit(onSubmit)} disabled={isSubmitting}>
-                    {isSubmitting ? 'Placing Order...' : 'Place Order & Confirm Address'}
-                </Button>
+                {step === 'address' ? (
+                     <Button type="submit" form="address-form" className="w-full" disabled={isSubmitting}>
+                        Confirm Address
+                    </Button>
+                ) : (
+                    <Button className="w-full" onClick={handlePlaceOrder} disabled={isSubmitting}>
+                        {isSubmitting ? 'Placing Order...' : 'Place Order'}
+                    </Button>
+                )}
              </CardFooter>
            </Card>
         </div>

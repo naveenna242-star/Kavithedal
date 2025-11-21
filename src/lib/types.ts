@@ -88,7 +88,7 @@ export type Order = {
   orderDate: string; // ISO String
   totalAmount: number;
   shippingAddress: Address;
-  paymentMethod: string;
+  paymentMethod: 'COD' | 'Online';
   items: OrderItem[];
   status: 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled';
 };
