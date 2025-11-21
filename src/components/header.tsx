@@ -126,7 +126,7 @@ export function Header() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="bg-cream-100 bg-[url('https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400')] bg-cover bg-center">
-                 <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
+                 <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" />
                  <div className="relative h-full overflow-y-auto">
                     <Link href="/" className="mb-6 flex items-center space-x-2">
                     <BookOpen className="h-6 w-6 text-primary" />
