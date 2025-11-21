@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { Input } from './ui/input';
 import { useCart } from '@/context/cart-context';
@@ -127,6 +127,9 @@ export function Header() {
               </SheetTrigger>
               <SheetContent side="left" className="bg-cream-100 bg-[url('https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400')] bg-cover bg-center">
                  <div className="absolute inset-0 bg-background/20 backdrop-blur-sm" />
+                 <SheetHeader>
+                    <SheetTitle className="sr-only">Navigation</SheetTitle>
+                 </SheetHeader>
                  <div className="relative h-full overflow-y-auto">
                     <Link href="/" className="mb-6 flex items-center space-x-2">
                     <BookOpen className="h-6 w-6 text-primary" />
@@ -357,3 +360,5 @@ export function Header() {
     </header>
   );
 }
+
+    
