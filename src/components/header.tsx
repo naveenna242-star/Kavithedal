@@ -14,7 +14,7 @@ import {
   LayoutGrid,
   Search,
   ShoppingCart,
-  User,
+  User as UserIcon,
   Heart,
   Bell,
   X,
@@ -32,10 +32,12 @@ import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { useNotifications } from '@/context/notification-context';
 import { ScrollArea } from './ui/scroll-area';
 import { Separator } from './ui/separator';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useWishlist } from '@/context/wishlist-context';
-import { useAuth, useUser } from '@/firebase';
+import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { doc } from 'firebase/firestore';
+import type { User } from '@/lib/types';
 
 
 const navLinks = [
@@ -55,10 +57,20 @@ export function Header() {
   const { notifications, markAsRead, unreadCount } = useNotifications();
   const [searchQuery, setSearchQuery] = useState('');
   const auth = useAuth();
+  const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
   
-  // In a real app, this would come from an auth hook
-  const isAdmin = pathname.startsWith('/admin');
+  useEffect(() => {
+    if (userData) {
+      setIsAdmin(userData.isAdmin);
+    } else {
+      setIsAdmin(false);
+    }
+  }, [userData]);
 
   const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -189,7 +201,7 @@ export function Header() {
           
            <Separator orientation="vertical" className="h-6 mx-2 hidden sm:block" />
 
-            {!isUserLoading && (
+            {(!isUserLoading && !isUserDataLoading) && (
               user ? (
                 <Popover>
                   <PopoverTrigger asChild>
@@ -208,7 +220,7 @@ export function Header() {
                      <Separator />
                      <Button variant="ghost" className="w-full justify-start mt-1" asChild>
                        <Link href="/profile">
-                         <User className="mr-2 h-4 w-4" />
+                         <UserIcon className="mr-2 h-4 w-4" />
                          Profile
                        </Link>
                      </Button>
@@ -221,7 +233,7 @@ export function Header() {
               ) : (
                 <Button asChild variant="ghost" size="icon" className="magnetic-effect">
                   <Link href="/login">
-                    <User className="h-5 w-5" />
+                    <UserIcon className="h-5 w-5" />
                     <span className="sr-only">User Profile</span>
                   </Link>
                 </Button>
