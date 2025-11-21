@@ -39,7 +39,7 @@ const formSchema = z.object({
   }),
   price: z.coerce.number().positive({ message: 'Price must be a positive number.' }),
   description: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
-  imageUrl: z.string().url({ message: 'Please enter a valid image URL.' }),
+  imageUrl: z.any().refine((file) => file instanceof File, "Image is required."),
 });
 
 export default function AdminPage() {
@@ -79,28 +79,49 @@ export default function AdminPage() {
       categoryIds: ["1"],
       price: 0,
       description: '',
-      imageUrl: '',
+      imageUrl: undefined,
     },
   });
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
     if (!firestore) return;
-    try {
-      const booksCollection = collection(firestore, 'books');
-      await addDoc(booksCollection, values);
-      toast({
-        title: 'Book Added!',
-        description: `"${values.title}" has been successfully added.`,
-      });
-      form.reset();
-    } catch(e: any) {
-      toast({
-        variant: 'destructive',
-        title: 'Error adding book',
-        description: e.message || "There was an error adding the book."
-      });
-    }
-  }
+
+    const file = values.imageUrl;
+    const reader = new FileReader();
+    
+    reader.onload = async (e) => {
+        const imageUrl = e.target?.result as string;
+
+        try {
+            const booksCollection = collection(firestore, 'books');
+            await addDoc(booksCollection, {
+                ...values,
+                imageUrl,
+            });
+            toast({
+                title: 'Book Added!',
+                description: `"${values.title}" has been successfully added.`,
+            });
+            form.reset();
+        } catch (error: any) {
+            toast({
+                variant: 'destructive',
+                title: 'Error adding book',
+                description: error.message || 'There was an error adding the book.',
+            });
+        }
+    };
+
+    reader.onerror = (error) => {
+        toast({
+            variant: 'destructive',
+            title: 'Error reading file',
+            description: 'Could not read the selected image file.',
+        });
+    };
+
+    reader.readAsDataURL(file);
+};
   
   if (isUserLoading || isUserDataLoading || !userData) {
     return <LoadingSpinner />;
@@ -240,18 +261,27 @@ export default function AdminPage() {
                   )}
                 />
                  <FormField
-                  control={form.control}
-                  name="imageUrl"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Image URL</FormLabel>
-                      <FormControl>
-                        <Input placeholder="https://example.com/image.jpg" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                    control={form.control}
+                    name="imageUrl"
+                    render={({ field: { onChange, value, ...rest } }) => (
+                        <FormItem>
+                        <FormLabel>Book Cover Image</FormLabel>
+                        <FormControl>
+                            <Input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                onChange(file);
+                                }
+                            }}
+                            />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
                 <Button type="submit" className="w-full">Add Book</Button>
               </form>
             </Form>
