@@ -39,6 +39,8 @@ export const sampleCategories: Category[] = [
   { id: '35', name: 'Steampunk', imageUrl: 'https://picsum.photos/seed/cat35/400/600' },
   { id: '36', name: 'Military Sci-Fi', imageUrl: 'https://picsum.photos/seed/cat36/400/600' },
   { id: '37', name: 'Hard Sci-Fi', imageUrl: 'https://picsum.photos/seed/cat37/400/600' },
+  { id: '38', name: 'Fiction', imageUrl: 'https://picsum.photos/seed/cat38/400/600' },
+  { id: '39', name: 'Science', imageUrl: 'https://picsum.photos/seed/cat39/400/600' },
   { id: '101', name: 'Young Adult', imageUrl: 'https://picsum.photos/seed/cat101/400/600' },
 ];
 
