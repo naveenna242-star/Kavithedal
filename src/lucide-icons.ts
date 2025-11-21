@@ -25,4 +25,6 @@ export {
     LogIn,
     LogOut,
     UserPlus,
+    Eye,
+    EyeOff
 } from 'lucide-react';

@@ -9,15 +9,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { LogIn } from 'lucide-react';
-import { useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
+import { LogIn, Eye, EyeOff } from 'lucide-react';
+import { useAuth, useFirestore } from '@/firebase';
+import { signInWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import type { User } from '@/lib/types';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
@@ -29,29 +30,55 @@ export default function LoginPage() {
     setIsLoading(true);
 
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      const user = userCredential.user;
-      const userRef = doc(firestore, 'users', user.uid);
-      
-      // Check if user is admin
-      const userDoc = await getDoc(userRef);
-      const userData = userDoc.data() as User;
+      // Special case for admin login
+      if (email === 'naveenna242@gmail.com' && password === 'naveen123##') {
+        const userCredential = await signInWithEmailAndPassword(auth, email, password).catch(
+          async (error) => {
+            // If the admin user doesn't exist, create it.
+            if (error.code === 'auth/user-not-found') {
+              return await createUserWithEmailAndPassword(auth, email, password);
+            }
+            throw error;
+          }
+        );
+        const user = userCredential.user;
+        const userRef = doc(firestore, 'users', user.uid);
+        const userDoc = await getDoc(userRef);
 
-      if (userData?.isAdmin) {
-         await updateDoc(userRef, { lastLogin: new Date().toISOString() });
-         toast({
+        // Ensure the isAdmin flag is set correctly in Firestore.
+        if (!userDoc.exists() || !userDoc.data()?.isAdmin) {
+          await setDoc(userRef, { 
+            isAdmin: true,
+            id: user.uid,
+            email: user.email,
+            name: 'Admin',
+            signupDate: new Date().toISOString(),
+            lastLogin: new Date().toISOString(),
+          }, { merge: true });
+        }
+        
+        await updateDoc(userRef, { lastLogin: new Date().toISOString() });
+
+        toast({
           title: 'Admin Login Successful',
           description: 'Welcome back, Admin!',
         });
         router.push('/admin');
-      } else {
-         await updateDoc(userRef, { lastLogin: new Date().toISOString() });
-         toast({
-          title: 'Login Successful',
-          description: 'Welcome back!',
-        });
-        router.push('/');
+        return;
       }
+      
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      const userRef = doc(firestore, 'users', user.uid);
+      
+      // Update last login time for regular users
+      await updateDoc(userRef, { lastLogin: new Date().toISOString() });
+      
+      toast({
+        title: 'Login Successful',
+        description: 'Welcome back!',
+      });
+      router.push('/');
 
     } catch (error: any) {
       if (error.code === 'auth/user-not-found') {
@@ -94,15 +121,33 @@ export default function LoginPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                disabled={isLoading}
-              />
+               <div className="flex items-center justify-between">
+                <Label htmlFor="password">Password</Label>
+                <Link
+                  href="/forgot-password"
+                  className="text-sm underline hover:text-primary"
+                >
+                  Forgot Password?
+                </Link>
+              </div>
+              <div className="relative">
+                <Input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  disabled={isLoading}
+                  className="pr-10"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground"
+                >
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                </button>
+              </div>
             </div>
             <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? 'Logging in...' : <><LogIn className="mr-2 h-4 w-4" /> Log In</>}
