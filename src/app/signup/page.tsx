@@ -62,7 +62,7 @@ export default function SignUpPage() {
             email: user.email,
             phoneNumber: '',
             address: '',
-            isAdmin: false,
+            isAdmin: false, // Explicitly set isAdmin to false for all new sign-ups
             signupDate: now,
             lastLogin: now,
         });
@@ -75,11 +75,19 @@ export default function SignUpPage() {
         router.push('/login');
 
     } catch (error: any) {
-        toast({
-            variant: 'destructive',
-            title: 'Sign Up Failed',
-            description: error.message || 'An unexpected error occurred.',
-        });
+       if (error.code === 'auth/email-already-in-use') {
+            toast({
+                variant: 'destructive',
+                title: 'Sign Up Failed',
+                description: 'This email is already in use. Please log in or use a different email.',
+            });
+        } else {
+            toast({
+                variant: 'destructive',
+                title: 'Sign Up Failed',
+                description: error.message || 'An unexpected error occurred.',
+            });
+        }
     } finally {
         setIsLoading(false);
     }
