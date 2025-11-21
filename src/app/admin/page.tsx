@@ -183,37 +183,28 @@ export default function AdminPage() {
                             <ScrollArea className="h-48">
                                 <div className="p-4">
                                 {categories?.map((category) => (
-                                <FormField
+                                    <FormItem
                                     key={category.id}
-                                    control={form.control}
-                                    name="categoryIds"
-                                    render={({ field }) => {
-                                    return (
-                                        <FormItem
-                                        key={category.id}
-                                        className="flex flex-row items-center space-x-3 space-y-0 my-2"
-                                        >
-                                        <FormControl>
-                                            <Checkbox
-                                            checked={field.value?.includes(category.id)}
-                                            onCheckedChange={(checked) => {
-                                                return checked
-                                                ? field.onChange([...(field.value || []), category.id])
-                                                : field.onChange(
-                                                    field.value?.filter(
-                                                        (value) => value !== category.id
-                                                    )
-                                                    )
-                                            }}
-                                            />
-                                        </FormControl>
-                                        <FormLabel className="font-normal">
-                                            {category.name}
-                                        </FormLabel>
-                                        </FormItem>
-                                    )
-                                    }}
-                                />
+                                    className="flex flex-row items-center space-x-3 space-y-0 my-2"
+                                    >
+                                    <FormControl>
+                                        <Checkbox
+                                        checked={field.value?.includes(category.id)}
+                                        onCheckedChange={(checked) => {
+                                            return checked
+                                            ? field.onChange([...(field.value || []), category.id])
+                                            : field.onChange(
+                                                field.value?.filter(
+                                                    (value) => value !== category.id
+                                                )
+                                                )
+                                        }}
+                                        />
+                                    </FormControl>
+                                    <FormLabel className="font-normal">
+                                        {category.name}
+                                    </FormLabel>
+                                    </FormItem>
                                 ))}
                                 </div>
                             </ScrollArea>
