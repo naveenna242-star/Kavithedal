@@ -29,6 +29,7 @@ import { Check, ChevronsUpDown } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
@@ -179,35 +180,42 @@ export default function AdminPage() {
                               </Button>
                             </FormControl>
                           </PopoverTrigger>
-                          <PopoverContent className="w-full p-0">
-                            <ScrollArea className="h-48">
-                                <div className="p-4">
-                                {categories?.map((category) => (
-                                    <FormItem
-                                    key={category.id}
-                                    className="flex flex-row items-center space-x-3 space-y-0 my-2"
-                                    >
-                                    <FormControl>
-                                        <Checkbox
-                                        checked={field.value?.includes(category.id)}
-                                        onCheckedChange={(checked) => {
-                                            return checked
-                                            ? field.onChange([...(field.value || []), category.id])
-                                            : field.onChange(
-                                                field.value?.filter(
-                                                    (value) => value !== category.id
-                                                )
-                                                )
+                          <PopoverContent className="w-[200px] p-0">
+                            <Command>
+                              <CommandInput placeholder="Search categories..." />
+                              <CommandList>
+                                <CommandEmpty>No categories found.</CommandEmpty>
+                                <CommandGroup>
+                                  <ScrollArea className="h-48">
+                                    {categories?.map((category) => (
+                                      <CommandItem
+                                        key={category.id}
+                                        onSelect={() => {
+                                          const selected = field.value?.includes(category.id);
+                                          if (selected) {
+                                            field.onChange(field.value?.filter((id) => id !== category.id));
+                                          } else {
+                                            field.onChange([...(field.value || []), category.id]);
+                                          }
                                         }}
-                                        />
-                                    </FormControl>
-                                    <FormLabel className="font-normal">
-                                        {category.name}
-                                    </FormLabel>
-                                    </FormItem>
-                                ))}
-                                </div>
-                            </ScrollArea>
+                                      >
+                                        <div
+                                          className={cn(
+                                            "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
+                                            field.value?.includes(category.id)
+                                              ? "bg-primary text-primary-foreground"
+                                              : "opacity-50 [&_svg]:invisible"
+                                          )}
+                                        >
+                                          <Check className={cn("h-4 w-4")} />
+                                        </div>
+                                        <span>{category.name}</span>
+                                      </CommandItem>
+                                    ))}
+                                  </ScrollArea>
+                                </CommandGroup>
+                              </CommandList>
+                            </Command>
                           </PopoverContent>
                         </Popover>
                         <FormMessage />
