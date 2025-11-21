@@ -89,7 +89,7 @@ export const sampleBooks: Book[] = [
     author: 'Harper Lee',
     price: 12.50,
     description: 'A novel about the seriousness of the issues of rape and racial inequality. The story is told through the eyes of a young girl, Scout Finch.',
-    categoryIds: ['1'],
+    categoryIds: ['1', '3'],
     imageUrl: 'https://picsum.photos/seed/book3/400/600',
     themeColor: '50 30% 94%', // Pale Yellow
   },
@@ -109,7 +109,7 @@ export const sampleBooks: Book[] = [
     author: 'Jane Austen',
     price: 7.99,
     description: 'A romantic novel of manners, which charts the emotional development of the protagonist, Elizabeth Bennet, who learns the error of making hasty judgments.',
-    categoryIds: ['4'],
+    categoryIds: ['1', '4'],
     imageUrl: 'https://picsum.photos/seed/book5/400/600',
     themeColor: '120 20% 95%', // Mint Green
   },
@@ -119,7 +119,7 @@ export const sampleBooks: Book[] = [
     author: 'Herman Melville',
     price: 14.99,
     description: "The narrative of the sailor Ishmael's quest to find the white whale Moby Dick, on the Pequod, captained by the monomaniacal Captain Ahab.",
-    categoryIds: ['5'],
+    categoryIds: ['1', '5'],
     imageUrl: 'https://picsum.photos/seed/book6/400/600',
     themeColor: '210 40% 96.1%', // Light Grayish Blue
   },
@@ -129,7 +129,7 @@ export const sampleBooks: Book[] = [
     author: "J.R.R. Tolkien",
     price: 11.99,
     description: "A fantasy novel about the hobbit Bilbo Baggins, who is swept into an epic quest to reclaim the lost Dwarf Kingdom of Erebor from the fearsome dragon Smaug.",
-    categoryIds: ['6'],
+    categoryIds: ['5', '6'],
     imageUrl: "https://picsum.photos/seed/book7/400/600",
     themeColor: '50 30% 94%', // Pale Yellow
   },
@@ -139,7 +139,7 @@ export const sampleBooks: Book[] = [
     author: "Mary Shelley",
     price: 9.50,
     description: "A Gothic novel that tells the story of Victor Frankenstein, a young scientist who creates a sapient creature in an unorthodox scientific experiment.",
-    categoryIds: ['7'],
+    categoryIds: ['1', '7', '8'],
     imageUrl: "https://picsum.photos/seed/book8/400/600",
     themeColor: '20 50% 95%', // Soft Orange
   },
@@ -159,7 +159,7 @@ export const sampleBooks: Book[] = [
     author: 'Emily Brontë',
     price: 8.50,
     description: 'A wild, passionate story of the intense and almost demonic love between Catherine Earnshaw and Heathcliff, a foundling adopted by Catherine\'s father.',
-    categoryIds: ['7'],
+    categoryIds: ['1', '7'],
     imageUrl: 'https://picsum.photos/seed/book10/400/600',
     themeColor: '120 20% 95%', // Mint Green
   },
