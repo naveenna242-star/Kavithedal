@@ -65,6 +65,11 @@ export function Header() {
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
@@ -292,7 +297,7 @@ export function Header() {
           
            <Separator orientation="vertical" className="h-6 mx-2 hidden sm:block" />
 
-            {(!isUserLoading && !isUserDataLoading) && (
+            {isClient && (!isUserLoading && !isUserDataLoading) && (
               user ? (
                 <Popover>
                   <PopoverTrigger asChild>
@@ -348,5 +353,3 @@ export function Header() {
     </header>
   );
 }
-
-    
