@@ -47,12 +47,25 @@ export type Notification = {
     read: boolean;
 };
 
+export type Address = {
+    country: string;
+    fullName: string;
+    mobileNumber: string;
+    pincode: string;
+    flat: string;
+    area: string;
+    landmark?: string;
+    city: string;
+    state: string;
+};
+
+
 export type User = {
   id: string;
   name: string;
   email: string | null;
   phoneNumber?: string;
-  address?: string;
+  address?: Address;
   signupDate: string;
   lastLogin: string;
   isAdmin: boolean;
@@ -74,7 +87,7 @@ export type Order = {
   email: string;
   orderDate: string; // ISO String
   totalAmount: number;
-  shippingAddress: string;
+  shippingAddress: Address;
   paymentMethod: string;
   items: OrderItem[];
   status: 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled';

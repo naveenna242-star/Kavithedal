@@ -1,0 +1,275 @@
+
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { useCart } from '@/context/cart-context';
+import { useNotifications } from '@/context/notification-context';
+import { useToast } from '@/hooks/use-toast';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { collection, addDoc, doc, setDoc } from 'firebase/firestore';
+import type { Order, User, Address } from '@/lib/types';
+import { LoadingSpinner } from '@/components/loading-spinner';
+import { generateOrderConfirmationEmail } from '@/ai/flows/order-confirmation-email';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { useEffect } from 'react';
+
+const addressSchema = z.object({
+  fullName: z.string().min(2, { message: "Full name must be at least 2 characters." }),
+  mobileNumber: z.string().min(10, { message: "Please enter a valid mobile number." }),
+  country: z.string().min(2, { message: "Please enter a country." }),
+  pincode: z.string().min(4, { message: "Please enter a valid pincode." }),
+  flat: z.string().min(2, { message: "Please enter your house/flat number." }),
+  area: z.string().min(3, { message: "Please enter your area/street." }),
+  landmark: z.string().optional(),
+  city: z.string().min(2, { message: "Please enter a city." }),
+  state: z.string().min(2, { message: "Please enter a state." }),
+});
+
+
+export default function CheckoutPage() {
+  const router = useRouter();
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+  const { cartItems, cartTotal, clearCart } = useCart();
+  const { addNotification } = useNotifications();
+  const { toast } = useToast();
+
+  const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
+
+  const form = useForm<z.infer<typeof addressSchema>>({
+    resolver: zodResolver(addressSchema),
+    defaultValues: {
+      fullName: '',
+      mobileNumber: '',
+      country: '',
+      pincode: '',
+      flat: '',
+      area: '',
+      landmark: '',
+      city: '',
+      state: '',
+    },
+  });
+
+  useEffect(() => {
+    if (userData) {
+      form.reset({
+        fullName: userData.name || '',
+        mobileNumber: userData.phoneNumber || '',
+        country: userData.address?.country || '',
+        pincode: userData.address?.pincode || '',
+        flat: userData.address?.flat || '',
+        area: userData.address?.area || '',
+        landmark: userData.address?.landmark || '',
+        city: userData.address?.city || '',
+        state: userData.address?.state || '',
+      });
+    }
+  }, [userData, form]);
+  
+
+  const shipping = cartItems.length > 0 ? 5.00 : 0;
+  const total = cartTotal + shipping;
+
+  async function onSubmit(values: z.infer<typeof addressSchema>) {
+    if (!user || !userDocRef) {
+      toast({ variant: 'destructive', title: 'Authentication Error', description: 'You must be logged in to place an order.' });
+      return;
+    }
+
+    try {
+        await setDoc(userDocRef, { address: values, phoneNumber: values.mobileNumber, name: values.fullName }, { merge: true });
+        
+        const ordersCollection = collection(firestore, 'users', user.uid, 'orders');
+        const newOrder: Omit<Order, 'id'> = {
+            userId: user.uid,
+            email: user.email || 'No email',
+            orderDate: new Date().toISOString(),
+            totalAmount: total,
+            shippingAddress: values,
+            paymentMethod: 'COD', // Assuming Cash on Delivery
+            status: 'Processing',
+            items: cartItems.map(item => ({
+                id: item.book.id,
+                bookId: item.book.id,
+                quantity: item.quantity,
+                price: item.book.price,
+                bookTitle: item.book.title,
+                bookImageUrl: item.book.imageUrl,
+            })),
+        };
+
+        const orderRef = await addDoc(ordersCollection, newOrder);
+
+        // Simulate sending confirmation email
+        try {
+            await generateOrderConfirmationEmail({
+              orderId: orderRef.id,
+              customerName: values.fullName,
+              totalAmount: total,
+              shippingAddress: `${values.flat}, ${values.area}, ${values.city}, ${values.state} ${values.pincode}`,
+              items: cartItems.map(item => ({ title: item.book.title, quantity: item.quantity, price: item.book.price }))
+            }).then(emailContent => {
+                console.log("--- SIMULATED EMAIL ---", emailContent);
+            });
+        } catch (emailError) {
+            console.error("Failed to generate confirmation email:", emailError);
+        }
+
+        clearCart();
+        addNotification('Your order has been confirmed!');
+        toast({ title: 'Order Placed!', description: 'Your books are on their way!' });
+        router.push('/profile?tab=orders');
+
+    } catch (e: any) {
+        toast({ variant: 'destructive', title: 'Checkout Failed', description: e.message || 'Could not place your order.' });
+    }
+  }
+  
+  if (isUserLoading || isUserDataLoading) {
+    return <LoadingSpinner />;
+  }
+
+  if (!isUserLoading && !user) {
+    router.push('/login?redirect=/checkout');
+    return <LoadingSpinner />;
+  }
+
+  if (cartItems.length === 0) {
+    router.push('/books');
+    return <LoadingSpinner />;
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-12 md:py-20">
+      <div className="text-center mb-12">
+        <h1 className="font-headline text-4xl md:text-5xl font-bold">
+          Shipping Details
+        </h1>
+      </div>
+
+      <div className="grid lg:grid-cols-3 gap-12">
+        <div className="lg:col-span-2">
+             <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Delivery Address</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <Form {...form}>
+                        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                           <div className="grid md:grid-cols-2 gap-4">
+                                <FormField control={form.control} name="country" render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Country</FormLabel>
+                                        <FormControl><Input placeholder="e.g. India" {...field} /></FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}/>
+                                <FormField control={form.control} name="fullName" render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Full Name</FormLabel>
+                                        <FormControl><Input placeholder="e.g. Jane Doe" {...field} /></FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}/>
+                           </div>
+                             <FormField control={form.control} name="mobileNumber" render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Mobile Number</FormLabel>
+                                    <FormControl><Input type="tel" placeholder="e.g. 123-456-7890" {...field} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}/>
+                            <FormField control={form.control} name="flat" render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Flat, House no., Building, Company, Apartment</FormLabel>
+                                    <FormControl><Input {...field} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}/>
+                            <FormField control={form.control} name="area" render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Area, Street, Sector, Village</FormLabel>
+                                    <FormControl><Input {...field} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}/>
+                             <FormField control={form.control} name="landmark" render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Landmark</FormLabel>
+                                    <FormControl><Input placeholder="e.g. Near City Park" {...field} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}/>
+                             <div className="grid md:grid-cols-3 gap-4">
+                                <FormField control={form.control} name="pincode" render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Pincode</FormLabel>
+                                        <FormControl><Input {...field} /></FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}/>
+                                <FormField control={form.control} name="city" render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Town/City</FormLabel>
+                                        <FormControl><Input {...field} /></FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}/>
+                                <FormField control={form.control} name="state" render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>State</FormLabel>
+                                        <FormControl><Input {...field} /></FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}/>
+                            </div>
+                            
+                            {/* The submit button is in the order summary card */}
+                        </form>
+                    </Form>
+                </CardContent>
+             </Card>
+        </div>
+        
+        <div className="lg:col-span-1">
+           <Card className="sticky top-24">
+             <CardHeader>
+               <CardTitle className="font-headline text-2xl">Order Summary</CardTitle>
+             </CardHeader>
+             <CardContent className="space-y-4">
+               <div className="flex justify-between">
+                 <span>Subtotal</span>
+                 <span className="font-medium">${cartTotal.toFixed(2)}</span>
+               </div>
+               <div className="flex justify-between">
+                 <span>Shipping</span>
+                 <span className="font-medium">${shipping.toFixed(2)}</span>
+               </div>
+               <Separator />
+               <div className="flex justify-between text-lg font-bold">
+                 <span>Total</span>
+                 <span>${total.toFixed(2)}</span>
+               </div>
+             </CardContent>
+             <CardFooter>
+                <Button className="w-full" onClick={form.handleSubmit(onSubmit)} disabled={form.formState.isSubmitting}>
+                    {form.formState.isSubmitting ? 'Placing Order...' : 'Place Order & Confirm Address'}
+                </Button>
+             </CardFooter>
+           </Card>
+        </div>
+      </div>
+    </div>
+  );
+}
+

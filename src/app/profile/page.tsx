@@ -31,6 +31,8 @@ function ProfileForm() {
 
   const [displayName, setDisplayName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
+  // For simplicity, we'll keep address as a single field here. 
+  // The checkout form has the detailed address structure.
   const [address, setAddress] = useState('');
   const [isSaving, setIsSaving] = useState(false);
 
@@ -40,7 +42,11 @@ function ProfileForm() {
     }
     if (userData) {
       setPhoneNumber(userData.phoneNumber || '');
-      setAddress(userData.address || '');
+      if (userData.address) {
+        // Construct a simple string from the address object for display
+        const addr = userData.address;
+        setAddress(`${addr.flat}, ${addr.area}, ${addr.city}, ${addr.state} - ${addr.pincode}`);
+      }
     }
   }, [user, userData]);
 
@@ -54,10 +60,11 @@ function ProfileForm() {
         await updateProfile(user, { displayName });
       }
 
+      // Note: This simplified form doesn't update the structured address.
+      // That is handled on the checkout page for better user experience.
       await setDoc(userDocRef, {
         name: displayName,
         phoneNumber,
-        address,
       }, { merge: true });
 
       toast({
@@ -107,9 +114,10 @@ function ProfileForm() {
         <Textarea
           id="address"
           value={address}
-          onChange={(e) => setAddress(e.target.value)}
-          placeholder="123 Bookworm Lane, Reader's City, BK 54321"
-          disabled={isSaving}
+          readOnly
+          placeholder="Your saved address will be shown here. Update it during checkout."
+          className='bg-muted'
+          rows={4}
         />
       </div>
       <div className="space-y-2">
