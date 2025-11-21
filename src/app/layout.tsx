@@ -8,6 +8,7 @@ import { CartProvider } from '@/context/cart-context';
 import { NotificationProvider } from '@/context/notification-context';
 import { WishlistProvider } from '@/context/wishlist-context';
 import { WhatsAppButton } from '@/components/whatsapp-button';
+import { SeedDatabase } from '@/lib/seed-db';
 
 export const metadata: Metadata = {
   title: 'Kavithedal',
@@ -31,6 +32,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <FirebaseClientProvider>
+          <SeedDatabase />
           <NotificationProvider>
             <WishlistProvider>
               <CartProvider>
