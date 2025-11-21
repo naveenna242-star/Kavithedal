@@ -40,7 +40,6 @@ export default function AdminPage() {
   const router = useRouter();
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
-  const [isAdmin, setIsAdmin] = useState(false);
 
   const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
@@ -52,14 +51,20 @@ export default function AdminPage() {
   const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
   useEffect(() => {
-    if (!isUserLoading && !isUserDataLoading) {
-      if (!user) {
-        router.push('/login');
-      } else if (!userData?.isAdmin) {
-        router.push('/');
-      } else {
-        setIsAdmin(true);
-      }
+    // Wait until user and user data loading is complete
+    if (isUserLoading || isUserDataLoading) {
+      return; // Still loading, do nothing
+    }
+
+    // If not loading and there's no user, redirect to login
+    if (!user) {
+      router.push('/login');
+      return;
+    }
+
+    // If not loading, user exists, but they are not an admin, redirect to home
+    if (!userData?.isAdmin) {
+      router.push('/');
     }
   }, [user, isUserLoading, userData, isUserDataLoading, router]);
 
@@ -76,6 +81,7 @@ export default function AdminPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!firestore) return;
     try {
       const booksCollection = collection(firestore, 'books');
       await addDoc(booksCollection, values);
@@ -93,7 +99,7 @@ export default function AdminPage() {
     }
   }
   
-  if (isUserLoading || isUserDataLoading || !isAdmin) {
+  if (isUserLoading || isUserDataLoading || !userData?.isAdmin) {
     return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
   }
 
