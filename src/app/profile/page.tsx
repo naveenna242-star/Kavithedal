@@ -3,8 +3,8 @@
 
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import type { User } from '@/lib/types';
-import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useState, Suspense } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -120,11 +120,14 @@ function ProfileForm() {
   );
 }
 
-export default function ProfilePage() {
+function ProfilePageContent() {
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { wishlistItems } = useWishlist();
+
+  const defaultTab = searchParams.get('tab') || 'profile';
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -158,7 +161,7 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <Tabs defaultValue="profile">
+      <Tabs defaultValue={defaultTab}>
         <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="profile"><UserIcon className="mr-2 h-4 w-4" />Profile</TabsTrigger>
           <TabsTrigger value="orders"><ShoppingBag className="mr-2 h-4 w-4" />My Orders</TabsTrigger>
@@ -210,4 +213,12 @@ export default function ProfilePage() {
       </Tabs>
     </div>
   );
+}
+
+export default function ProfilePage() {
+  return (
+    <Suspense fallback={<LoadingSpinner />}>
+      <ProfilePageContent />
+    </Suspense>
+  )
 }

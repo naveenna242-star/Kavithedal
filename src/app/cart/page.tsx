@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { X, Plus, Minus, ShoppingCart, ArrowRight } from 'lucide-react';
@@ -10,8 +11,14 @@ import { Separator } from '@/components/ui/separator';
 import { useCart } from '@/context/cart-context';
 import { useNotifications } from '@/context/notification-context';
 import { useToast } from '@/hooks/use-toast';
+import { useUser, useFirestore, addDocumentNonBlocking } from '@/firebase';
+import { collection, addDoc } from 'firebase/firestore';
+import type { Order } from '@/lib/types';
 
 export default function CartPage() {
+  const router = useRouter();
+  const { user } = useUser();
+  const firestore = useFirestore();
   const { cartItems, updateQuantity, removeFromCart, cartTotal, clearCart } = useCart();
   const { addNotification } = useNotifications();
   const { toast } = useToast();
@@ -19,28 +26,65 @@ export default function CartPage() {
   const shipping = cartItems.length > 0 ? 5.00 : 0;
   const total = cartTotal + shipping;
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     if (cartItems.length === 0) return;
     
-    // In a real app, this is where you'd trigger payment processing.
-    // For this demo, we'll just show notifications and clear the cart.
-    clearCart();
-    addNotification('Your order has been confirmed!');
+    if (!user) {
+      toast({
+        variant: 'destructive',
+        title: 'Authentication Required',
+        description: 'Please log in to proceed with your order.',
+      });
+      router.push('/login');
+      return;
+    }
 
-    toast({
-      title: 'Order Placed!',
-      description: 'Thank you for your purchase. Your books are on their way!',
-    });
+    try {
+        const ordersCollection = collection(firestore, 'users', user.uid, 'orders');
+        const newOrder: Omit<Order, 'id'> = {
+            userId: user.uid,
+            orderDate: new Date().toISOString(),
+            totalAmount: total,
+            paymentMethod: 'COD', // Assuming Cash on Delivery for now
+            status: 'Processing',
+            items: cartItems.map(item => ({
+                id: item.book.id, // Using book id as order item id for simplicity
+                bookId: item.book.id,
+                quantity: item.quantity,
+                price: item.book.price,
+                bookTitle: item.book.title,
+                bookImageUrl: item.book.imageUrl,
+            })),
+        };
 
-    // In a real app, you would redirect to an order confirmation page.
-    // router.push('/order-confirmation/some-order-id');
+      await addDoc(ordersCollection, newOrder);
+
+      // In a real app, this is where you'd trigger payment processing.
+      // For this demo, we'll just show notifications and clear the cart.
+      clearCart();
+      addNotification('Your order has been confirmed!');
+
+      toast({
+        title: 'Order Placed!',
+        description: 'Thank you for your purchase. Your books are on their way!',
+      });
+      
+      router.push('/profile?tab=orders');
+
+    } catch (e: any) {
+        toast({
+            variant: 'destructive',
+            title: 'Checkout Failed',
+            description: e.message || 'Could not place your order. Please try again.',
+        });
+    }
   };
 
   if (cartItems.length === 0) {
     return (
       <div className="container mx-auto px-4 py-12 md:py-20 text-center">
         <ShoppingCart className="mx-auto h-16 w-16 text-muted-foreground" />
-        <h1 className="mt-6 font-headline text-3xl font-bold">Your cart is empty</h1>
+        <h1 className="font-headline text-3xl font-bold">Your cart is empty</h1>
         <p className="mt-2 text-lg text-muted-foreground">Looks like you haven't added anything to your cart yet.</p>
         <Button asChild className="mt-6">
           <Link href="/books">Continue Shopping</Link>
