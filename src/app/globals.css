@@ -4,6 +4,18 @@
 
 @layer base {
   :root {
+    /* New Navy Palette */
+    --navy-1: 216 68% 11%; /* #0A1A2F - Deep Navy */
+    --navy-2: 215 57% 16%; /* #102542 - Royal Navy */
+    --navy-3: 216 68% 12%; /* #081B33 - Midnight Blue */
+    --navy-4: 217 38% 20%; /* #1B2A49 - Indigo Navy */
+    --navy-5: 213 49% 25%; /* #1E3A5F - Steel Navy */
+    --navy-6: 214 47% 30%; /* #274472 - Ocean Navy */
+    --navy-7: 204 70% 22%; /* #0F3D5E - Blue Sapphire */
+    --navy-8: 211 63% 18%; /* #112D4E - Space Blue */
+    --navy-9: 220 53% 23%; /* #1C315E - Premium Navy */
+    --navy-10: 210 100% 12%;/* #001F3F - Classic Navy */
+    
     --background: 30 100% 98%; /* Warm Cream */
     --foreground: 210 29% 25%; /* Soft Navy */
 
@@ -69,6 +81,32 @@
 }
 
 @layer components {
+  /* Animated Gradient Background for buttons */
+  .bg-navy-gradient {
+    background-image: linear-gradient(
+      -45deg,
+      hsl(var(--navy-1)),
+      hsl(var(--navy-2)),
+      hsl(var(--navy-3)),
+      hsl(var(--navy-4)),
+      hsl(var(--navy-5)),
+      hsl(var(--navy-6)),
+      hsl(var(--navy-7)),
+      hsl(var(--navy-8)),
+      hsl(var(--navy-9)),
+      hsl(var(--navy-10))
+    );
+    background-size: 400% 400%;
+    animation: background-gradient-animation 15s ease infinite;
+  }
+
+  .magnetic-effect {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .magnetic-effect:hover {
+    transform: scale(1.15);
+  }
+
   .book-loader {
     perspective: 1000px;
   }
@@ -165,15 +203,6 @@
     transform: scaleX(1);
     transform-origin: bottom left;
   }
-
-  /* Magnetic Hover */
-  .magnetic-effect {
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .magnetic-effect:hover {
-    transform: scale(1.15);
-  }
-
   .bg-gradient-rotate {
     position: relative;
     overflow: hidden;
@@ -222,6 +251,18 @@
   }
   to {
     --angle: 360deg;
+  }
+}
+
+@keyframes background-gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }
 
