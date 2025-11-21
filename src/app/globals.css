@@ -4,47 +4,47 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98%; /* #FAFAFA */
-    --foreground: 0 0% 23%; /* #3A3A3A */
-    --card: 0 0% 98%; /* #FAFAFA */
-    --card-foreground: 0 0% 23%; /* #3A3A3A */
-    --popover: 0 0% 98%; /* #FAFAFA */
-    --popover-foreground: 0 0% 23%; /* #3A3A3A */
-    --primary: 212 73% 59%; /* #4A90E2 */
+    --background: 210 17% 98%; /* Mist White: #F8F9FA */
+    --foreground: 210 29% 24%; /* Soft Navy: #2C3E50 */
+    --card: 210 17% 98%; /* Mist White: #F8F9FA */
+    --card-foreground: 210 29% 24%; /* Soft Navy: #2C3E50 */
+    --popover: 210 17% 98%; /* Mist White: #F8F9FA */
+    --popover-foreground: 210 29% 24%; /* Soft Navy: #2C3E50 */
+    --primary: 210 29% 24%; /* Soft Navy: #2C3E50 */
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 93%; /* #EDEDED */
-    --secondary-foreground: 0 0% 23%; /* #3A3A3A */
-    --muted: 0 0% 93%; /* #EDEDED */
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 212 73% 59%; /* #4A90E2 */
-    --accent-foreground: 0 0% 98%;
+    --secondary: 30 100% 98%; /* Warm Cream: #FFF9F4 */
+    --secondary-foreground: 210 29% 24%; /* Soft Navy: #2C3E50 */
+    --muted: 30 100% 98%; /* Warm Cream: #FFF9F4 */
+    --muted-foreground: 200 8% 56%; /* Cool Gray: #7F8C8D */
+    --accent: 199 100% 82%; /* Pastel Blue: #A3E4FF */
+    --accent-foreground: 210 29% 24%; /* Soft Navy for contrast on accent */
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 0 0% 93%; /* #EDEDED */
-    --input: 0 0% 93%; /* #EDEDED */
-    --ring: 212 73% 59%; /* #4A90E2 */
+    --border: 210 17% 93%; /* Lighter version of Mist White for borders */
+    --input: 210 17% 93%;
+    --ring: 199 100% 82%; /* Pastel Blue: #A3E4FF */
     --radius: 0.5rem;
   }
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 212 73% 59%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 212 73% 59%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --background: 210 29% 24%; /* Soft Navy */
+    --foreground: 210 17% 98%; /* Mist White */
+    --card: 210 29% 24%;
+    --card-foreground: 210 17% 98%;
+    --popover: 210 29% 24%;
+    --popover-foreground: 210 17% 98%;
+    --primary: 210 17% 98%; /* Mist White on dark */
+    --primary-foreground: 210 29% 24%; /* Soft Navy */
+    --secondary: 210 29% 18%; /* Darker navy */
+    --secondary-foreground: 210 17% 98%;
+    --muted: 210 29% 18%;
+    --muted-foreground: 200 8% 56%; /* Cool Gray */
+    --accent: 199 100% 82%; /* Pastel Blue */
+    --accent-foreground: 210 29% 24%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212 73% 59%;
+    --border: 210 29% 30%;
+    --input: 210 29% 30%;
+    --ring: 199 100% 82%;
   }
 }
 
