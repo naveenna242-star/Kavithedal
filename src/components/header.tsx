@@ -20,6 +20,7 @@ import {
   X,
   Users,
   LogOut,
+  ShoppingBag,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -47,6 +48,7 @@ const navLinks = [
   { href: '/about', label: 'About', icon: Info },
   { href: '/admin', label: 'Dashboard', icon: Shield, adminOnly: true },
   { href: '/admin/users', label: 'Users', icon: Users, adminOnly: true },
+  { href: '/admin/orders', label: 'Orders', icon: ShoppingBag, adminOnly: true },
 ];
 
 export function Header() {
@@ -65,12 +67,15 @@ export function Header() {
   const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
   
   useEffect(() => {
+    if (isUserLoading || isUserDataLoading) {
+      return;
+    }
     if (userData) {
       setIsAdmin(userData.isAdmin);
     } else {
       setIsAdmin(false);
     }
-  }, [userData]);
+  }, [userData, isUserLoading, isUserDataLoading]);
 
   const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

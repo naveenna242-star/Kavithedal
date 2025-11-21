@@ -1,3 +1,4 @@
+
 /**
  * Core Philosophy: This ruleset implements a dual-access model for an e-commerce
  * book store. It provides public read access to product-related data like books
@@ -19,8 +20,8 @@
  *   is accessible only to the owning user or an administrator.
  * - Public Readability: Core e-commerce collections (`books`, `categories`) are
  *   publicly readable to allow browsing by all users, including those not signed in.
- * - User Listing Disabled: To protect user privacy, it is not possible to list
- *   all documents in the `/users` collection.
+ * - User Listing Disabled: To protect user privacy, it is not possible for non-admins
+ *   to list all documents in the `/users` collection.
  * - Order Immutability: Once an order is placed, its constituent items
  *   (`/orderItems`) are made immutable to preserve the historical accuracy of the order.
  *
@@ -91,7 +92,7 @@ service cloud.firestore {
     match /users/{userId} {
       allow get: if isOwner(userId) || isAdmin();
       allow list: if isAdmin(); // Allow only admins to list users
-      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow create: if isOwner(userId) && request.resource.data.id == userId && request.resource.data.isAdmin == false;
       allow update: if isExistingDoc() && (isAdmin() || (isOwner(userId) && request.resource.data.isAdmin == resource.data.isAdmin));
       allow delete: if false; // Users cannot delete their own accounts for safety; only an admin action.
     }
@@ -141,6 +142,23 @@ service cloud.firestore {
       allow update: if false; // Order items must be immutable.
       allow delete: if false; // Order items must be immutable.
     }
+
+    // -------------------------------------------------------------------------
+    // Collection Group Rules
+    // -------------------------------------------------------------------------
+    
+    /**
+     * @description Allows administrators to query across all 'orders' subcollections
+     *              from any user for a sitewide order management view.
+     * @path        /users/{userId}/orders/{orderId} (collection group)
+     * @allow       An admin can (list) all orders across all users.
+     * @deny        A regular user cannot (list) all orders across all users.
+     * @principle   Provides necessary admin-level access for business operations without compromising user data segregation.
+     */
+    match /{path=**}/orders/{orderId} {
+      allow list: if isAdmin();
+    }
+
 
     // -------------------------------------------------------------------------
     // Public Content Collections

@@ -183,6 +183,20 @@
         "paymentMethod"
       ]
     },
+    "AllOrders": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AllOrders",
+      "type": "object",
+      "description": "Represents all orders for admin view.",
+      "properties": {
+        "orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/entities/Order"
+          }
+        }
+      }
+    },
     "OrderItem": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "OrderItem",
@@ -342,6 +356,17 @@
               "description": "Unique identifier for the order."
             }
           ]
+        }
+      },
+      {
+        "path": "/AllOrders",
+        "definition": {
+          "entityName": "AllOrders",
+          "schema": {
+            "$ref": "#/backend/entities/AllOrders"
+          },
+          "description": "A collection group query for all orders. Accessible only by admins.",
+          "params": []
         }
       },
       {
