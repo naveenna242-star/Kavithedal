@@ -19,7 +19,7 @@ import type { Order, User, Address } from '@/lib/types';
 import { LoadingSpinner } from '@/components/loading-spinner';
 import { generateOrderConfirmationEmail } from '@/ai/flows/order-confirmation-email';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 const addressSchema = z.object({
   fullName: z.string().min(2, { message: "Full name must be at least 2 characters." }),
@@ -41,6 +41,7 @@ export default function CheckoutPage() {
   const { cartItems, cartTotal, clearCart } = useCart();
   const { addNotification } = useNotifications();
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
@@ -65,7 +66,7 @@ export default function CheckoutPage() {
       form.reset({
         fullName: userData.name || '',
         mobileNumber: userData.phoneNumber || '',
-        country: userData.address?.country || '',
+        country: userData.address?.country || 'India',
         pincode: userData.address?.pincode || '',
         flat: userData.address?.flat || '',
         area: userData.address?.area || '',
@@ -76,6 +77,19 @@ export default function CheckoutPage() {
     }
   }, [userData, form]);
   
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login?redirect=/checkout');
+    }
+  }, [user, isUserLoading, router]);
+
+  useEffect(() => {
+    // Only redirect if the cart is empty *after* initial loading is done
+    if (!isUserLoading && cartItems.length === 0) {
+      router.push('/books');
+    }
+  }, [isUserLoading, cartItems, router]);
+
 
   const shipping = cartItems.length > 0 ? 5.00 : 0;
   const total = cartTotal + shipping;
@@ -85,6 +99,7 @@ export default function CheckoutPage() {
       toast({ variant: 'destructive', title: 'Authentication Error', description: 'You must be logged in to place an order.' });
       return;
     }
+    setIsSubmitting(true);
 
     try {
         await setDoc(userDocRef, { address: values, phoneNumber: values.mobileNumber, name: values.fullName }, { merge: true });
@@ -110,17 +125,15 @@ export default function CheckoutPage() {
 
         const orderRef = await addDoc(ordersCollection, newOrder);
 
-        // Simulate sending confirmation email
         try {
-            await generateOrderConfirmationEmail({
+            const emailContent = await generateOrderConfirmationEmail({
               orderId: orderRef.id,
               customerName: values.fullName,
               totalAmount: total,
               shippingAddress: `${values.flat}, ${values.area}, ${values.city}, ${values.state} ${values.pincode}`,
               items: cartItems.map(item => ({ title: item.book.title, quantity: item.quantity, price: item.book.price }))
-            }).then(emailContent => {
-                console.log("--- SIMULATED EMAIL ---", emailContent);
             });
+            console.log("--- SIMULATED EMAIL ---", emailContent);
         } catch (emailError) {
             console.error("Failed to generate confirmation email:", emailError);
         }
@@ -132,22 +145,15 @@ export default function CheckoutPage() {
 
     } catch (e: any) {
         toast({ variant: 'destructive', title: 'Checkout Failed', description: e.message || 'Could not place your order.' });
+    } finally {
+      setIsSubmitting(false);
     }
   }
   
-  if (isUserLoading || isUserDataLoading) {
+  if (isUserLoading || isUserDataLoading || !user || cartItems.length === 0) {
     return <LoadingSpinner />;
   }
 
-  if (!isUserLoading && !user) {
-    router.push('/login?redirect=/checkout');
-    return <LoadingSpinner />;
-  }
-
-  if (cartItems.length === 0) {
-    router.push('/books');
-    return <LoadingSpinner />;
-  }
 
   return (
     <div className="container mx-auto px-4 py-12 md:py-20">
@@ -262,8 +268,8 @@ export default function CheckoutPage() {
                </div>
              </CardContent>
              <CardFooter>
-                <Button className="w-full" onClick={form.handleSubmit(onSubmit)} disabled={form.formState.isSubmitting}>
-                    {form.formState.isSubmitting ? 'Placing Order...' : 'Place Order & Confirm Address'}
+                <Button className="w-full" onClick={form.handleSubmit(onSubmit)} disabled={isSubmitting}>
+                    {isSubmitting ? 'Placing Order...' : 'Place Order & Confirm Address'}
                 </Button>
              </CardFooter>
            </Card>
@@ -272,4 +278,3 @@ export default function CheckoutPage() {
     </div>
   );
 }
-
