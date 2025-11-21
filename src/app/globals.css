@@ -5,32 +5,32 @@
 @layer base {
   :root {
     --background: 30 100% 98%; /* Warm Cream */
-    --foreground: 215 39% 23%; /* Soft Navy */
+    --foreground: 210 29% 25%; /* Soft Navy */
 
     --card: 30 100% 98%; /* Warm Cream */
-    --card-foreground: 215 39% 23%;
+    --card-foreground: 210 29% 25%;
 
     --popover: 30 100% 98%; /* Warm Cream */
-    --popover-foreground: 215 39% 23%;
+    --popover-foreground: 210 29% 25%;
 
-    --primary: 205 100% 85%; /* Pastel Blue */
-    --primary-foreground: 215 39% 23%;
+    --primary: 199 100% 82%; /* Pastel Blue */
+    --primary-foreground: 210 29% 25%;
 
-    --secondary: 210 40% 96%; /* Light Blue Gray */
-    --secondary-foreground: 215 39% 23%;
+    --secondary: 210 17% 98%; /* Mist White */
+    --secondary-foreground: 210 29% 25%;
     
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 210 17% 98%;
+    --muted-foreground: 195 7% 53%; /* Cool Gray */
 
-    --accent: 14 100% 85%; /* Peach Accent */
-    --accent-foreground: 215 39% 23%;
+    --accent: 16 100% 83%; /* Peach Accent */
+    --accent-foreground: 210 29% 25%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 205 100% 85%;
+    --ring: 199 100% 82%;
     --radius: 0.5rem;
   }
   .dark {
@@ -64,7 +64,7 @@
     @apply bg-background text-foreground;
   }
   .bg-cream-100 {
-      background-color: hsl(30, 100%, 98%);
+      background-color: hsl(var(--background));
   }
 }
 
@@ -179,6 +179,22 @@
     background-size: 400% 400%;
     animation: wave-animation 15s ease infinite;
   }
+
+  .bg-particle-gradient {
+    background: radial-gradient(ellipse at 50% 50%, hsla(var(--primary), 0.2) 0%, transparent 100%);
+  }
+
+  .animate-move-particles {
+    animation: move-particles 20s linear infinite;
+  }
+}
+
+@keyframes move-particles {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(10px, 20px); }
+  50% { transform: translate(-10px, -10px); }
+  75% { transform: translate(20px, -20px); }
+  100% { transform: translate(0, 0); }
 }
 
 @keyframes wave-animation {
