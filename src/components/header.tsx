@@ -113,8 +113,9 @@ export function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 bg-gradient-to-br from-primary/10 via-background to-accent/10 backdrop-blur supports-[backdrop-filter]:bg-background/60 animate-slide-down-and-fade-in animate-gradient-bg bg-400">
-      <div className="container flex h-20 items-center justify-between">
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 animate-slide-down-and-fade-in overflow-hidden">
+       <div className="absolute inset-0 z-[-1] bg-particle-gradient animate-move-particles"></div>
+      <div className="container flex h-20 items-center">
         {/* Left Section (Logo and Mobile Menu) */}
         <div className="flex items-center gap-4 shrink-0">
           {isClient && (
@@ -125,7 +126,7 @@ export function Header() {
                   <span className="sr-only">Toggle Menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left">
+              <SheetContent side="left" className="bg-cream-100">
                 <Link href="/" className="mb-6 flex items-center space-x-2">
                   <BookOpen className="h-6 w-6 text-primary" />
                   <span className="font-bold font-headline text-lg">Kavithedal</span>
@@ -208,7 +209,7 @@ export function Header() {
         </nav>
 
         {/* Right Section (Search, Icons, User) */}
-        <div className="flex items-center justify-end gap-2 shrink-0">
+        <div className="flex items-center justify-end gap-4 shrink-0">
           <Popover open={isSearchOpen} onOpenChange={setIsSearchOpen}>
             <PopoverTrigger asChild>
                <Button variant="ghost" size="icon" className="magnetic-effect">
@@ -216,7 +217,7 @@ export function Header() {
                   <span className="sr-only">Search</span>
                 </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-80" align="end">
+            <PopoverContent className="w-80 bg-cream-100" align="end">
               <form onSubmit={handleSearchSubmit} className="flex gap-2">
                  <Input
                   type="search"
@@ -253,7 +254,7 @@ export function Header() {
                 <span className="sr-only">Notifications</span>
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-80 p-0">
+            <PopoverContent className="w-80 p-0 bg-cream-100">
               <div className="p-4">
                 <h4 className="font-medium text-sm">Notifications</h4>
               </div>
@@ -311,7 +312,7 @@ export function Header() {
                         </Avatar>
                      </Button>
                   </PopoverTrigger>
-                  <PopoverContent className="w-56">
+                  <PopoverContent className="w-56 bg-cream-100">
                      <div className="p-2">
                         <p className="text-sm font-medium truncate">{user.displayName}</p>
                         <p className="text-xs text-muted-foreground truncate">{user.email}</p>

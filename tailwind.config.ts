@@ -98,19 +98,16 @@ export default {
             transform: 'translateY(0)'
           }
         },
-        'gradient': {
-          '0%': { backgroundPosition: '0% 0%' },
-          '25%': { backgroundPosition: '50% 50%' },
-          '50%': { backgroundPosition: '100% 100%' },
-          '75%': { backgroundPosition: '50% 50%' },
-          '100%': { backgroundPosition: '0% 0%' },
+        'move-particles': {
+          '0%': { backgroundPosition: '0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%' },
+          '100%': { backgroundPosition: '-300px -300px, -400px -400px, 250px -250px, 350px -350px, -200px 200px' },
         }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'slide-down-and-fade-in': 'slide-down-and-fade-in 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-        'gradient-bg': 'gradient 20s ease infinite',
+        'move-particles': 'move-particles 60s linear infinite',
       },
       backgroundSize: {
         '400': '400% 400%',
