@@ -56,18 +56,15 @@ export default function AdminPage() {
   const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
   useEffect(() => {
-    // Wait until both user and user data are loaded
     if (isUserLoading || isUserDataLoading) {
-      return; // Still loading, do nothing yet.
+      return; 
     }
-
-    // If there is no user, redirect to login
+    
     if (!user) {
       router.push('/login');
       return;
     }
-
-    // If user data is loaded and the user is not an admin, redirect to home
+    
     if (userData && !userData.isAdmin) {
       router.push('/');
     }
@@ -78,7 +75,7 @@ export default function AdminPage() {
     defaultValues: {
       title: '',
       author: '',
-      categoryIds: [],
+      categoryIds: ['1'],
       price: 0,
       description: '',
       imageUrl: '',
@@ -104,14 +101,12 @@ export default function AdminPage() {
     }
   }
   
-  // Show loading state until we are certain about the user's admin status
   if (isUserLoading || isUserDataLoading || !userData) {
     return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
   }
-
-  // Final check to prevent non-admins from seeing the page content before redirect
+  
   if (!userData.isAdmin) {
-    return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Redirecting...</div>;
+     return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Redirecting...</div>;
   }
 
   return (
@@ -160,7 +155,7 @@ export default function AdminPage() {
                     control={form.control}
                     name="categoryIds"
                     render={({ field }) => (
-                      <FormItem className="flex flex-col">
+                      <FormItem>
                         <FormLabel>Categories</FormLabel>
                         <Popover>
                           <PopoverTrigger asChild>
@@ -191,12 +186,12 @@ export default function AdminPage() {
                                       <CommandItem
                                         key={category.id}
                                         onSelect={() => {
-                                          const selected = field.value?.includes(category.id);
-                                          if (selected) {
-                                            field.onChange(field.value?.filter((id) => id !== category.id));
-                                          } else {
-                                            field.onChange([...(field.value || []), category.id]);
-                                          }
+                                          form.setValue(
+                                            "categoryIds",
+                                            field.value?.includes(category.id)
+                                              ? field.value?.filter((id) => id !== category.id)
+                                              : [...(field.value || []), category.id]
+                                          );
                                         }}
                                       >
                                         <div
