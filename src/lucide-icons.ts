@@ -1,4 +1,5 @@
 
+
 export {
     BookOpen,
     Menu,
@@ -26,5 +27,6 @@ export {
     LogOut,
     UserPlus,
     Eye,
-    EyeOff
+    EyeOff,
+    ShoppingBag
 } from 'lucide-react';

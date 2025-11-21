@@ -1,4 +1,5 @@
 
+
 export type Book = {
   id: string;
   title: string;
@@ -55,4 +56,24 @@ export type User = {
   signupDate: string;
   lastLogin: string;
   isAdmin: boolean;
+};
+
+export type OrderItem = {
+  id: string;
+  bookId: string;
+  quantity: number;
+  price: number;
+  // It might be good to denormalize book title/image for order history
+  bookTitle?: string;
+  bookImageUrl?: string;
+};
+
+export type Order = {
+  id: string;
+  userId: string;
+  orderDate: string; // ISO String
+  totalAmount: number;
+  paymentMethod: string;
+  items: OrderItem[];
+  status: 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled';
 };

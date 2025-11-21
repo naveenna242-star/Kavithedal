@@ -13,14 +13,16 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { updateProfile } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
-import { LogOut } from 'lucide-react';
+import { LogOut, User as UserIcon, Heart, ShoppingBag } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useWishlist } from '@/context/wishlist-context';
+import { BookCard } from '@/components/book-card';
+import { OrderHistory } from '@/components/order-history';
 
-export default function ProfilePage() {
-  const { user, isUserLoading } = useUser();
-  const auth = useAuth();
+function ProfileForm() {
+  const { user } = useUser();
   const firestore = useFirestore();
-  const router = useRouter();
   const { toast } = useToast();
 
   const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
@@ -32,9 +34,6 @@ export default function ProfilePage() {
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
-    if (!isUserLoading && !user) {
-      router.push('/login');
-    }
     if (user) {
       setDisplayName(user.displayName || '');
     }
@@ -42,12 +41,7 @@ export default function ProfilePage() {
       setPhoneNumber(userData.phoneNumber || '');
       setAddress(userData.address || '');
     }
-  }, [user, isUserLoading, router, userData]);
-
-  const handleLogout = async () => {
-    await auth.signOut();
-    router.push('/');
-  };
+  }, [user, userData]);
 
   const handleProfileUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,12 +49,10 @@ export default function ProfilePage() {
 
     setIsSaving(true);
     try {
-      // Update display name in Firebase Auth
       if (displayName !== user.displayName) {
         await updateProfile(user, { displayName });
       }
 
-      // Update user data in Firestore
       const userRef = doc(firestore, 'users', user.uid);
       await setDoc(userRef, {
         name: displayName,
@@ -83,69 +75,138 @@ export default function ProfilePage() {
     }
   };
 
+  if (!user) return null;
+
+  return (
+     <form onSubmit={handleProfileUpdate} className="space-y-6">
+      <div className="space-y-2">
+        <Label htmlFor="displayName">Display Name</Label>
+        <Input
+          id="displayName"
+          value={displayName}
+          onChange={(e) => setDisplayName(e.target.value)}
+          disabled={isSaving}
+        />
+      </div>
+        <div className="space-y-2">
+        <Label htmlFor="phoneNumber">Phone Number</Label>
+        <Input
+          id="phoneNumber"
+          value={phoneNumber}
+          onChange={(e) => setPhoneNumber(e.target.value)}
+          placeholder="e.g., +1 555-555-5555"
+          disabled={isSaving}
+        />
+      </div>
+        <div className="space-y-2">
+        <Label htmlFor="address">Address</Label>
+        <Textarea
+          id="address"
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+          placeholder="123 Bookworm Lane, Reader's City, BK 54321"
+          disabled={isSaving}
+        />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="email">Email</Label>
+        <Input id="email" value={user.email || ''} disabled />
+      </div>
+      <Button type="submit" className="w-full" disabled={isSaving}>
+        {isSaving ? 'Saving...' : 'Save Changes'}
+      </Button>
+    </form>
+  );
+}
+
+export default function ProfilePage() {
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const router = useRouter();
+  const { wishlistItems } = useWishlist();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, isUserLoading, router]);
+
+  const handleLogout = async () => {
+    await auth.signOut();
+    router.push('/');
+  };
+
   if (isUserLoading || !user) {
     return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
   }
 
   return (
-    <div className="container mx-auto px-4 py-12 md:py-20 max-w-2xl">
-      <Card>
-        <CardHeader className="text-center">
-          <Avatar className="w-24 h-24 mx-auto mb-4 border-2 border-primary">
-            <AvatarImage src={user.photoURL || undefined} alt={user.displayName || 'User'} />
-            <AvatarFallback className="text-3xl">{displayName?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
-          </Avatar>
-          <CardTitle className="font-headline text-3xl">{displayName || 'User Profile'}</CardTitle>
-          <CardDescription>{user.email}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleProfileUpdate} className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="displayName">Display Name</Label>
-              <Input
-                id="displayName"
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                disabled={isSaving}
-              />
-            </div>
-             <div className="space-y-2">
-              <Label htmlFor="phoneNumber">Phone Number</Label>
-              <Input
-                id="phoneNumber"
-                value={phoneNumber}
-                onChange={(e) => setPhoneNumber(e.target.value)}
-                placeholder="e.g., +1 555-555-5555"
-                disabled={isSaving}
-              />
-            </div>
-             <div className="space-y-2">
-              <Label htmlFor="address">Address</Label>
-              <Textarea
-                id="address"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-                placeholder="123 Bookworm Lane, Reader's City, BK 54321"
-                disabled={isSaving}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" value={user.email || ''} disabled />
-            </div>
-            <Button type="submit" className="w-full" disabled={isSaving}>
-              {isSaving ? 'Saving...' : 'Save Changes'}
-            </Button>
-          </form>
-          <Button variant="outline" className="w-full mt-4" onClick={() => router.push('/')}>
-            Back to Home
-          </Button>
-          <Button variant="destructive" className="w-full mt-4" onClick={handleLogout}>
+    <div className="container mx-auto px-4 py-12 md:py-20 max-w-4xl">
+      <div className="flex flex-col md:flex-row items-center md:items-start gap-8 mb-12">
+        <Avatar className="w-24 h-24 md:w-32 md:h-32 border-4 border-primary">
+          <AvatarImage src={user.photoURL || undefined} alt={user.displayName || 'User'} />
+          <AvatarFallback className="text-4xl">{user.displayName?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
+        </Avatar>
+        <div className="text-center md:text-left flex-grow">
+          <h1 className="font-headline text-4xl md:text-5xl font-bold">{user.displayName || 'User Profile'}</h1>
+          <p className="text-lg text-muted-foreground mt-1">{user.email}</p>
+           <Button variant="destructive" className="mt-4" onClick={handleLogout}>
              <LogOut className="mr-2 h-4 w-4" />
             Logout
           </Button>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
+
+      <Tabs defaultValue="profile">
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="profile"><UserIcon className="mr-2 h-4 w-4" />Profile</TabsTrigger>
+          <TabsTrigger value="orders"><ShoppingBag className="mr-2 h-4 w-4" />My Orders</TabsTrigger>
+          <TabsTrigger value="wishlist"><Heart className="mr-2 h-4 w-4" />Wishlist</TabsTrigger>
+        </TabsList>
+        <TabsContent value="profile">
+          <Card>
+            <CardHeader>
+              <CardTitle>Personal Information</CardTitle>
+              <CardDescription>Update your personal details here.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ProfileForm />
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="orders">
+          <Card>
+            <CardHeader>
+              <CardTitle>My Orders</CardTitle>
+              <CardDescription>Here is a list of your past orders.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <OrderHistory />
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="wishlist">
+           <Card>
+            <CardHeader>
+              <CardTitle>My Wishlist</CardTitle>
+              <CardDescription>Your collection of future reads.</CardDescription>
+            </CardHeader>
+            <CardContent>
+               {wishlistItems.length === 0 ? (
+                <div className="text-center py-10">
+                    <p className="text-muted-foreground">Your wishlist is empty.</p>
+                </div>
+               ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    {wishlistItems.map((book) => (
+                    <BookCard key={book.id} book={book} />
+                    ))}
+                </div>
+               )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
