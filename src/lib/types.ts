@@ -6,7 +6,7 @@ export type Book = {
   author: string;
   price: number;
   description: string;
-  categoryId: string;
+  categoryIds: string[];
   imageUrl: string;
   themeColor?: string; // HSL color value
 };

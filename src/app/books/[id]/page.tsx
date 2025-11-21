@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -27,7 +28,7 @@ export default function BookDetailPage() {
   const book: Book | undefined = sampleBooks.find((b) => b.id === id);
 
   const relatedBooks = book
-    ? sampleBooks.filter((b) => b.categoryId === book.categoryId && b.id !== book.id).slice(0, 5)
+    ? sampleBooks.filter((b) => b.categoryIds.some(catId => book.categoryIds.includes(catId)) && b.id !== book.id).slice(0, 5)
     : [];
     
   const reviews = sampleReviews.filter(r => r.bookId === id);

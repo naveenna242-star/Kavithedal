@@ -28,5 +28,7 @@ export {
     UserPlus,
     Eye,
     EyeOff,
-    ShoppingBag
+    ShoppingBag,
+    Check,
+    ChevronsUpDown
 } from 'lucide-react';

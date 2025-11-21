@@ -41,7 +41,7 @@ function BooksPageContent() {
       book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       book.author.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory =
-      selectedCategory === 'all' || book.categoryId === selectedCategory;
+      selectedCategory === 'all' || book.categoryIds.includes(selectedCategory);
     return matchesSearch && matchesCategory;
   });
 

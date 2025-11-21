@@ -19,17 +19,21 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { Book, Category, User } from '@/lib/types';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useCollection, useFirestore, useUser, useMemoFirebase, useDoc } from '@/firebase';
 import { collection, addDoc, doc } from 'firebase/firestore';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Check, ChevronsUpDown } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
   author: z.string().min(2, { message: 'Author must be at least 2 characters.' }),
-  categoryId: z.string().min(1, { message: 'Please select a category.' }),
+  categoryIds: z.array(z.string()).min(1, { message: 'Please select at least one category.' }),
   price: z.coerce.number().positive({ message: 'Price must be a positive number.' }),
   description: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
   imageUrl: z.string().url({ message: 'Please enter a valid image URL.' }),
@@ -73,7 +77,7 @@ export default function AdminPage() {
     defaultValues: {
       title: '',
       author: '',
-      categoryId: '',
+      categoryIds: [],
       price: 0,
       description: '',
       imageUrl: '',
@@ -153,20 +157,68 @@ export default function AdminPage() {
                   />
                   <FormField
                     control={form.control}
-                    name="categoryId"
+                    name="categoryIds"
                     render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Category</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder="Select a category" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {categories?.map(cat => <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>)}
-                          </SelectContent>
-                        </Select>
+                      <FormItem className="flex flex-col">
+                        <FormLabel>Categories</FormLabel>
+                        <Popover>
+                          <PopoverTrigger asChild>
+                            <FormControl>
+                              <Button
+                                variant="outline"
+                                role="combobox"
+                                className={cn(
+                                  "w-full justify-between",
+                                  !field.value?.length && "text-muted-foreground"
+                                )}
+                              >
+                                {field.value?.length > 0
+                                  ? `${field.value.length} categor${field.value.length === 1 ? 'y' : 'ies'} selected`
+                                  : "Select categories"}
+                                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                              </Button>
+                            </FormControl>
+                          </PopoverTrigger>
+                          <PopoverContent className="w-full p-0">
+                            <ScrollArea className="h-48">
+                                <div className="p-4">
+                                {categories?.map((category) => (
+                                <FormField
+                                    key={category.id}
+                                    control={form.control}
+                                    name="categoryIds"
+                                    render={({ field }) => {
+                                    return (
+                                        <FormItem
+                                        key={category.id}
+                                        className="flex flex-row items-center space-x-3 space-y-0 my-2"
+                                        >
+                                        <FormControl>
+                                            <Checkbox
+                                            checked={field.value?.includes(category.id)}
+                                            onCheckedChange={(checked) => {
+                                                return checked
+                                                ? field.onChange([...(field.value || []), category.id])
+                                                : field.onChange(
+                                                    field.value?.filter(
+                                                        (value) => value !== category.id
+                                                    )
+                                                    )
+                                            }}
+                                            />
+                                        </FormControl>
+                                        <FormLabel className="font-normal">
+                                            {category.name}
+                                        </FormLabel>
+                                        </FormItem>
+                                    )
+                                    }}
+                                />
+                                ))}
+                                </div>
+                            </ScrollArea>
+                          </PopoverContent>
+                        </Popover>
                         <FormMessage />
                       </FormItem>
                     )}

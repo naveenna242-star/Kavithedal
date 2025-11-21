@@ -19,7 +19,7 @@ export const sampleBooks: Book[] = [
     author: 'Alex Michaelides',
     price: 13.99,
     description: 'A psychological thriller about a woman\'s act of violence against her husband and the therapist obsessed with uncovering her motive.',
-    categoryId: '2',
+    categoryIds: ['2'],
     imageUrl: 'https://picsum.photos/seed/book11/400/600',
     themeColor: '220 10% 95%', // light gray tint
   },
@@ -29,7 +29,7 @@ export const sampleBooks: Book[] = [
     author: 'Madeline Miller',
     price: 14.50,
     description: 'A feminist retelling of the Greek myth of Circe, the goddess of magic.',
-    categoryId: '6',
+    categoryIds: ['6'],
     imageUrl: 'https://picsum.photos/seed/book12/400/600',
     themeColor: '210 50% 97%', // very light blue tint
   },
@@ -39,7 +39,7 @@ export const sampleBooks: Book[] = [
     author: 'Andy Weir',
     price: 16.00,
     description: 'An amnesiac astronaut awakens on a solo mission in deep space, tasked with saving humanity from extinction.',
-    categoryId: '8',
+    categoryIds: ['8'],
     imageUrl: 'https://picsum.photos/seed/book13/400/600',
     themeColor: '250 40% 96%', // soft lavender
   },
@@ -49,7 +49,7 @@ export const sampleBooks: Book[] = [
     author: 'Brit Bennett',
     price: 12.99,
     description: 'The story of identical twin sisters who run away from home at sixteen and choose to live in two very different worlds, one black and one white.',
-    categoryId: '1',
+    categoryIds: ['1'],
     imageUrl: 'https://picsum.photos/seed/book14/400/600',
     themeColor: '270 50% 96%', // light purple tint
   },
@@ -59,7 +59,7 @@ export const sampleBooks: Book[] = [
     author: 'Kazuo Ishiguro',
     price: 15.50,
     description: 'A novel seen through the eyes of Klara, an Artificial Friend with outstanding observational qualities, who, from her place in the store, watches the behavior of those who come in to browse.',
-    categoryId: '8',
+    categoryIds: ['8'],
     imageUrl: 'https://picsum.photos/seed/book15/400/600',
     themeColor: '50 50% 95%', // light yellow tint
   },
@@ -69,7 +69,7 @@ export const sampleBooks: Book[] = [
     author: 'F. Scott Fitzgerald',
     price: 10.99,
     description: 'A novel about the American dream, set in the Roaring Twenties. It tells the story of the mysterious millionaire Jay Gatsby and his obsession for the beautiful Daisy Buchanan.',
-    categoryId: '1',
+    categoryIds: ['1'],
     imageUrl: 'https://picsum.photos/seed/book1/400/600',
     themeColor: '210 40% 96.1%', // Light Grayish Blue
   },
@@ -79,7 +79,7 @@ export const sampleBooks: Book[] = [
     author: 'George Orwell',
     price: 9.99,
     description: 'A dystopian novel set in Airstrip One, a province of the superstate Oceania in a world of perpetual war, omnipresent government surveillance, and public manipulation.',
-    categoryId: '2',
+    categoryIds: ['2'],
     imageUrl: 'https://picsum.photos/seed/book2/400/600',
     themeColor: '20 50% 95%', // Soft Orange
   },
@@ -89,7 +89,7 @@ export const sampleBooks: Book[] = [
     author: 'Harper Lee',
     price: 12.50,
     description: 'A novel about the seriousness of the issues of rape and racial inequality. The story is told through the eyes of a young girl, Scout Finch.',
-    categoryId: '1',
+    categoryIds: ['1'],
     imageUrl: 'https://picsum.photos/seed/book3/400/600',
     themeColor: '50 30% 94%', // Pale Yellow
   },
@@ -99,7 +99,7 @@ export const sampleBooks: Book[] = [
     author: 'J.D. Salinger',
     price: 8.99,
     description: 'A story about adolescent alienation and loss of innocence. The protagonist, Holden Caulfield, has become an icon for teenage rebellion.',
-    categoryId: '3',
+    categoryIds: ['3'],
     imageUrl: 'https://picsum.photos/seed/book4/400/600',
     themeColor: '350 40% 96%', // Soft Pink
   },
@@ -109,7 +109,7 @@ export const sampleBooks: Book[] = [
     author: 'Jane Austen',
     price: 7.99,
     description: 'A romantic novel of manners, which charts the emotional development of the protagonist, Elizabeth Bennet, who learns the error of making hasty judgments.',
-    categoryId: '4',
+    categoryIds: ['4'],
     imageUrl: 'https://picsum.photos/seed/book5/400/600',
     themeColor: '120 20% 95%', // Mint Green
   },
@@ -119,7 +119,7 @@ export const sampleBooks: Book[] = [
     author: 'Herman Melville',
     price: 14.99,
     description: "The narrative of the sailor Ishmael's quest to find the white whale Moby Dick, on the Pequod, captained by the monomaniacal Captain Ahab.",
-    categoryId: '5',
+    categoryIds: ['5'],
     imageUrl: 'https://picsum.photos/seed/book6/400/600',
     themeColor: '210 40% 96.1%', // Light Grayish Blue
   },
@@ -129,7 +129,7 @@ export const sampleBooks: Book[] = [
     author: "J.R.R. Tolkien",
     price: 11.99,
     description: "A fantasy novel about the hobbit Bilbo Baggins, who is swept into an epic quest to reclaim the lost Dwarf Kingdom of Erebor from the fearsome dragon Smaug.",
-    categoryId: '6',
+    categoryIds: ['6'],
     imageUrl: "https://picsum.photos/seed/book7/400/600",
     themeColor: '50 30% 94%', // Pale Yellow
   },
@@ -139,7 +139,7 @@ export const sampleBooks: Book[] = [
     author: "Mary Shelley",
     price: 9.50,
     description: "A Gothic novel that tells the story of Victor Frankenstein, a young scientist who creates a sapient creature in an unorthodox scientific experiment.",
-    categoryId: '7',
+    categoryIds: ['7'],
     imageUrl: "https://picsum.photos/seed/book8/400/600",
     themeColor: '20 50% 95%', // Soft Orange
   },
@@ -149,7 +149,7 @@ export const sampleBooks: Book[] = [
     author: 'Frank Herbert',
     price: 15.00,
     description: 'A science fiction novel set in the distant future amidst a feudal interstellar society in which various noble houses control planetary fiefs.',
-    categoryId: '8',
+    categoryIds: ['8'],
     imageUrl: 'https://picsum.photos/seed/book9/400/600',
     themeColor: '350 40% 96%', // Soft Pink
   },
@@ -159,7 +159,7 @@ export const sampleBooks: Book[] = [
     author: 'Emily Brontë',
     price: 8.50,
     description: 'A wild, passionate story of the intense and almost demonic love between Catherine Earnshaw and Heathcliff, a foundling adopted by Catherine\'s father.',
-    categoryId: '7',
+    categoryIds: ['7'],
     imageUrl: 'https://picsum.photos/seed/book10/400/600',
     themeColor: '120 20% 95%', // Mint Green
   },
