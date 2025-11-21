@@ -34,7 +34,9 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
   author: z.string().min(2, { message: 'Author must be at least 2 characters.' }),
-  categoryIds: z.array(z.string()).min(1, { message: 'Please select at least one category.' }),
+  categoryIds: z.array(z.string()).refine((value) => value.some((item) => item), {
+    message: "You have to select at least one item.",
+  }),
   price: z.coerce.number().positive({ message: 'Price must be a positive number.' }),
   description: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
   imageUrl: z.string().url({ message: 'Please enter a valid image URL.' }),
@@ -56,15 +58,18 @@ export default function AdminPage() {
   const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
   useEffect(() => {
+    // Wait until both user and user data are loaded
     if (isUserLoading || isUserDataLoading) {
-      return; 
+      return; // Still loading, do nothing yet.
     }
-    
+
+    // If there is no user, redirect to login
     if (!user) {
       router.push('/login');
       return;
     }
-    
+
+    // If user data is loaded and the user is not an admin, redirect to home
     if (userData && !userData.isAdmin) {
       router.push('/');
     }
@@ -75,7 +80,7 @@ export default function AdminPage() {
     defaultValues: {
       title: '',
       author: '',
-      categoryIds: ['1'],
+      categoryIds: [],
       price: 0,
       description: '',
       imageUrl: '',
@@ -101,10 +106,12 @@ export default function AdminPage() {
     }
   }
   
+  // Show loading state until we are certain about the user's admin status
   if (isUserLoading || isUserDataLoading || !userData) {
     return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
   }
   
+  // Final check to prevent non-admins from seeing the page content before redirect
   if (!userData.isAdmin) {
      return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Redirecting...</div>;
   }
@@ -154,66 +161,68 @@ export default function AdminPage() {
                   <FormField
                     control={form.control}
                     name="categoryIds"
-                    render={({ field }) => (
+                    render={() => (
                       <FormItem>
-                        <FormLabel>Categories</FormLabel>
-                        <Popover>
-                          <PopoverTrigger asChild>
-                            <FormControl>
+                         <FormLabel>Categories</FormLabel>
+                          <Popover>
+                            <PopoverTrigger asChild>
                               <Button
                                 variant="outline"
-                                role="combobox"
-                                className={cn(
-                                  "w-full justify-between",
-                                  !field.value?.length && "text-muted-foreground"
-                                )}
+                                className="w-full justify-start font-normal"
                               >
-                                {field.value?.length > 0
-                                  ? `${field.value.length} categor${field.value.length === 1 ? 'y' : 'ies'} selected`
+                                {form.watch('categoryIds').length > 0
+                                  ? `${form.watch('categoryIds').length} selected`
                                   : "Select categories"}
-                                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                <ChevronsUpDown className="ml-auto h-4 w-4 shrink-0 opacity-50" />
                               </Button>
-                            </FormControl>
-                          </PopoverTrigger>
-                          <PopoverContent className="w-[200px] p-0">
-                            <Command>
-                              <CommandInput placeholder="Search categories..." />
-                              <CommandList>
-                                <CommandEmpty>No categories found.</CommandEmpty>
-                                <CommandGroup>
-                                  <ScrollArea className="h-48">
-                                    {categories?.map((category) => (
-                                      <CommandItem
-                                        key={category.id}
-                                        onSelect={() => {
-                                          form.setValue(
-                                            "categoryIds",
-                                            field.value?.includes(category.id)
-                                              ? field.value?.filter((id) => id !== category.id)
-                                              : [...(field.value || []), category.id]
-                                          );
-                                        }}
-                                      >
-                                        <div
-                                          className={cn(
-                                            "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
-                                            field.value?.includes(category.id)
-                                              ? "bg-primary text-primary-foreground"
-                                              : "opacity-50 [&_svg]:invisible"
-                                          )}
-                                        >
-                                          <Check className={cn("h-4 w-4")} />
-                                        </div>
-                                        <span>{category.name}</span>
-                                      </CommandItem>
-                                    ))}
-                                  </ScrollArea>
-                                </CommandGroup>
-                              </CommandList>
-                            </Command>
-                          </PopoverContent>
-                        </Popover>
-                        <FormMessage />
+                            </PopoverTrigger>
+                            <PopoverContent className="p-0">
+                              <Command>
+                                <CommandInput placeholder="Search categories..." />
+                                <CommandList>
+                                  <CommandEmpty>No categories found.</CommandEmpty>
+                                  <CommandGroup>
+                                    <ScrollArea className="h-48">
+                                      {categories?.map((category) => (
+                                         <FormField
+                                            key={category.id}
+                                            control={form.control}
+                                            name="categoryIds"
+                                            render={({ field }) => {
+                                              return (
+                                                <FormItem
+                                                  key={category.id}
+                                                  className="flex flex-row items-start space-x-3 space-y-0 p-2"
+                                                >
+                                                  <FormControl>
+                                                    <Checkbox
+                                                      checked={field.value?.includes(category.id)}
+                                                      onCheckedChange={(checked) => {
+                                                        return checked
+                                                          ? field.onChange([...field.value, category.id])
+                                                          : field.onChange(
+                                                              field.value?.filter(
+                                                                (value) => value !== category.id
+                                                              )
+                                                            )
+                                                      }}
+                                                    />
+                                                  </FormControl>
+                                                  <FormLabel className="font-normal">
+                                                    {category.name}
+                                                  </FormLabel>
+                                                </FormItem>
+                                              )
+                                            }}
+                                          />
+                                      ))}
+                                    </ScrollArea>
+                                  </CommandGroup>
+                                </CommandList>
+                              </Command>
+                            </PopoverContent>
+                          </Popover>
+                         <FormMessage />
                       </FormItem>
                     )}
                   />
@@ -302,3 +311,5 @@ export default function AdminPage() {
     </div>
   );
 }
+
+    
