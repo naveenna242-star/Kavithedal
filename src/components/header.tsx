@@ -46,10 +46,13 @@ const navLinks = [
   { href: '/books', label: 'Books', icon: Library },
   { href: '/categories', label: 'Categories', icon: LayoutGrid },
   { href: '/about', label: 'About', icon: Info },
-  { href: '/admin', label: 'Dashboard', icon: Shield, adminOnly: true },
-  { href: '/admin/users', label: 'Users', icon: Users, adminOnly: true },
-  { href: '/admin/orders', label: 'Orders', icon: ShoppingBag, adminOnly: true },
 ];
+
+const adminNavLinks = [
+    { href: '/admin', label: 'Dashboard', icon: Shield },
+    { href: '/admin/users', label: 'Users', icon: Users },
+    { href: '/admin/orders', label: 'Orders', icon: ShoppingBag },
+]
 
 export function Header() {
   const pathname = usePathname();
@@ -115,11 +118,9 @@ export function Header() {
           
           <nav className="hidden items-center space-x-6 text-base font-medium md:flex">
             {navLinks.map((link) => (
-               (!link.adminOnly || isAdmin) && (
-                  <NavLink key={link.href} href={link.href}>
+                <NavLink key={link.href} href={link.href}>
                     {link.label}
-                  </NavLink>
-                )
+                </NavLink>
             ))}
           </nav>
         </div>
@@ -223,6 +224,19 @@ export function Header() {
                         <p className="text-xs text-muted-foreground truncate">{user.email}</p>
                      </div>
                      <Separator />
+                      {isAdmin && (
+                        <>
+                            {adminNavLinks.map(link => (
+                               <Button key={link.href} variant="ghost" className="w-full justify-start mt-1" asChild>
+                                   <Link href={link.href}>
+                                     <link.icon className="mr-2 h-4 w-4" />
+                                     {link.label}
+                                   </Link>
+                               </Button>
+                            ))}
+                           <Separator />
+                        </>
+                      )}
                      <Button variant="ghost" className="w-full justify-start mt-1" asChild>
                        <Link href="/profile">
                          <UserIcon className="mr-2 h-4 w-4" />
@@ -272,7 +286,6 @@ export function Header() {
                     </span>
                   </form>
                 {navLinks.map((link) => (
-                   (!link.adminOnly || isAdmin) && (
                     <Link
                       key={link.href}
                       href={link.href}
@@ -284,9 +297,29 @@ export function Header() {
                       <link.icon className="h-5 w-5" />
                       <span>{link.label}</span>
                     </Link>
-                  )
                 ))}
                  <Separator className="my-2" />
+
+                {isAdmin && (
+                    <>
+                        {adminNavLinks.map(link => (
+                             <Link
+                                key={link.href}
+                                href={link.href}
+                                className={cn(
+                                    'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted',
+                                    pathname === link.href ? 'bg-muted' : 'text-foreground/70'
+                                )}
+                                >
+                                <link.icon className="h-5 w-5" />
+                                <span>{link.label}</span>
+                            </Link>
+                        ))}
+                        <Separator className="my-2" />
+                    </>
+                )}
+
+
                  <Link
                       href="/cart"
                       className={cn(
