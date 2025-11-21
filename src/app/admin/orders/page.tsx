@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCollection, useFirestore, useUser, useMemoFirebase, useDoc } from '@/firebase';
 import { collectionGroup, doc, query, updateDoc } from 'firebase/firestore';
-import type { Order, User } from '@/lib/types';
+import type { Order, User, Address } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
@@ -34,6 +34,11 @@ function OrderItemDetails({ item }: { item: any }) {
     </div>
   );
 }
+
+const formatAddress = (address: Address) => {
+    if (!address) return "No address provided";
+    return `${address.flat}, ${address.area}, ${address.city}, ${address.state} - ${address.pincode}`;
+};
 
 
 export default function AdminOrdersPage() {
@@ -127,7 +132,7 @@ export default function AdminOrdersPage() {
                          <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-sm text-muted-foreground">Paid with {order.paymentMethod}</p>
-                                <p className="text-sm text-muted-foreground mt-1">Shipping to: {order.shippingAddress}</p>
+                                <p className="text-sm text-muted-foreground mt-1">Shipping to: {formatAddress(order.shippingAddress)}</p>
                             </div>
                              <div className="w-48">
                                 <Select 
