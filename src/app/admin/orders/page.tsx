@@ -45,17 +45,28 @@ export default function AdminOrdersPage() {
   const { data: orders, isLoading: isLoadingOrders } = useCollection<Order>(ordersQuery);
 
   useEffect(() => {
-    if (isUserLoading || isUserDataLoading) return;
+    if (isUserLoading || isUserDataLoading) {
+      return; // Still loading, do nothing yet.
+    }
+
     if (!user) {
-      router.push('/login');
+      router.push('/login'); // Not logged in, redirect to login.
       return;
     }
-    if (!userData?.isAdmin) {
+
+    // Now we know user is loaded and their data is (or isn't) loaded.
+    // If userData has loaded and they are NOT an admin, redirect.
+    if (!isUserDataLoading && !userData?.isAdmin) {
       router.push('/');
     }
   }, [user, isUserLoading, userData, isUserDataLoading, router]);
 
-  if (isUserLoading || isUserDataLoading || !userData?.isAdmin || isLoadingOrders) {
+  if (isUserLoading || isUserDataLoading || isLoadingOrders) {
+    return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
+  }
+  
+  if (!userData?.isAdmin) {
+    // This is a fallback for the brief moment before the redirect effect runs
     return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Loading...</div>;
   }
   
