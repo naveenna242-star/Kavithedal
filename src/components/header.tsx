@@ -133,7 +133,7 @@ export function Header() {
                  <div className="relative h-full overflow-y-auto">
                     <Link href="/" className="mb-6 flex items-center space-x-2">
                     <BookOpen className="h-6 w-6 text-primary" />
-                    <span className="font-bold font-headline text-lg">Kavithedal</span>
+                    <span className="font-bold font-headline text-lg" style={{ color: 'hsl(var(--navy-1))' }}>Kavithedal</span>
                     </Link>
                     <div className="flex flex-col space-y-3">
                     {navLinks.map((link) => (
@@ -142,8 +142,9 @@ export function Header() {
                             href={link.href}
                             className={cn(
                             'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted/50',
-                            pathname === link.href ? 'bg-muted/50' : 'text-foreground/70'
+                            pathname === link.href ? 'bg-muted/50 text-white' : 'text-white'
                             )}
+                             style={{ color: pathname === link.href ? 'hsl(var(--accent))' : 'hsl(var(--navy-1))' }}
                         >
                             <link.icon className="h-5 w-5" />
                             <span>{link.label}</span>
@@ -159,8 +160,9 @@ export function Header() {
                                     href={link.href}
                                     className={cn(
                                         'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted/50',
-                                        pathname === link.href ? 'bg-muted/50' : 'text-foreground/70'
+                                        pathname === link.href ? 'bg-muted/50' : 'text-white'
                                     )}
+                                     style={{ color: pathname === link.href ? 'hsl(var(--accent))' : 'hsl(var(--navy-1))' }}
                                     >
                                     <link.icon className="h-5 w-5" />
                                     <span>{link.label}</span>
@@ -175,8 +177,9 @@ export function Header() {
                             href="/cart"
                             className={cn(
                             'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted/50',
-                            pathname === '/cart' ? 'bg-muted/50' : 'text-foreground/70'
+                            pathname === '/cart' ? 'bg-muted/50' : 'text-white'
                             )}
+                             style={{ color: pathname === '/cart' ? 'hsl(var(--accent))' : 'hsl(var(--navy-1))' }}
                         >
                             <ShoppingCart className="h-5 w-5" />
                             <span>Cart</span>
@@ -185,8 +188,9 @@ export function Header() {
                             href="/wishlist"
                             className={cn(
                             'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted/50',
-                            pathname === '/wishlist' ? 'bg-muted/50' : 'text-foreground/70'
+                            pathname === '/wishlist' ? 'bg-muted/50' : 'text-white'
                             )}
+                             style={{ color: pathname === '/wishlist' ? 'hsl(var(--accent))' : 'hsl(var(--navy-1))' }}
                         >
                             <Heart className="h-5 w-5" />
                             <span>Wishlist</span>
@@ -360,5 +364,3 @@ export function Header() {
     </header>
   );
 }
-
-    
