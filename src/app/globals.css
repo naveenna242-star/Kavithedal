@@ -6,9 +6,9 @@
   :root {
     --background: 210 17% 98%; /* Mist White: #F8F9FA */
     --foreground: 210 29% 24%; /* Soft Navy: #2C3E50 */
-    --card: 210 17% 98%; /* Mist White: #F8F9FA */
+    --card: 30 100% 98%; /* Warm Cream: #FFF9F4 */
     --card-foreground: 210 29% 24%; /* Soft Navy: #2C3E50 */
-    --popover: 210 17% 98%; /* Mist White: #F8F9FA */
+    --popover: 30 100% 98%; /* Warm Cream: #FFF9F4 */
     --popover-foreground: 210 29% 24%; /* Soft Navy: #2C3E50 */
     --primary: 210 29% 24%; /* Soft Navy: #2C3E50 */
     --primary-foreground: 0 0% 100%;
