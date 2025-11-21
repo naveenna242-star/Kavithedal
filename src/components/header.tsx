@@ -126,7 +126,7 @@ export function Header() {
         </div>
 
 
-        <div className="flex items-center justify-end space-x-2">
+        <div className="flex items-center justify-end gap-2">
           <form onSubmit={handleSearchSubmit} className="relative hidden w-full max-w-xs items-center md:flex">
             <Input
               type="search"
@@ -348,3 +348,5 @@ export function Header() {
     </header>
   );
 }
+
+    
