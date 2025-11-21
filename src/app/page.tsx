@@ -66,22 +66,13 @@ export default function Home() {
     Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true })
   );
 
-  const currentBookTheme = heroBooks[current]?.themeColor || '30 100% 98%';
-  const nextBookTheme = heroBooks[(current + 1) % heroBooks.length]?.themeColor || '205 100% 85%';
-
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
       <section
-        className="w-full relative transition-colors duration-1000 overflow-hidden"
-        style={{
-          '--c1': currentBookTheme,
-          '--c2': nextBookTheme,
-          '--c3': 'hsl(var(--accent))',
-          '--c4': 'hsl(var(--background))',
-        } as React.CSSProperties}
+        className="w-full relative bg-background overflow-hidden"
       >
-        <div className="absolute inset-0 z-0 animated-wave" />
+        <div className="absolute inset-0 z-0 bg-gradient-rotate" />
         <div className="relative container mx-auto px-4 z-10">
           <div className="grid md:grid-cols-2 gap-8 items-center min-h-[60vh] md:min-h-[70vh] py-16 md:py-0">
             <div className="text-center md:text-left">

@@ -174,41 +174,38 @@
     transform: scale(1.15);
   }
 
-  .animated-wave {
-    background: linear-gradient(-45deg, hsla(var(--c1, var(--primary))), hsla(var(--c2, var(--accent))), hsla(var(--c3, var(--secondary))), hsla(var(--c4, var(--background))));
-    background-size: 400% 400%;
-    animation: wave-animation 15s ease infinite;
+  .bg-gradient-rotate {
+    position: relative;
+    overflow: hidden;
   }
-
-  .bg-particle-gradient {
-    background: radial-gradient(ellipse at 50% 50%, hsla(var(--primary), 0.2) 0%, transparent 100%);
-  }
-
-  .animate-move-particles {
-    animation: move-particles 20s linear infinite;
-  }
-}
-
-@keyframes move-particles {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(10px, 20px); }
-  50% { transform: translate(-10px, -10px); }
-  75% { transform: translate(20px, -20px); }
-  100% { transform: translate(0, 0); }
-}
-
-@keyframes wave-animation {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+  .bg-gradient-rotate::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+      from var(--angle),
+      hsl(var(--primary)),
+      hsl(var(--accent)),
+      hsl(var(--secondary)),
+      hsl(var(--primary))
+    );
+    transform: translate(-50%, -50%);
+    animation: gradient-rotate 20s linear infinite;
+    opacity: 0.2;
   }
 }
 
+@keyframes gradient-rotate {
+  from {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
 
 @keyframes book-spin {
   0% {
