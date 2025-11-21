@@ -113,10 +113,9 @@ export function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 animate-slide-down-and-fade-in">
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
        <div className="absolute inset-0 z-[-1] bg-particle-gradient animate-move-particles"></div>
       <div className="container flex h-20 items-center justify-between">
-        {/* Left Section (Logo and Mobile Menu) */}
         <div className="flex items-center gap-4 shrink-0">
           {isClient && (
             <Sheet>
@@ -199,7 +198,6 @@ export function Header() {
           </Link>
         </div>
 
-        {/* Center Section (Desktop Navigation) */}
         <nav className="hidden items-center justify-center flex-1 space-x-8 text-base font-medium md:flex">
             {navLinks.map((link) => (
                 <NavLink key={link.href} href={link.href}>
@@ -208,11 +206,10 @@ export function Header() {
             ))}
         </nav>
 
-        {/* Right Section (Icons, User) */}
         <div className="flex items-center justify-end gap-4 shrink-0">
           <Popover open={isSearchOpen} onOpenChange={setIsSearchOpen}>
             <PopoverTrigger asChild>
-               <Button variant="ghost" size="icon" className="magnetic-effect animate-pulse-glow hover:bg-primary/20">
+               <Button variant="ghost" size="icon" className="magnetic-effect animate-float hover:bg-primary/20">
                   <Search className="h-5 w-5" />
                   <span className="sr-only">Search</span>
                 </Button>
@@ -234,7 +231,7 @@ export function Header() {
             </PopoverContent>
           </Popover>
 
-          <Button asChild variant="ghost" size="icon" className="relative magnetic-effect animate-pulse-glow hover:bg-primary/20">
+          <Button asChild variant="ghost" size="icon" className="relative magnetic-effect animate-float hover:bg-primary/20">
             <Link href="/wishlist">
               <Heart className="h-5 w-5" />
               {isClient && wishlistCount > 0 && (
@@ -246,7 +243,7 @@ export function Header() {
           
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="ghost" size="icon" className="relative magnetic-effect animate-pulse-glow hover:bg-primary/20">
+              <Button variant="ghost" size="icon" className="relative magnetic-effect animate-float hover:bg-primary/20">
                 <Bell className="h-5 w-5" />
                 {isClient && unreadCount > 0 && (
                   <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">{unreadCount}</Badge>
@@ -289,7 +286,7 @@ export function Header() {
           </Popover>
 
 
-          <Button asChild variant="ghost" size="icon" className="relative magnetic-effect animate-pulse-glow hover:bg-primary/20">
+          <Button asChild variant="ghost" size="icon" className="relative magnetic-effect animate-float hover:bg-primary/20">
             <Link href="/cart">
               <ShoppingCart className="h-5 w-5" />
               {isClient && cartCount > 0 && (
@@ -305,7 +302,7 @@ export function Header() {
               user ? (
                 <Popover>
                   <PopoverTrigger asChild>
-                     <Button variant="ghost" className="relative h-10 w-10 rounded-full magnetic-effect p-0 animate-pulse-glow hover:bg-primary/20">
+                     <Button variant="ghost" className="relative h-10 w-10 rounded-full magnetic-effect p-0 animate-float hover:bg-primary/20">
                         <Avatar>
                             <AvatarImage src={user.photoURL || undefined} alt={user.displayName || user.email || 'User'} />
                             <AvatarFallback>{user.displayName?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
@@ -344,7 +341,7 @@ export function Header() {
                   </PopoverContent>
                 </Popover>
               ) : (
-                <Button asChild variant="ghost" size="icon" className="magnetic-effect animate-pulse-glow hover:bg-primary/20">
+                <Button asChild variant="ghost" size="icon" className="magnetic-effect animate-float hover:bg-primary/20">
                   <Link href="/login">
                     <UserIcon className="h-5 w-5" />
                     <span className="sr-only">User Profile</span>
