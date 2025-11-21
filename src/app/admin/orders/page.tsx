@@ -1,10 +1,10 @@
 
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCollection, useFirestore, useUser, useMemoFirebase, useDoc } from '@/firebase';
-import { collectionGroup, doc, query } from 'firebase/firestore';
+import { collectionGroup, doc, query, updateDoc } from 'firebase/firestore';
 import type { Order, User } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -13,6 +13,8 @@ import { format } from 'date-fns';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
 import { LoadingSpinner } from '@/components/loading-spinner';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
 
 function OrderItemDetails({ item }: { item: any }) {
   return (
@@ -38,6 +40,7 @@ export default function AdminOrdersPage() {
   const router = useRouter();
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
+  const { toast } = useToast();
 
   const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
@@ -46,29 +49,39 @@ export default function AdminOrdersPage() {
   const { data: orders, isLoading: isLoadingOrders } = useCollection<Order>(ordersQuery);
 
   useEffect(() => {
-    // Wait until both user and user data are loaded
     if (isUserLoading || isUserDataLoading) {
-      return; // Still loading, do nothing yet.
+      return;
     }
-
-    // If there is no user, redirect to login
     if (!user) {
       router.push('/login');
       return;
     }
-
-    // If user data is loaded and the user is not an admin, redirect to home
     if (userData && !userData.isAdmin) {
       router.push('/');
     }
   }, [user, isUserLoading, userData, isUserDataLoading, router]);
 
-  // Show loading state until we are certain about the user's admin status and orders are loading
+  const handleStatusChange = async (orderId: string, userId: string, newStatus: Order['status']) => {
+    try {
+        const orderRef = doc(firestore, 'users', userId, 'orders', orderId);
+        await updateDoc(orderRef, { status: newStatus });
+        toast({
+            title: "Order Status Updated",
+            description: `Order #${orderId.slice(0, 7)} is now ${newStatus}.`,
+        });
+    } catch(e: any) {
+        toast({
+            variant: "destructive",
+            title: "Update Failed",
+            description: e.message || "Could not update the order status.",
+        });
+    }
+  };
+  
   if (isUserLoading || isUserDataLoading || isLoadingOrders || !userData) {
     return <LoadingSpinner />;
   }
   
-  // Final check to prevent non-admins from seeing the page content before redirect
   if (!userData.isAdmin) {
     return <div className="container mx-auto px-4 py-12 md:py-20 text-center">Redirecting...</div>;
   }
@@ -96,7 +109,7 @@ export default function AdminOrdersPage() {
                         <div className='text-left'>
                             <p className="font-medium">Order #{order.id.slice(0, 7)}</p>
                             <p className="text-sm text-muted-foreground">{format(new Date(order.orderDate), 'PPP')}</p>
-                             <p className="text-xs text-muted-foreground">User: {order.userId}</p>
+                             <p className="text-xs text-muted-foreground">User: {order.email}</p>
                         </div>
                         <div className='text-right'>
                             <p className="font-semibold">${order.totalAmount.toFixed(2)}</p>
@@ -111,7 +124,28 @@ export default function AdminOrdersPage() {
                   </AccordionTrigger>
                   <AccordionContent>
                     <div className="space-y-4">
-                        <p className="text-sm text-muted-foreground">Paid with {order.paymentMethod}</p>
+                         <div className="flex items-center justify-between">
+                            <div>
+                                <p className="text-sm text-muted-foreground">Paid with {order.paymentMethod}</p>
+                                <p className="text-sm text-muted-foreground mt-1">Shipping to: {order.shippingAddress}</p>
+                            </div>
+                             <div className="w-48">
+                                <Select 
+                                    defaultValue={order.status}
+                                    onValueChange={(newStatus: Order['status']) => handleStatusChange(order.id, order.userId, newStatus)}
+                                >
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Update status" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="Processing">Processing</SelectItem>
+                                    <SelectItem value="Shipped">Shipped</SelectItem>
+                                    <SelectItem value="Delivered">Delivered</SelectItem>
+                                    <SelectItem value="Cancelled">Cancelled</SelectItem>
+                                </SelectContent>
+                                </Select>
+                            </div>
+                        </div>
                         <Separator />
                         <div className="space-y-4">
                             {order.items.map(item => <OrderItemDetails key={item.id} item={item} />)}

@@ -71,6 +71,7 @@ export type OrderItem = {
 export type Order = {
   id: string;
   userId: string;
+  email: string;
   orderDate: string; // ISO String
   totalAmount: number;
   shippingAddress: string;

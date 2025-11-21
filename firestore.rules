@@ -123,7 +123,7 @@ service cloud.firestore {
     match /users/{userId}/orders/{orderId} {
       allow get, list: if isOwner(userId) || isAdmin();
       allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if false; // Orders should be immutable for users.
+      allow update: if isAdmin();
       allow delete: if false; // Orders should not be deletable by users.
     }
 
