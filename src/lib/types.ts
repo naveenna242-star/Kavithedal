@@ -73,6 +73,7 @@ export type Order = {
   userId: string;
   orderDate: string; // ISO String
   totalAmount: number;
+  shippingAddress: string;
   paymentMethod: string;
   items: OrderItem[];
   status: 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled';

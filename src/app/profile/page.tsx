@@ -27,7 +27,7 @@ function ProfileForm() {
   const { toast } = useToast();
 
   const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
-  const { data: userData } = useDoc<User>(userDocRef);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
 
   const [displayName, setDisplayName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -46,7 +46,7 @@ function ProfileForm() {
 
   const handleProfileUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) return;
+    if (!user || !userDocRef) return;
 
     setIsSaving(true);
     try {
@@ -54,8 +54,7 @@ function ProfileForm() {
         await updateProfile(user, { displayName });
       }
 
-      const userRef = doc(firestore, 'users', user.uid);
-      await setDoc(userRef, {
+      await setDoc(userDocRef, {
         name: displayName,
         phoneNumber,
         address,
@@ -76,6 +75,10 @@ function ProfileForm() {
     }
   };
 
+  if (isUserDataLoading) {
+      return <div className="text-center p-4">Loading profile...</div>;
+  }
+  
   if (!user) return null;
 
   return (
