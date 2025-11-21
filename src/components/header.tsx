@@ -61,6 +61,7 @@ export function Header() {
   const { wishlistCount } = useWishlist();
   const { notifications, markAsRead, unreadCount } = useNotifications();
   const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const auth = useAuth();
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
@@ -89,6 +90,7 @@ export function Header() {
     e.preventDefault();
     if (searchQuery.trim()) {
       router.push(`/books?search=${encodeURIComponent(searchQuery.trim())}`);
+      setIsSearchOpen(false); // Close search popover on submit
     }
   };
 
@@ -112,7 +114,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 animate-slide-down-and-fade-in">
-      <div className="container flex h-20 items-center">
+      <div className="container flex h-20 items-center justify-between">
         {/* Left Section (Logo and Mobile Menu) */}
         <div className="flex items-center gap-4 shrink-0">
           {isClient && (
@@ -129,18 +131,6 @@ export function Header() {
                   <span className="font-bold font-headline text-lg">Kavithedal</span>
                 </Link>
                 <div className="flex flex-col space-y-3">
-                   <form onSubmit={handleSearchSubmit} className="relative w-full flex items-center mb-2">
-                      <Input
-                        type="search"
-                        placeholder="Search..."
-                        className="pl-10"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                      />
-                      <span className="absolute inset-y-0 left-0 flex items-center py-2 pl-3">
-                        <Search className="h-5 w-5 text-muted-foreground" />
-                      </span>
-                    </form>
                   {navLinks.map((link) => (
                       <Link
                         key={link.href}
@@ -219,18 +209,29 @@ export function Header() {
 
         {/* Right Section (Search, Icons, User) */}
         <div className="flex items-center justify-end gap-4 shrink-0">
-          <form onSubmit={handleSearchSubmit} className="relative hidden w-full max-w-xs items-center md:flex">
-            <Input
-              type="search"
-              placeholder="Search..."
-              className="pl-10"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            <span className="absolute inset-y-0 left-0 flex items-center py-2 pl-3">
-              <Search className="h-5 w-5 text-muted-foreground" />
-            </span>
-          </form>
+          <Popover open={isSearchOpen} onOpenChange={setIsSearchOpen}>
+            <PopoverTrigger asChild>
+               <Button variant="ghost" size="icon" className="magnetic-effect">
+                  <Search className="h-5 w-5" />
+                  <span className="sr-only">Search</span>
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-80" align="end">
+              <form onSubmit={handleSearchSubmit} className="flex gap-2">
+                 <Input
+                  type="search"
+                  placeholder="Search by title or author..."
+                  className="flex-1"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  autoFocus
+                />
+                <Button type="submit" size="icon" variant="secondary">
+                   <Search className="h-5 w-5" />
+                </Button>
+              </form>
+            </PopoverContent>
+          </Popover>
 
           <Button asChild variant="ghost" size="icon" className="relative magnetic-effect">
             <Link href="/wishlist">
@@ -303,7 +304,7 @@ export function Header() {
               user ? (
                 <Popover>
                   <PopoverTrigger asChild>
-                     <Button variant="ghost" className="relative h-10 w-10 rounded-full magnetic-effect">
+                     <Button variant="ghost" className="relative h-10 w-10 rounded-full magnetic-effect p-0">
                         <Avatar>
                             <AvatarImage src={user.photoURL || undefined} alt={user.displayName || user.email || 'User'} />
                             <AvatarFallback>{user.displayName?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>

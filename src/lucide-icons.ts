@@ -30,5 +30,6 @@ export {
     EyeOff,
     ShoppingBag,
     Check,
-    ChevronsUpDown
+    ChevronsUpDown,
+    Zap
 } from 'lucide-react';
