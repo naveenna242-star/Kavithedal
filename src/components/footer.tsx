@@ -10,7 +10,7 @@ export function Footer() {
           <div className="space-y-4">
             <div className="flex items-center">
               <BookOpen className="h-8 w-8 text-primary mr-3" />
-              <span className="font-bold font-headline text-xl">Kavithedal</span>
+              <span className="font-bold font-headline text-xl">Bookly</span>
             </div>
             <p className="text-sm text-muted-foreground">
               Your curated corner for the world's most captivating books and literary adventures.
@@ -41,7 +41,7 @@ export function Footer() {
               </li>
               <li className="flex items-start">
                 <Mail className="h-5 w-5 mr-3 mt-0.5 text-primary flex-shrink-0"/>
-                <a href="mailto:hello@kavithedal.com" className="text-muted-foreground hover:text-primary transition-colors">hello@kavithedal.com</a>
+                <a href="mailto:hello@bookly.com" className="text-muted-foreground hover:text-primary transition-colors">hello@bookly.com</a>
               </li>
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 mr-3 mt-0.5 text-primary flex-shrink-0"/>
@@ -79,7 +79,7 @@ export function Footer() {
         </div>
         
         <div className="mt-8 pt-8 border-t border-border text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Kavithedal. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Bookly. All rights reserved.</p>
         </div>
       </div>
     </footer>

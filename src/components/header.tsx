@@ -125,15 +125,14 @@ export function Header() {
                   <span className="sr-only">Toggle Menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="bg-cream-100 bg-[url('https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400')] bg-cover bg-center">
-                 <div className="absolute inset-0 bg-background/20 backdrop-blur-sm" />
+              <SheetContent side="left" className="bg-background">
                  <SheetHeader>
                     <SheetTitle className="sr-only">Navigation</SheetTitle>
                  </SheetHeader>
                  <div className="relative h-full overflow-y-auto">
                     <Link href="/" className="mb-6 flex items-center space-x-2">
                     <BookOpen className="h-6 w-6 text-primary" />
-                    <span className="font-bold font-headline text-lg" style={{ color: 'hsl(var(--navy-1))' }}>Kavithedal</span>
+                    <span className="font-bold font-headline text-lg">Bookly</span>
                     </Link>
                     <div className="flex flex-col space-y-3">
                     {navLinks.map((link) => (
@@ -141,10 +140,9 @@ export function Header() {
                             key={link.href}
                             href={link.href}
                             className={cn(
-                            'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted/50',
-                            pathname === link.href ? 'bg-muted/50 text-white' : 'text-white'
+                            'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
+                            pathname === link.href ? 'bg-accent text-primary' : 'text-foreground'
                             )}
-                             style={{ color: pathname === link.href ? 'hsl(var(--accent))' : 'hsl(var(--navy-1))' }}
                         >
                             <link.icon className="h-5 w-5" />
                             <span>{link.label}</span>
@@ -159,10 +157,9 @@ export function Header() {
                                     key={link.href}
                                     href={link.href}
                                     className={cn(
-                                        'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted/50',
-                                        pathname === link.href ? 'bg-muted/50' : 'text-white'
+                                        'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
+                                        pathname === link.href ? 'bg-accent text-primary' : 'text-foreground'
                                     )}
-                                     style={{ color: pathname === link.href ? 'hsl(var(--accent))' : 'hsl(var(--navy-1))' }}
                                     >
                                     <link.icon className="h-5 w-5" />
                                     <span>{link.label}</span>
@@ -176,10 +173,9 @@ export function Header() {
                     <Link
                             href="/cart"
                             className={cn(
-                            'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted/50',
-                            pathname === '/cart' ? 'bg-muted/50' : 'text-white'
+                            'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
+                            pathname === '/cart' ? 'bg-accent text-primary' : 'text-foreground'
                             )}
-                             style={{ color: pathname === '/cart' ? 'hsl(var(--accent))' : 'hsl(var(--navy-1))' }}
                         >
                             <ShoppingCart className="h-5 w-5" />
                             <span>Cart</span>
@@ -187,10 +183,9 @@ export function Header() {
                         <Link
                             href="/wishlist"
                             className={cn(
-                            'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-muted/50',
-                            pathname === '/wishlist' ? 'bg-muted/50' : 'text-white'
+                            'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
+                            pathname === '/wishlist' ? 'bg-accent text-primary' : 'text-foreground'
                             )}
-                             style={{ color: pathname === '/wishlist' ? 'hsl(var(--accent))' : 'hsl(var(--navy-1))' }}
                         >
                             <Heart className="h-5 w-5" />
                             <span>Wishlist</span>
@@ -203,7 +198,7 @@ export function Header() {
           <Link href="/" className="flex items-center space-x-2">
             <BookOpen className="h-8 w-8 text-primary" />
             <span className="font-bold font-headline text-2xl hidden sm:inline-block">
-              Kavithedal
+              Bookly
             </span>
           </Link>
         </div>
@@ -224,7 +219,7 @@ export function Header() {
                   <span className="sr-only">Search</span>
                 </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-80 bg-cream-100" align="end">
+            <PopoverContent className="w-80" align="end">
               <form onSubmit={handleSearchSubmit} className="flex gap-2">
                  <Input
                   type="search"
@@ -261,7 +256,7 @@ export function Header() {
                 <span className="sr-only">Notifications</span>
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-80 p-0 bg-cream-100">
+            <PopoverContent className="w-80 p-0">
               <div className="p-4">
                 <h4 className="font-medium text-sm">Notifications</h4>
               </div>
@@ -319,7 +314,7 @@ export function Header() {
                         </Avatar>
                      </Button>
                   </PopoverTrigger>
-                  <PopoverContent className="w-56 bg-cream-100">
+                  <PopoverContent className="w-56">
                      <div className="p-2">
                         <p className="text-sm font-medium truncate">{user.displayName}</p>
                         <p className="text-xs text-muted-foreground truncate">{user.email}</p>
