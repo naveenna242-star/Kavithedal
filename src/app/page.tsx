@@ -6,14 +6,12 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { BookCard } from '@/components/book-card';
 import { BookLoader } from '@/components/book-loader';
-import type { Book, Category } from '@/lib/types';
+import type { Book, Category, SlideshowImage } from '@/lib/types';
 import { CategoryCard } from '@/components/category-card';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
 import { sampleCategories } from '@/lib/sample-data';
-import { Skeleton } from '@/components/ui/skeleton';
 import { useState, useEffect } from 'react';
-import { cn } from '@/lib/utils';
 
 export default function Home() {
   const firestore = useFirestore();
@@ -24,31 +22,34 @@ export default function Home() {
   const categoriesQuery = useMemoFirebase(() => query(collection(firestore, 'categories'), limit(5)), [firestore]);
   const { data: dbCategories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
+  const slideshowQuery = useMemoFirebase(() => query(collection(firestore, 'slideshowImages'), limit(5)), [firestore]);
+  const { data: slideshowImages, isLoading: isLoadingSlideshow } = useCollection<SlideshowImage>(slideshowQuery);
+
+
   const featuredCategories = dbCategories && dbCategories.length > 0 ? dbCategories : sampleCategories.slice(0, 5);
   const featuredBooks = books?.slice(0, 10) || [];
   
-  const heroBooks = books?.slice(0, 5) || [];
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    if (heroBooks.length > 0) {
+    if (slideshowImages && slideshowImages.length > 0) {
       const interval = setInterval(() => {
-        setActiveIndex((current) => (current + 1) % heroBooks.length);
+        setActiveIndex((current) => (current + 1) % slideshowImages.length);
       }, 4000); // Change image every 4 seconds
       return () => clearInterval(interval);
     }
-  }, [heroBooks.length]);
+  }, [slideshowImages]);
 
   return (
     <div className="flex flex-col">
        <section className="relative w-full h-[60vh] min-h-[400px] md:h-[70vh] flex items-center justify-center overflow-hidden bg-background">
-        {isLoadingBooks ? (
+        {isLoadingSlideshow ? (
           <BookLoader />
         ) : (
           <div className="book-gallery">
-            {heroBooks.map((book, index) => (
+            {slideshowImages?.map((image, index) => (
               <div
-                key={book.id}
+                key={image.id}
                 className="gallery-book-wrapper"
                 data-active={index === activeIndex}
                 onMouseEnter={() => setActiveIndex(index)}
@@ -56,17 +57,19 @@ export default function Home() {
                 <div className="gallery-book-perspective">
                   <div className="gallery-book">
                     <Image
-                      src={book.imageUrl}
-                      alt={book.title}
+                      src={image.imageUrl}
+                      alt={image.altText}
                       fill
                       className="gallery-book-cover"
                       sizes="33vw"
                     />
                      <div className="gallery-book-content">
-                        <h2 className="gallery-book-title">{book.title}</h2>
-                        <Button asChild variant="secondary" size="sm">
-                           <Link href={`/books/${book.id}`}>View Details</Link>
-                        </Button>
+                        <h2 className="gallery-book-title">{image.altText}</h2>
+                        {image.linkUrl && (
+                           <Button asChild variant="secondary" size="sm">
+                              <Link href={image.linkUrl}>View Details</Link>
+                           </Button>
+                        )}
                       </div>
                   </div>
                 </div>
