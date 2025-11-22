@@ -128,7 +128,7 @@ export default function BookDetailPage() {
             <p>{book.description}</p>
           </div>
 
-          <div className="flex items-center gap-4 mt-8">
+          <div className="flex items-center flex-wrap gap-4 mt-8">
             <Button size="lg" variant="outline" onClick={handleAddToCart}>
               <ShoppingCart className="mr-2 h-5 w-5" />
               Add to Cart
@@ -137,6 +137,14 @@ export default function BookDetailPage() {
                 <Zap className="mr-2 h-5 w-5" />
                 Buy Now
               </Button>
+              {book.samplePdfUrl && (
+                <Button asChild size="lg" variant="secondary">
+                  <Link href={book.samplePdfUrl} target="_blank">
+                    <BookOpen className="mr-2 h-5 w-5" />
+                    View Sample PDF
+                  </Link>
+                </Button>
+            )}
           </div>
         </div>
       </div>
