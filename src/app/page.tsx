@@ -42,24 +42,10 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-       <section className="w-full relative bg-background overflow-hidden">
-        <div className="container mx-auto px-4 z-10">
+       <section className="w-full bg-background overflow-hidden border-b">
+        <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-8 items-center min-h-[70vh] md:min-h-[80vh] py-16">
-            <div className="text-foreground text-center md:text-left">
-              <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-foreground/90">
-                Over 2,400,000
-                <br />
-                Unique Books to Discover
-              </h1>
-              <p className="mt-4 max-w-lg mx-auto md:mx-0 text-lg text-muted-foreground">
-                Discover worlds of wonder and adventure. Find your next great
-                read from our curated collection of featured books.
-              </p>
-              <Button asChild className="mt-8" size="lg">
-                <Link href="/books">Explore Our Collection</Link>
-              </Button>
-            </div>
-             <div className="relative w-full aspect-square max-w-md mx-auto md:max-w-lg">
+            <div className="relative w-full aspect-square max-w-md mx-auto md:max-w-lg">
                <Carousel 
                 className="w-full h-full"
                 plugins={[
@@ -74,8 +60,7 @@ export default function Home() {
                 <CarouselContent>
                   {slideshowImages.map((image) => (
                     <CarouselItem key={image.id}>
-                      <div className="p-1">
-                        <div className="relative aspect-square w-full overflow-hidden rounded-lg">
+                       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg">
                            <Image
                             src={image.imageUrl}
                             alt={image.altText}
@@ -83,13 +68,28 @@ export default function Home() {
                             className="object-cover"
                           />
                         </div>
-                      </div>
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                <CarouselPrevious className="left-2" />
-                <CarouselNext className="right-2" />
+                <CarouselPrevious className="-left-4" />
+                <CarouselNext className="-right-4" />
               </Carousel>
+            </div>
+            <div className="text-foreground text-center md:text-left relative">
+               <div className="absolute -top-12 right-0 md:right-12 h-24 w-24 bg-accent text-accent-foreground rounded-full flex flex-col items-center justify-center -rotate-12">
+                  <span className="text-3xl font-bold">10%</span>
+                  <span className="text-lg">off</span>
+               </div>
+
+              <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-foreground/90">
+                This Month
+              </h1>
+              <p className="mt-4 max-w-lg mx-auto md:mx-0 text-lg text-muted-foreground">
+                Lorem ipsum dolor sit amet, consectetur adipis labore et dolore magna aliqua dolor.
+              </p>
+              <Button asChild className="mt-8" size="lg" variant="outline">
+                <Link href="/books">Read More</Link>
+              </Button>
             </div>
           </div>
         </div>

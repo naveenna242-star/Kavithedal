@@ -10,7 +10,7 @@ import { WishlistProvider } from '@/context/wishlist-context';
 import { WhatsAppButton } from '@/components/whatsapp-button';
 
 export const metadata: Metadata = {
-  title: 'Bookly',
+  title: 'Booksy',
   description: 'Your one-stop shop for literary adventures.',
 };
 

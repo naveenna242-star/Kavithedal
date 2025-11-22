@@ -114,7 +114,6 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-       <div className="absolute inset-0 z-[-1] bg-particle-gradient animate-move-particles"></div>
       <div className="container flex h-20 items-center justify-between">
         <div className="flex items-center gap-4 shrink-0">
           {isClient && (
@@ -132,7 +131,7 @@ export function Header() {
                  <div className="relative h-full overflow-y-auto">
                     <Link href="/" className="mb-6 flex items-center space-x-2">
                     <BookOpen className="h-6 w-6 text-primary" />
-                    <span className="font-bold font-headline text-lg">Bookly</span>
+                    <span className="font-bold font-headline text-lg">Booksy</span>
                     </Link>
                     <div className="flex flex-col space-y-3">
                     {navLinks.map((link) => (
@@ -198,7 +197,7 @@ export function Header() {
           <Link href="/" className="flex items-center space-x-2">
             <BookOpen className="h-8 w-8 text-primary" />
             <span className="font-bold font-headline text-2xl hidden sm:inline-block">
-              Bookly
+              Booksy
             </span>
           </Link>
         </div>
