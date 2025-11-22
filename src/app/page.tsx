@@ -12,10 +12,11 @@ import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
-import { sampleSlideshowImages } from '@/lib/sample-data';
+import { sampleSlideshowImages, sampleCategories } from '@/lib/sample-data';
 import { useState, useEffect, useCallback } from 'react';
 import { EmblaCarouselType } from 'embla-carousel';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 
 export default function Home() {
@@ -33,9 +34,8 @@ export default function Home() {
   const { data: dbSlideshowImages, isLoading: isLoadingSlideshow } = useCollection<SlideshowImage>(slideshowQuery);
   
   const slideshowImages = dbSlideshowImages && dbSlideshowImages.length > 0 ? dbSlideshowImages : sampleSlideshowImages;
-
+  const featuredCategories = dbCategories && dbCategories.length > 0 ? dbCategories : sampleCategories.slice(0, 5);
   const featuredBooks = books?.slice(0, 10) || [];
-  const featuredCategories = dbCategories || [];
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -57,45 +57,49 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center text-white embla">
-        <Carousel
-          setApi={setEmblaApi}
-          className="w-full h-full"
-          plugins={[
-            Autoplay({
-              delay: 5000,
-              stopOnInteraction: true,
-            }),
-          ]}
-          opts={{
-            loop: true,
-          }}
-        >
-          <CarouselContent className="w-full h-full">
-            {slideshowImages.map((slide, index) => (
-              <CarouselItem key={index} className="w-full h-full">
-                <div className="relative w-full h-full">
-                  <Image
-                    src={slide.imageUrl}
-                    alt={slide.altText}
-                    fill
-                    className="object-cover"
-                    priority={index === 0}
-                  />
-                  <div className="absolute inset-0 bg-black/50" />
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-           <button onClick={scrollPrev} className="embla__nav-button embla__nav-button--prev">
-            <ChevronLeft className="h-6 w-6" />
-          </button>
-          <button onClick={scrollNext} className="embla__nav-button embla__nav-button--next">
-            <ChevronRight className="h-6 w-6" />
-          </button>
-        </Carousel>
+      <section className="relative w-full h-[60vh] md:h-[80vh] bg-muted">
+        {isLoadingSlideshow ? (
+          <Skeleton className="w-full h-full" />
+        ) : (
+          <Carousel
+            setApi={setEmblaApi}
+            className="w-full h-full"
+            plugins={[
+              Autoplay({
+                delay: 5000,
+                stopOnInteraction: true,
+              }),
+            ]}
+            opts={{
+              loop: true,
+            }}
+          >
+            <CarouselContent className="w-full h-full">
+              {slideshowImages.map((slide, index) => (
+                <CarouselItem key={slide.id} className="w-full h-full">
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={slide.imageUrl}
+                      alt={slide.altText}
+                      fill
+                      className="object-cover"
+                      priority={index === 0}
+                    />
+                    <div className="absolute inset-0 bg-black/50" />
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+             <button onClick={scrollPrev} className="embla__nav-button embla__nav-button--prev">
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+            <button onClick={scrollNext} className="embla__nav-button embla__nav-button--next">
+              <ChevronRight className="h-6 w-6" />
+            </button>
+          </Carousel>
+        )}
 
-        <div className="absolute z-10 text-center p-4 flex flex-col items-center">
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center p-4">
           <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-white drop-shadow-lg">
             Find Your Next Great Read
           </h1>
@@ -128,7 +132,7 @@ export default function Home() {
             {isLoadingCategories ? (
                [...Array(5)].map((_, i) => (
                 <div key={i} className="flex justify-center items-center h-full">
-                  <div className="w-full aspect-[2/3] bg-muted rounded-lg animate-pulse" />
+                  <Skeleton className="w-full aspect-[2/3] bg-muted rounded-lg" />
                 </div>
               ))
             ) : (
