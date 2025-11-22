@@ -227,8 +227,9 @@ export function Header() {
                 </SheetContent>
               </Sheet>
             )}
-            <Link href="/" className={cn("flex items-center", navTextClasses)}>
-              {logo && <Image src={logo.imageUrl} alt={logo.description} width={150} height={50} className="object-contain h-12 w-auto" />}
+            <Link href="/" className={cn("flex items-center h-full py-2", navTextClasses)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {logo && <img src={logo.imageUrl} alt={logo.description} className="h-full w-auto object-contain" />}
             </Link>
           </div>
 
