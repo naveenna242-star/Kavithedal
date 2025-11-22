@@ -137,14 +137,12 @@ export default function BookDetailPage() {
                 <Zap className="mr-2 h-5 w-5" />
                 Buy Now
               </Button>
-              {book.samplePdfUrl && (
-                <Button asChild size="lg" variant="secondary">
-                  <Link href={book.samplePdfUrl} target="_blank">
-                    <BookOpen className="mr-2 h-5 w-5" />
-                    View Sample PDF
-                  </Link>
-                </Button>
-            )}
+              <Button asChild size="lg" variant="secondary" disabled={!book.samplePdfUrl}>
+                <Link href={book.samplePdfUrl || '#'} target="_blank" aria-disabled={!book.samplePdfUrl} tabIndex={!book.samplePdfUrl ? -1 : undefined}>
+                  <BookOpen className="mr-2 h-5 w-5" />
+                  View Sample PDF
+                </Link>
+              </Button>
           </div>
         </div>
       </div>
