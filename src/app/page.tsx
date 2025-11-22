@@ -1,17 +1,16 @@
+
 'use client';
 
 import Image from 'next/image';
 import Link from 'next/link';
-import Autoplay from "embla-carousel-autoplay"
 import { Button } from '@/components/ui/button';
 import { BookCard } from '@/components/book-card';
 import { BookLoader } from '@/components/book-loader';
-import type { Book, Category, SlideshowImage } from '@/lib/types';
+import type { Book, Category } from '@/lib/types';
 import { CategoryCard } from '@/components/category-card';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
-import { sampleCategories, sampleSlideshowImages } from '@/lib/sample-data';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { sampleCategories } from '@/lib/sample-data';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Home() {
@@ -23,62 +22,34 @@ export default function Home() {
   const categoriesQuery = useMemoFirebase(() => query(collection(firestore, 'categories'), limit(5)), [firestore]);
   const { data: dbCategories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
-  const slideshowQuery = useMemoFirebase(() => collection(firestore, 'slideshowImages'), [firestore]);
-  const { data: dbSlideshowImages, isLoading: isLoadingSlideshow } = useCollection<SlideshowImage>(slideshowQuery);
-
-  const slideshowImages = dbSlideshowImages && dbSlideshowImages.length > 0 ? dbSlideshowImages : sampleSlideshowImages;
   const featuredCategories = dbCategories && dbCategories.length > 0 ? dbCategories : sampleCategories.slice(0, 5);
   const featuredBooks = books?.slice(0, 10) || [];
+  
+  // Use first 5 books for the expanding gallery, or an empty array if loading/unavailable
+  const galleryBooks = books?.slice(0, 5) || [];
 
   return (
     <div className="flex flex-col">
-      <section className="relative h-[60vh] md:h-[80vh] w-full bg-background">
-        {isLoadingSlideshow ? (
-          <Skeleton className="w-full h-full" />
+       <section className="relative h-[70vh] w-full flex items-center justify-center bg-background overflow-hidden">
+        {isLoadingBooks ? (
+           <Skeleton className="w-full h-full" />
         ) : (
-          <Carousel
-            className="w-full h-full embla"
-            plugins={[
-              Autoplay({
-                delay: 5000,
-              }),
-            ]}
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-          >
-            <CarouselContent className="h-full">
-              {slideshowImages.map((slide) => (
-                <CarouselItem key={slide.id} className="h-full">
-                  <div className="relative w-full h-full">
-                    <Image
-                      src={slide.imageUrl}
-                      alt={slide.altText}
-                      fill
-                      className="object-cover opacity-20"
-                      priority
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                       <div className="text-center px-4 text-foreground">
-                          <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight">
-                            Find Your Next Story
-                          </h1>
-                          <p className="mt-4 max-w-xl text-lg text-foreground/80">
-                            Discover worlds of wonder, page by page. Your next great read awaits.
-                          </p>
-                          <Button asChild size="lg" className="mt-8">
-                            <Link href={slide.linkUrl || '/books'}>Explore Now</Link>
-                          </Button>
-                        </div>
-                    </div>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="embla__nav-button embla__nav-button--prev" />
-            <CarouselNext className="embla__nav-button embla__nav-button--next" />
-          </Carousel>
+          <div className="expanding-gallery-container">
+            {galleryBooks.map((book, index) => (
+              <div
+                key={book.id}
+                className="expanding-gallery-panel"
+                style={{ backgroundImage: `url(${book.imageUrl})` }}
+              >
+                <div className="expanding-gallery-content">
+                  <h3 className="text-2xl font-headline font-bold">{book.title}</h3>
+                   <Button asChild variant="secondary" className="mt-4">
+                    <Link href={`/books/${book.id}`}>View Details</Link>
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
         )}
       </section>
 
