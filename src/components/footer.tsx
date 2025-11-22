@@ -1,10 +1,11 @@
+
 import Link from 'next/link';
 import { Twitter, Facebook, Instagram, Phone, Mail, MapPin } from 'lucide-react';
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export function Footer() {
-  const logo = PlaceHolderImages.find(p => p.id === 'kavithedal-logo');
+  const logoUrl = "https://storage.googleapis.com/steyostudio-images/c88b50f7-58f1-432d-88e8-142278456107.png";
+  const logoDescription = "Kavithedal Logo";
   return (
     <footer className="bg-secondary text-secondary-foreground">
       <div className="container mx-auto px-4 py-12 md:py-16">
@@ -12,7 +13,7 @@ export function Footer() {
           {/* Column 1: About */}
           <div className="space-y-4">
             <div className="flex items-center">
-               {logo && <Image src={logo.imageUrl} alt={logo.description} width={150} height={50} className="object-contain" />}
+               <Image src={logoUrl} alt={logoDescription} width={150} height={50} className="object-contain" />
             </div>
             <p className="text-sm text-muted-foreground">
               Your curated corner for the world's most captivating books and literary adventures.

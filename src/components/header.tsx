@@ -40,9 +40,6 @@ import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/fireb
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { doc } from 'firebase/firestore';
 import type { User } from '@/lib/types';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
@@ -61,7 +58,8 @@ const adminNavLinks = [
 export function Header() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
-  const logo = PlaceHolderImages.find(p => p.id === 'kavithedal-logo');
+  const logoUrl = "https://storage.googleapis.com/steyostudio-images/c88b50f7-58f1-432d-88e8-142278456107.png";
+  const logoDescription = "Kavithedal Logo";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -229,7 +227,7 @@ export function Header() {
           )}
           <Link href="/" className={cn("flex items-center h-full py-2", navTextClasses)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {logo && <img src={logo.imageUrl} alt={logo.description} className="h-10 w-auto object-contain" />}
+            <img src={logoUrl} alt={logoDescription} className="h-10 w-auto object-contain" />
           </Link>
         </div>
 
