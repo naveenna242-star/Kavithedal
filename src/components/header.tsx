@@ -21,6 +21,8 @@ import {
   Users,
   LogOut,
   ShoppingBag,
+  Tag,
+  Phone,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -42,6 +44,14 @@ import type { User } from '@/lib/types';
 
 
 const navLinks = [
+  { href: '/', label: 'Home', icon: Home },
+  { href: '/about', label: 'About', icon: Info },
+  { href: '/contact', label: 'Contact', icon: Phone },
+  { href: '/pricing', label: 'Pricing', icon: Tag },
+  { href: '/books', label: 'Shop', icon: ShoppingCart },
+];
+
+const mobileNavLinks = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/books', label: 'Books', icon: Library },
   { href: '/categories', label: 'Categories', icon: LayoutGrid },
@@ -134,7 +144,7 @@ export function Header() {
                     <span className="font-bold font-headline text-lg">Booksy</span>
                     </Link>
                     <div className="flex flex-col space-y-3">
-                    {navLinks.map((link) => (
+                    {mobileNavLinks.map((link) => (
                         <Link
                             key={link.href}
                             href={link.href}
