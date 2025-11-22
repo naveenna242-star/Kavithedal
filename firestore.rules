@@ -176,6 +176,20 @@ service cloud.firestore {
       allow get, list: if true;
       allow create: if isAdmin();
       allow update, delete: if isAdmin() && isExistingDoc();
+
+        /**
+         * @description Manages reviews for each book. Anyone can read reviews,
+         *              but only authenticated users can write, edit, or delete their own.
+         * @path        /books/{bookId}/reviews/{reviewId}
+         * @allow       A signed-in user (uid: 'user123') can (create) their own review.
+         * @deny        A user cannot edit another user's review.
+         * @principle   Enforces ownership for review content while allowing public readability.
+         */
+        match /reviews/{reviewId} {
+            allow get, list: if true;
+            allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+            allow update, delete: if isOwner(resource.data.userId);
+        }
     }
 
     /**
@@ -220,3 +234,5 @@ service cloud.firestore {
     }
   }
 }
+
+    

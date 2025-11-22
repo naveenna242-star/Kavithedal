@@ -3,7 +3,6 @@
 
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { sampleReviews } from '@/lib/sample-data';
 import type { Book, Review } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -14,12 +13,13 @@ import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useCart } from '@/context/cart-context';
-import { useDoc, useFirestore, useMemoFirebase, useCollection } from '@/firebase';
-import { doc, collection, query, where, limit } from 'firebase/firestore';
+import { useDoc, useFirestore, useMemoFirebase, useCollection, useUser } from '@/firebase';
+import { doc, collection, query, where, limit, addDoc } from 'firebase/firestore';
 import { LoadingSpinner } from '@/components/loading-spinner';
 import { BookLoader } from '@/components/book-loader';
+import { formatDistanceToNow } from 'date-fns';
 
 export default function BookDetailPage() {
   const params = useParams();
@@ -27,16 +27,24 @@ export default function BookDetailPage() {
   const { id } = params;
   const { toast } = useToast();
   const { addToCart } = useCart();
-  const [rating, setRating] = useState(0);
-
   const firestore = useFirestore();
+  const { user } = useUser();
+
+  const [rating, setRating] = useState(0);
+  const [comment, setComment] = useState('');
+  const [isSubmittingReview, setIsSubmittingReview] = useState(false);
 
   const bookRef = useMemoFirebase(() => {
     if (!firestore || !id) return null;
     return doc(firestore, 'books', id as string);
   }, [firestore, id]);
-
   const { data: book, isLoading: isLoadingBook } = useDoc<Book>(bookRef);
+
+  const reviewsQuery = useMemoFirebase(() => {
+    if (!firestore || !id) return null;
+    return query(collection(firestore, 'books', id as string, 'reviews'));
+  }, [firestore, id]);
+  const { data: reviews, isLoading: isLoadingReviews } = useCollection<Review>(reviewsQuery);
 
   const relatedBooksQuery = useMemoFirebase(() => {
     if (!firestore || !book || book.categoryIds.length === 0) return null;
@@ -47,11 +55,9 @@ export default function BookDetailPage() {
       limit(5)
     );
   }, [firestore, book]);
-
   const { data: relatedBooks, isLoading: isLoadingRelated } = useCollection<Book>(relatedBooksQuery);
-
-  const reviews = sampleReviews.filter(r => r.bookId === id);
-  const averageRating = reviews.length > 0 ? reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length : 0;
+  
+  const averageRating = reviews && reviews.length > 0 ? reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length : 0;
 
   const handleAddToCart = () => {
     if (!book) return;
@@ -64,12 +70,55 @@ export default function BookDetailPage() {
     router.push('/cart');
   };
   
-  const handleReviewSubmit = (e: React.FormEvent) => {
+  const handleReviewSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: 'Review Submitted',
-      description: 'Thank you for your feedback!',
-    });
+    if (!user) {
+      toast({
+        variant: 'destructive',
+        title: 'Authentication Required',
+        description: 'You must be logged in to submit a review.',
+      });
+      router.push(`/login?redirect=/books/${id}`);
+      return;
+    }
+
+    if (rating === 0 || comment.trim() === '') {
+        toast({
+            variant: 'destructive',
+            title: 'Missing Information',
+            description: 'Please provide a rating and a comment.',
+        });
+        return;
+    }
+
+    setIsSubmittingReview(true);
+    try {
+        const reviewsCollection = collection(firestore, 'books', id as string, 'reviews');
+        await addDoc(reviewsCollection, {
+            bookId: id,
+            userId: user.uid,
+            rating: rating,
+            comment: comment,
+            reviewerName: user.displayName || 'Anonymous',
+            reviewerAvatarUrl: user.photoURL || '',
+            createdAt: new Date().toISOString(),
+        });
+
+        toast({
+            title: 'Review Submitted',
+            description: 'Thank you for your feedback!',
+        });
+        setRating(0);
+        setComment('');
+    } catch (error: any) {
+         toast({
+            variant: 'destructive',
+            title: 'Submission Failed',
+            description: error.message || 'Could not submit your review.',
+        });
+    } finally {
+        setIsSubmittingReview(false);
+    }
   };
 
   if (isLoadingBook) {
@@ -114,7 +163,7 @@ export default function BookDetailPage() {
                 <Star key={i} className={`h-5 w-5 ${i < Math.round(averageRating) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} />
               ))}
             </div>
-            <span className="text-sm text-muted-foreground">({reviews.length} reviews)</span>
+             {reviews && <span className="text-sm text-muted-foreground">({reviews.length} reviews)</span>}
           </div>
 
           {typeof book.discountedPrice === 'number' && (
@@ -153,24 +202,27 @@ export default function BookDetailPage() {
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
            <div className="space-y-6">
              <h3 className="font-headline text-2xl font-bold">What others are saying</h3>
-             {reviews.length > 0 ? (
+             {isLoadingReviews ? <LoadingSpinner /> : reviews && reviews.length > 0 ? (
                 reviews.map(review => (
                     <Card key={review.id}>
                         <CardContent className="p-6">
                              <div className="flex items-start space-x-4">
                                 <Avatar>
-                                    <AvatarImage src={review.avatarUrl} alt={review.reviewer} />
-                                    <AvatarFallback>{review.reviewer.charAt(0)}</AvatarFallback>
+                                    <AvatarImage src={review.reviewerAvatarUrl} alt={review.reviewerName} />
+                                    <AvatarFallback>{review.reviewerName.charAt(0)}</AvatarFallback>
                                 </Avatar>
                                 <div className="flex-1">
                                     <div className="flex justify-between items-center">
-                                        <p className="font-semibold">{review.reviewer}</p>
+                                        <p className="font-semibold">{review.reviewerName}</p>
                                         <div className="flex items-center">
                                              {[...Array(5)].map((_, i) => (
                                                 <Star key={i} className={`h-4 w-4 ${i < review.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} />
                                              ))}
                                         </div>
                                     </div>
+                                     <p className="text-xs text-muted-foreground mt-1">
+                                      {formatDistanceToNow(new Date(review.createdAt), { addSuffix: true })}
+                                    </p>
                                      <p className="text-sm text-muted-foreground mt-2">{review.comment}</p>
                                 </div>
                             </div>
@@ -190,7 +242,7 @@ export default function BookDetailPage() {
                             <label className="font-medium mb-2 block">Your Rating</label>
                             <div className="flex items-center space-x-1">
                                 {[...Array(5)].map((_, i) => (
-                                    <button key={i} type="button" onClick={() => setRating(i + 1)}>
+                                    <button key={i} type="button" onClick={() => setRating(i + 1)} disabled={isSubmittingReview}>
                                         <Star className={`h-6 w-6 transition-colors ${i < rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300 hover:text-yellow-300'}`} />
                                     </button>
                                 ))}
@@ -198,11 +250,17 @@ export default function BookDetailPage() {
                         </div>
                          <div>
                             <label htmlFor="comment" className="font-medium mb-2 block">Your Review</label>
-                            <Textarea id="comment" placeholder="Share your thoughts about the book..." required />
+                            <Textarea 
+                                id="comment" 
+                                placeholder="Share your thoughts about the book..." 
+                                required 
+                                value={comment}
+                                onChange={(e) => setComment(e.target.value)}
+                                disabled={isSubmittingReview}
+                             />
                         </div>
-                        <Button type="submit" className="w-full">
-                            <Send className="mr-2 h-4 w-4"/>
-                            Submit Review
+                        <Button type="submit" className="w-full" disabled={isSubmittingReview}>
+                            {isSubmittingReview ? 'Submitting...' : <><Send className="mr-2 h-4 w-4"/> Submit Review</>}
                         </Button>
                     </form>
                 </CardContent>
@@ -229,3 +287,5 @@ export default function BookDetailPage() {
     </div>
   );
 }
+
+    

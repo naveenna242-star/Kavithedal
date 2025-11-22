@@ -1,5 +1,6 @@
 
 
+
 export type Book = {
   id: string;
   title: string;
@@ -45,12 +46,14 @@ export type CartItem = {
 export type Review = {
     id: string;
     bookId: string;
-    reviewer: string;
-    avatarUrl: string;
+    userId: string;
+    reviewerName: string;
+    reviewerAvatarUrl?: string;
     rating: number;
     comment: string;
-    date: string;
+    createdAt: string; // ISO String
 };
+
 
 export type Notification = {
     id: string;
@@ -76,6 +79,7 @@ export type User = {
   id: string;
   name: string;
   email: string | null;
+  photoURL?: string;
   phoneNumber?: string;
   address?: Address;
   signupDate: string;
@@ -104,3 +108,5 @@ export type Order = {
   items: OrderItem[];
   status: 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled';
 };
+
+    
