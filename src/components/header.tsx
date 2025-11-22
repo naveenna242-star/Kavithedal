@@ -147,103 +147,104 @@ export function Header() {
   return (
     <header className={headerClasses}>
       <div className="container flex h-20 items-center justify-between">
-        <div className="flex items-center gap-8">
-          <div className="flex items-center gap-4 shrink-0">
-            {isClient && (
-              <Sheet>
-                <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className={cn("md:hidden", navTextClasses)}>
-                    <Menu />
-                    <span className="sr-only">Toggle Menu</span>
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="left" className="bg-background">
-                  <SheetHeader>
-                      <SheetTitle className="sr-only">Navigation</SheetTitle>
-                  </SheetHeader>
-                  <div className="relative h-full overflow-y-auto">
-                      <Link href="/" className="mb-6 flex items-center space-x-2">
-                      <BookOpen className="h-6 w-6 text-primary" />
-                      <span className="font-bold font-headline text-lg">Kavithedal</span>
-                      </Link>
-                      <div className="flex flex-col space-y-3">
-                      {navLinks.map((link) => (
-                          <Link
-                              key={link.href}
-                              href={link.href}
-                              className={cn(
-                              'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
-                              pathname === link.href ? 'bg-accent text-primary' : 'text-foreground'
-                              )}
-                          >
-                              <link.icon className="h-5 w-5" />
-                              <span>{link.label}</span>
-                          </Link>
-                      ))}
-                      <Separator className="my-2" />
+        {/* Left Section: Logo and Mobile Menu */}
+        <div className="flex items-center gap-4">
+          {isClient && (
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className={cn("md:hidden", navTextClasses)}>
+                  <Menu />
+                  <span className="sr-only">Toggle Menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="bg-background">
+                <SheetHeader>
+                    <SheetTitle className="sr-only">Navigation</SheetTitle>
+                </SheetHeader>
+                <div className="relative h-full overflow-y-auto">
+                    <Link href="/" className="mb-6 flex items-center space-x-2">
+                    <BookOpen className="h-6 w-6 text-primary" />
+                    <span className="font-bold font-headline text-lg">Kavithedal</span>
+                    </Link>
+                    <div className="flex flex-col space-y-3">
+                    {navLinks.map((link) => (
+                        <Link
+                            key={link.href}
+                            href={link.href}
+                            className={cn(
+                            'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
+                            pathname === link.href ? 'bg-accent text-primary' : 'text-foreground'
+                            )}
+                        >
+                            <link.icon className="h-5 w-5" />
+                            <span>{link.label}</span>
+                        </Link>
+                    ))}
+                    <Separator className="my-2" />
 
-                      {isAdmin && (
-                          <>
-                              {adminNavLinks.map(link => (
-                                  <Link
-                                      key={link.href}
-                                      href={link.href}
-                                      className={cn(
-                                          'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
-                                          pathname === link.href ? 'bg-accent text-primary' : 'text-foreground'
-                                      )}
-                                      >
-                                      <link.icon className="h-5 w-5" />
-                                      <span>{link.label}</span>
-                                  </Link>
-                              ))}
-                              <Separator className="my-2" />
-                          </>
-                      )}
+                    {isAdmin && (
+                        <>
+                            {adminNavLinks.map(link => (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className={cn(
+                                        'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
+                                        pathname === link.href ? 'bg-accent text-primary' : 'text-foreground'
+                                    )}
+                                    >
+                                    <link.icon className="h-5 w-5" />
+                                    <span>{link.label}</span>
+                                </Link>
+                            ))}
+                            <Separator className="my-2" />
+                        </>
+                    )}
 
 
-                      <Link
-                              href="/cart"
-                              className={cn(
-                              'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
-                              pathname === '/cart' ? 'bg-accent text-primary' : 'text-foreground'
-                              )}
-                          >
-                              <ShoppingCart className="h-5 w-5" />
-                              <span>Cart</span>
-                          </Link>
-                          <Link
-                              href="/wishlist"
-                              className={cn(
-                              'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
-                              pathname === '/wishlist' ? 'bg-accent text-primary' : 'text-foreground'
-                              )}
-                          >
-                              <Heart className="h-5 w-5" />
-                              <span>Wishlist</span>
-                          </Link>
-                      </div>
-                  </div>
-                </SheetContent>
-              </Sheet>
-            )}
-            <Link href="/" className={cn("flex items-center h-full py-2", navTextClasses)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {logo && <img src={logo.imageUrl} alt={logo.description} className="h-full w-auto object-contain" />}
-            </Link>
-          </div>
+                    <Link
+                            href="/cart"
+                            className={cn(
+                            'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
+                            pathname === '/cart' ? 'bg-accent text-primary' : 'text-foreground'
+                            )}
+                        >
+                            <ShoppingCart className="h-5 w-5" />
+                            <span>Cart</span>
+                        </Link>
+                        <Link
+                            href="/wishlist"
+                            className={cn(
+                            'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
+                            pathname === '/wishlist' ? 'bg-accent text-primary' : 'text-foreground'
+                            )}
+                        >
+                            <Heart className="h-5 w-5" />
+                            <span>Wishlist</span>
+                        </Link>
+                    </div>
+                </div>
+              </SheetContent>
+            </Sheet>
+          )}
+          <Link href="/" className={cn("flex items-center h-full py-2", navTextClasses)}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {logo && <img src={logo.imageUrl} alt={logo.description} className="h-full w-auto object-contain" />}
+          </Link>
+        </div>
 
-          <nav className="hidden items-center space-x-8 text-base font-medium md:flex">
+        {/* Center Section: Desktop Navigation */}
+        <nav className="hidden items-center space-x-8 text-base font-medium md:flex flex-1 justify-center">
             {navLinks.map((link) => (
               <NavLink key={link.href} href={link.href}>
                 {link.label}
               </NavLink>
             ))}
-          </nav>
-        </div>
+        </nav>
 
 
-        <div className={cn("flex items-center justify-end gap-2 shrink-0", navTextClasses)}>
+        {/* Right Section: Action Icons */}
+        <div className={cn("flex items-center justify-end gap-2", navTextClasses)}>
           <Popover open={isSearchOpen} onOpenChange={setIsSearchOpen}>
             <PopoverTrigger asChild>
                <Button variant="ghost" size="icon" className={cn("hover:bg-primary/10", navTextClasses)}>
