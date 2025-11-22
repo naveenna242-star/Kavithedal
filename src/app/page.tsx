@@ -129,7 +129,7 @@ export default function Home() {
             </div>
           )}
           <div className="text-center mt-12">
-            <Button asChild>
+            <Button asChild variant="premium">
               <Link href="/books">View All Books</Link>
             </Button>
           </div>
