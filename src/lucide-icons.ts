@@ -33,7 +33,9 @@ export {
     ChevronsUpDown,
     Zap,
     Edit,
-    Trash2
+    Trash2,
+    ChevronLeft,
+    ChevronRight,
 } from 'lucide-react';
 
     

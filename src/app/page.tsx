@@ -10,12 +10,18 @@ import type { Book, Category, SlideshowImage } from '@/lib/types';
 import { CategoryCard } from '@/components/category-card';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
-import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
 import { sampleSlideshowImages } from '@/lib/sample-data';
+import { useState, useEffect, useCallback } from 'react';
+import { EmblaCarouselType } from 'embla-carousel';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
 
 export default function Home() {
   const firestore = useFirestore();
+  const [emblaApi, setEmblaApi] = useState<EmblaCarouselType | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState(0);
 
   const booksQuery = useMemoFirebase(() => query(collection(firestore, 'books'), limit(10)), [firestore]);
   const { data: books, isLoading: isLoadingBooks } = useCollection<Book>(booksQuery);
@@ -31,17 +37,39 @@ export default function Home() {
   const featuredBooks = books?.slice(0, 10) || [];
   const featuredCategories = dbCategories || [];
 
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    onSelect();
+    emblaApi.on('select', onSelect);
+    emblaApi.on('reInit', onSelect);
+  }, [emblaApi, onSelect]);
+
+  const scrollPrev = useCallback(() => emblaApi && emblaApi.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi && emblaApi.scrollNext(), [emblaApi]);
+  const scrollTo = useCallback((index: number) => emblaApi && emblaApi.scrollTo(index), [emblaApi]);
+
+
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center text-white">
+      <section className="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center text-white embla">
         <Carousel
+          setApi={setEmblaApi}
           className="w-full h-full"
           plugins={[
             Autoplay({
               delay: 5000,
+              stopOnInteraction: true,
             }),
           ]}
+          opts={{
+            loop: true,
+          }}
         >
           <CarouselContent className="w-full h-full">
             {slideshowImages.map((slide, index) => (
@@ -59,9 +87,15 @@ export default function Home() {
               </CarouselItem>
             ))}
           </CarouselContent>
+           <button onClick={scrollPrev} className="embla__nav-button embla__nav-button--prev">
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+          <button onClick={scrollNext} className="embla__nav-button embla__nav-button--next">
+            <ChevronRight className="h-6 w-6" />
+          </button>
         </Carousel>
 
-        <div className="absolute z-10 text-center p-4">
+        <div className="absolute z-10 text-center p-4 flex flex-col items-center">
           <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-white drop-shadow-lg">
             Find Your Next Great Read
           </h1>
@@ -71,6 +105,16 @@ export default function Home() {
           <Button asChild className="mt-8" size="lg">
             <Link href="/books">Shop Now</Link>
           </Button>
+          
+           <div className="embla__dots">
+            {slideshowImages.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => scrollTo(index)}
+                className={`embla__dot ${index === selectedIndex ? 'embla__dot--selected' : ''}`}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
