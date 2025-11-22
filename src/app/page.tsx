@@ -31,14 +31,24 @@ export default function Home() {
   
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const logoSlideshowImage: SlideshowImage[] = [
+    {
+      id: 'kavithedal-logo-slide',
+      imageUrl: 'https://storage.googleapis.com/steyostudio-images/2a758703-a19c-4545-93f4-0c58611833c8.png',
+      altText: 'கவித்தேடல் பதிப்பகம்',
+    },
+  ];
+
+  const displayImages = slideshowImages && slideshowImages.length > 0 ? slideshowImages : logoSlideshowImage;
+
   useEffect(() => {
-    if (slideshowImages && slideshowImages.length > 0) {
+    if (displayImages && displayImages.length > 1) {
       const interval = setInterval(() => {
-        setActiveIndex((current) => (current + 1) % slideshowImages.length);
+        setActiveIndex((current) => (current + 1) % displayImages.length);
       }, 4000); // Change image every 4 seconds
       return () => clearInterval(interval);
     }
-  }, [slideshowImages]);
+  }, [displayImages]);
 
   return (
     <div className="flex flex-col">
@@ -47,7 +57,7 @@ export default function Home() {
           <BookLoader />
         ) : (
           <div className="book-gallery">
-            {slideshowImages?.map((image, index) => (
+            {displayImages?.map((image, index) => (
               <div
                 key={image.id}
                 className="gallery-book-wrapper"
