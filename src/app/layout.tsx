@@ -37,7 +37,11 @@ export default function RootLayout({
               <CartProvider>
                 <div className="min-h-screen flex flex-col overflow-x-hidden">
                   <Header />
-                  <main className="flex-1">{children}</main>
+                  <main className="flex-1">
+                    <div className="animate-slide-down-and-fade-in">
+                      {children}
+                    </div>
+                  </main>
                   <Footer />
                 </div>
                 <Toaster />
