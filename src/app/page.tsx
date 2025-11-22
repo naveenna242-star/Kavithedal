@@ -26,58 +26,37 @@ export default function Home() {
   const featuredCategories = dbCategories && dbCategories.length > 0 ? dbCategories : sampleCategories.slice(0, 5);
   const featuredBooks = books?.slice(0, 10) || [];
   
-  // Use first 5 books for the expanding gallery, or an empty array if loading/unavailable
-  const galleryBooks = books?.slice(0, 5) || [];
-  
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    if (galleryBooks.length > 0) {
-      const interval = setInterval(() => {
-        setActiveIndex((prevIndex) => (prevIndex + 1) % galleryBooks.length);
-      }, 5000); // Change image every 5 seconds
-      return () => clearInterval(interval);
-    }
-  }, [galleryBooks.length]);
+  // Use first 5 books for the hero section
+  const heroBooks = books?.slice(0, 5) || [];
 
 
   return (
     <div className="flex flex-col">
-       <section className="relative h-[70vh] w-full flex items-center justify-center bg-background overflow-hidden">
-        {isLoadingBooks ? (
-           <Skeleton className="w-full h-full" />
-        ) : (
-          <div className="expanding-gallery-container">
-            {galleryBooks.map((book, index) => (
-              <div
-                key={book.id}
-                className="expanding-gallery-panel"
-                data-active={index === activeIndex}
-                onMouseEnter={() => setActiveIndex(index)}
-              >
-                <div className="gallery-book">
-                    <Image
-                      src={book.imageUrl}
-                      alt={book.title}
-                      fill
-                      className="object-cover next-image"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                    <div className="expanding-gallery-content">
-                      <h3 className="text-2xl font-headline font-bold text-white">{book.title}</h3>
-                      <Button asChild variant="secondary" className="mt-4">
-                        <Link href={`/books/${book.id}`}>View Details</Link>
-                      </Button>
-                    </div>
+       <section className="py-12 md:py-20 bg-background">
+        <div className="container mx-auto px-4">
+           <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
+            Recently Added
+          </h2>
+          {isLoadingBooks ? (
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
+              {[...Array(5)].map((_, i) => (
+                <div key={i} className="flex justify-center items-center h-full">
+                  <BookLoader />
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
+              {heroBooks.map((book) => (
+                <BookCard key={book.id} book={book} />
+              ))}
+            </div>
+          )}
+        </div>
       </section>
 
       {/* Categories Section */}
-      <section className="py-12 md:py-20 bg-background">
+      <section className="py-12 md:py-20 bg-secondary/50">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
             Explore by Category
@@ -104,7 +83,7 @@ export default function Home() {
       </section>
 
       {/* Featured Books Section */}
-      <section className="py-12 md:py-20 bg-secondary/50">
+      <section className="py-12 md:py-20 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
             Featured Books
