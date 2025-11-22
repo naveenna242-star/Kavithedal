@@ -63,195 +63,58 @@
   body {
     @apply bg-background text-foreground;
   }
-  .bg-cream-100 {
-      background-color: hsl(var(--background));
-  }
 }
 
-@layer components {
-  /* Animated Gradient Background for buttons */
-  .bg-navy-gradient {
-    background-image: linear-gradient(
-      -45deg,
-      hsl(var(--navy-1)),
-      hsl(var(--navy-2)),
-      hsl(var(--navy-3)),
-      hsl(var(--navy-4)),
-      hsl(var(--navy-5)),
-      hsl(var(--navy-6)),
-      hsl(var(--navy-7)),
-      hsl(var(--navy-8)),
-      hsl(var(--navy-9)),
-      hsl(var(--navy-10))
-    );
-    background-size: 400% 400%;
-    animation: background-gradient-animation 15s ease infinite;
-  }
-
-  .magnetic-effect {
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-  .magnetic-effect:hover {
-    transform: scale(1.15);
-  }
-
-  .book-loader {
-    perspective: 1000px;
-  }
-
-  .book {
-    width: 100px;
-    height: 150px;
-    position: relative;
-    transform-style: preserve-3d;
-    transform: rotateY(-30deg);
-    animation: book-spin 2s infinite linear;
-  }
-
-  .page {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    background-color: hsl(var(--card));
-    border: 1px solid hsl(var(--border));
-    transform-origin: left center;
-    animation: page-turn 1.5s infinite cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .page:nth-child(1) {
-    animation-delay: 0s;
-  }
-  .page:nth-child(2) {
-    animation-delay: -0.25s;
-  }
-  .page:nth-child(3) {
-    animation-delay: -0.5s;
-  }
-  .page:nth-child(4) {
-    animation-delay: -0.75s;
-  }
-  .page:nth-child(5) {
-    animation-delay: -1s;
-  }
-  .page:nth-child(6) {
-    animation-delay: -1.25s;
-  }
-
-  .book-cover {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    background-color: hsl(var(--primary));
-    transform: translateZ(-1px);
-    border-radius: 0 4px 4px 0;
-  }
-
-  /* 3D Lift and Soft Float */
-  .book-card {
-    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
-    transform-style: preserve-3d;
-  }
-  .book-card:hover {
-    transform: translateY(-8px) translateZ(20px) rotateX(5deg);
-    box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  }
-
-  /* Image Zoom */
-  .image-zoom {
-    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-  .group:hover .image-zoom {
-    transform: scale(1.1);
-  }
-
-  /* Border Reveal */
-  .animated-link {
-    position: relative;
-    padding-bottom: 4px;
-    text-decoration: none;
-    color: hsl(var(--foreground) / 0.8);
-    transition: color 0.3s ease;
-  }
-  .animated-link:hover {
-      color: hsl(var(--primary));
-  }
-  .animated-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: hsl(var(--primary));
-    transform: scaleX(0);
-    transform-origin: bottom right;
-    transition: transform 0.3s cubic-bezier(0.86, 0, 0.07, 1);
-  }
-  .animated-link:hover::after {
-    transform: scaleX(1);
-    transform-origin: bottom left;
-  }
-  .bg-gradient-rotate {
-    position: relative;
-    overflow: hidden;
-  }
-  .bg-gradient-rotate::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 200%;
-    height: 200%;
-    background: conic-gradient(
-      from var(--angle),
-      hsl(var(--primary)),
-      hsl(var(--accent)),
-      hsl(var(--secondary)),
-      hsl(var(--primary))
-    );
-    transform: translate(-50%, -50%);
-    animation: gradient-rotate 20s linear infinite;
-    opacity: 0.2;
-  }
+.book-loader {
+  perspective: 1000px;
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
+.book {
+  width: 100px;
+  height: 150px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(-30deg);
+  animation: book-spin 2s infinite linear;
 }
 
-@keyframes pulse-glow {
-  0%, 100% {
-    filter: drop-shadow(0 0 3px hsl(var(--primary) / 0.6));
-  }
-  50% {
-    filter: drop-shadow(0 0 6px hsl(var(--primary) / 1));
-  }
+.page {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  transform-origin: left center;
+  animation: page-turn 1.5s infinite cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@keyframes gradient-rotate {
-  from {
-    --angle: 0deg;
-  }
-  to {
-    --angle: 360deg;
-  }
+.page:nth-child(1) {
+  animation-delay: 0s;
+}
+.page:nth-child(2) {
+  animation-delay: -0.25s;
+}
+.page:nth-child(3) {
+  animation-delay: -0.5s;
+}
+.page:nth-child(4) {
+  animation-delay: -0.75s;
+}
+.page:nth-child(5) {
+  animation-delay: -1s;
+}
+.page:nth-child(6) {
+  animation-delay: -1.25s;
 }
 
-@keyframes background-gradient-animation {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+
+.book-cover {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  background-color: hsl(var(--primary));
+  transform: translateZ(-1px);
+  border-radius: 0 4px 4px 0;
 }
 
 @keyframes book-spin {
@@ -272,24 +135,19 @@
   }
 }
 
-@keyframes move-particles {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+.book-card {
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
 }
-.bg-particle-gradient {
-  background-image:
-    radial-gradient(circle at 10% 20%, hsl(var(--primary) / 0.3) 1px, transparent 1px),
-    radial-gradient(circle at 80% 30%, hsl(var(--accent) / 0.3) 1px, transparent 1px),
-    radial-gradient(circle at 30% 70%, hsl(var(--primary) / 0.2) 1px, transparent 1px),
-    radial-gradient(circle at 60% 80%, hsl(var(--accent) / 0.2) 1px, transparent 1px),
-    radial-gradient(circle at 50% 50%, hsl(var(--primary) / 0.1) 1px, transparent 1px);
-  background-size: 300% 300%;
-  background-position: 0% 50%;
+
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.image-zoom {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.group:hover .image-zoom {
+  transform: scale(1.1);
 }

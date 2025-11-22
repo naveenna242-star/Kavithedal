@@ -21,8 +21,6 @@ import {
   Users,
   LogOut,
   ShoppingBag,
-  Tag,
-  Phone,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -44,14 +42,6 @@ import type { User } from '@/lib/types';
 
 
 const navLinks = [
-  { href: '/', label: 'Home', icon: Home },
-  { href: '/about', label: 'About', icon: Info },
-  { href: '/contact', label: 'Contact', icon: Phone },
-  { href: '/pricing', label: 'Pricing', icon: Tag },
-  { href: '/books', label: 'Shop', icon: ShoppingCart },
-];
-
-const mobileNavLinks = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/books', label: 'Books', icon: Library },
   { href: '/categories', label: 'Categories', icon: LayoutGrid },
@@ -109,16 +99,18 @@ export function Header() {
     router.push('/');
   };
 
-  const NavLink = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
+  const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
     <Link
       href={href}
       className={cn(
-        'animated-link',
-        pathname === href ? 'text-primary font-semibold' : 'text-foreground/80',
-        className
+        'relative text-lg font-medium transition-colors hover:text-primary',
+        pathname === href ? 'text-primary' : 'text-foreground/80'
       )}
     >
       {children}
+      {pathname === href && (
+        <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary"></span>
+      )}
     </Link>
   );
 
@@ -129,7 +121,7 @@ export function Header() {
           {isClient && (
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden hover:bg-primary/20 magnetic-effect">
+                <Button variant="ghost" size="icon" className="md:hidden">
                   <Menu />
                   <span className="sr-only">Toggle Menu</span>
                 </Button>
@@ -141,10 +133,10 @@ export function Header() {
                  <div className="relative h-full overflow-y-auto">
                     <Link href="/" className="mb-6 flex items-center space-x-2">
                     <BookOpen className="h-6 w-6 text-primary" />
-                    <span className="font-bold font-headline text-lg">Booksy</span>
+                    <span className="font-bold font-headline text-lg">Kavithedal</span>
                     </Link>
                     <div className="flex flex-col space-y-3">
-                    {mobileNavLinks.map((link) => (
+                    {navLinks.map((link) => (
                         <Link
                             key={link.href}
                             href={link.href}
@@ -207,23 +199,23 @@ export function Header() {
           <Link href="/" className="flex items-center space-x-2">
             <BookOpen className="h-8 w-8 text-primary" />
             <span className="font-bold font-headline text-2xl hidden sm:inline-block">
-              Booksy
+              Kavithedal
             </span>
           </Link>
         </div>
 
         <nav className="hidden items-center justify-center flex-1 space-x-8 text-base font-medium md:flex">
-            {navLinks.map((link) => (
-                <NavLink key={link.href} href={link.href}>
-                    {link.label}
-                </NavLink>
-            ))}
+          {navLinks.map((link) => (
+            <NavLink key={link.href} href={link.href}>
+              {link.label}
+            </NavLink>
+          ))}
         </nav>
 
-        <div className="flex items-center justify-end gap-4 shrink-0">
+        <div className="flex items-center justify-end gap-2 shrink-0">
           <Popover open={isSearchOpen} onOpenChange={setIsSearchOpen}>
             <PopoverTrigger asChild>
-               <Button variant="ghost" size="icon" className="magnetic-effect hover:bg-primary/20">
+               <Button variant="ghost" size="icon">
                   <Search className="h-5 w-5" />
                   <span className="sr-only">Search</span>
                 </Button>
@@ -245,7 +237,7 @@ export function Header() {
             </PopoverContent>
           </Popover>
 
-          <Button asChild variant="ghost" size="icon" className="relative magnetic-effect hover:bg-primary/20">
+          <Button asChild variant="ghost" size="icon" className="relative">
             <Link href="/wishlist">
               <Heart className="h-5 w-5" />
               {isClient && wishlistCount > 0 && (
@@ -257,7 +249,7 @@ export function Header() {
           
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="ghost" size="icon" className="relative magnetic-effect hover:bg-primary/20">
+              <Button variant="ghost" size="icon" className="relative">
                 <Bell className="h-5 w-5" />
                 {isClient && unreadCount > 0 && (
                   <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">{unreadCount}</Badge>
@@ -300,7 +292,7 @@ export function Header() {
           </Popover>
 
 
-          <Button asChild variant="ghost" size="icon" className="relative magnetic-effect hover:bg-primary/20">
+          <Button asChild variant="ghost" size="icon" className="relative">
             <Link href="/cart">
               <ShoppingCart className="h-5 w-5" />
               {isClient && cartCount > 0 && (
@@ -316,7 +308,7 @@ export function Header() {
               user ? (
                 <Popover>
                   <PopoverTrigger asChild>
-                     <Button variant="ghost" className="relative h-10 w-10 rounded-full magnetic-effect p-0 hover:bg-primary/20">
+                     <Button variant="ghost" className="relative h-10 w-10 rounded-full p-0">
                         <Avatar>
                             <AvatarImage src={user.photoURL || undefined} alt={user.displayName || user.email || 'User'} />
                             <AvatarFallback>{user.displayName?.charAt(0) || user.email?.charAt(0) || 'U'}</AvatarFallback>
@@ -355,7 +347,7 @@ export function Header() {
                   </PopoverContent>
                 </Popover>
               ) : (
-                <Button asChild variant="ghost" size="icon" className="magnetic-effect hover:bg-primary/20">
+                <Button asChild variant="ghost" size="icon">
                   <Link href="/login">
                     <UserIcon className="h-5 w-5" />
                     <span className="sr-only">User Profile</span>

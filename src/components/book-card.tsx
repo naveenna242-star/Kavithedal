@@ -6,7 +6,7 @@ import Link from 'next/link';
 import type { Book } from '@/lib/types';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Heart } from 'lucide-react';
+import { Heart, ShoppingCart } from 'lucide-react';
 import { useCart } from '@/context/cart-context';
 import { useWishlist } from '@/context/wishlist-context';
 import { cn } from '@/lib/utils';
@@ -34,9 +34,9 @@ export function BookCard({ book }: BookCardProps) {
 
 
   return (
-    <Card className="group overflow-hidden rounded-lg h-full flex flex-col border shadow-none hover:shadow-md transition-shadow duration-300">
+    <Card className="group book-card overflow-hidden rounded-lg h-full flex flex-col border shadow-sm hover:shadow-xl transition-all duration-300">
       <Link href={`/books/${book.id}`} className="flex flex-col h-full">
-        <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
+        <div className="relative aspect-[2/3] w-full bg-muted overflow-hidden">
           {book.imageUrl && (
             <Image
               src={book.imageUrl}
@@ -56,10 +56,11 @@ export function BookCard({ book }: BookCardProps) {
           <h3 className="font-headline text-base md:text-lg leading-tight font-semibold flex-grow my-2">{book.title}</h3>
           <p className="text-lg font-bold text-primary">₹{book.price.toFixed(2)}</p>
         </CardContent>
-        <CardFooter className="p-2">
-            <Button variant="default" className="w-full" onClick={handleAddToCart}>
-                Add To Cart
-            </Button>
+        <CardFooter className="p-2 border-t mt-auto">
+          <Button variant="ghost" className="w-full" onClick={handleAddToCart}>
+              <ShoppingCart className="mr-2 h-4 w-4"/>
+              Add To Cart
+          </Button>
         </CardFooter>
       </Link>
     </Card>

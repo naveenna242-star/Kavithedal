@@ -6,11 +6,13 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { BookCard } from '@/components/book-card';
 import { BookLoader } from '@/components/book-loader';
-import type { Book, Category } from '@/lib/types';
+import type { Book, Category, SlideshowImage } from '@/lib/types';
 import { CategoryCard } from '@/components/category-card';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
+import Autoplay from 'embla-carousel-autoplay';
+import { sampleSlideshowImages } from '@/lib/sample-data';
 
 export default function Home() {
   const firestore = useFirestore();
@@ -20,8 +22,11 @@ export default function Home() {
 
   const categoriesQuery = useMemoFirebase(() => query(collection(firestore, 'categories'), limit(5)), [firestore]);
   const { data: dbCategories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
+
+  const slideshowQuery = useMemoFirebase(() => collection(firestore, 'slideshowImages'), [firestore]);
+  const { data: dbSlideshowImages, isLoading: isLoadingSlideshow } = useCollection<SlideshowImage>(slideshowQuery);
   
-  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-books-static');
+  const slideshowImages = dbSlideshowImages && dbSlideshowImages.length > 0 ? dbSlideshowImages : sampleSlideshowImages;
 
   const featuredBooks = books?.slice(0, 10) || [];
   const featuredCategories = dbCategories || [];
@@ -29,38 +34,43 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-       <section className="w-full bg-background border-b">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-8 items-center min-h-[70vh] md:min-h-[80vh] py-16">
-            <div className="relative w-full aspect-video max-w-md mx-auto md:max-w-lg">
-               {heroImage && (
-                <Image
-                  src={heroImage.imageUrl}
-                  alt={heroImage.description}
-                  width={600}
-                  height={450}
-                  className="object-contain"
-                  data-ai-hint={heroImage.imageHint}
-                />
-               )}
-            </div>
-            <div className="text-foreground text-center md:text-left relative">
-               <div className="absolute -top-12 right-0 md:right-12 h-24 w-24 bg-accent text-accent-foreground rounded-full flex flex-col items-center justify-center -rotate-12">
-                  <span className="text-3xl font-bold">10%</span>
-                  <span className="text-lg">off</span>
-               </div>
+      <section className="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center text-white">
+        <Carousel
+          className="w-full h-full"
+          plugins={[
+            Autoplay({
+              delay: 5000,
+            }),
+          ]}
+        >
+          <CarouselContent className="w-full h-full">
+            {slideshowImages.map((slide, index) => (
+              <CarouselItem key={index} className="w-full h-full">
+                <div className="relative w-full h-full">
+                  <Image
+                    src={slide.imageUrl}
+                    alt={slide.altText}
+                    fill
+                    className="object-cover"
+                    priority={index === 0}
+                  />
+                  <div className="absolute inset-0 bg-black/50" />
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
 
-              <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-foreground/90">
-                This Month
-              </h1>
-              <p className="mt-4 max-w-lg mx-auto md:mx-0 text-lg text-muted-foreground">
-                Lorem ipsum dolor sit amet, consectetur adipis labore et dolore magna aliqua dolor.
-              </p>
-              <Button asChild className="mt-8" size="lg" variant="outline">
-                <Link href="/books">Read More</Link>
-              </Button>
-            </div>
-          </div>
+        <div className="absolute z-10 text-center p-4">
+          <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-white drop-shadow-lg">
+            Find Your Next Great Read
+          </h1>
+          <p className="mt-4 max-w-xl text-lg text-white/90 drop-shadow-md">
+            Explore a world of stories, from timeless classics to modern masterpieces.
+          </p>
+          <Button asChild className="mt-8" size="lg">
+            <Link href="/books">Shop Now</Link>
+          </Button>
         </div>
       </section>
 
@@ -68,7 +78,7 @@ export default function Home() {
       <section className="py-12 md:py-20 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
-            Shop by Category
+            Explore by Category
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8">
             {isLoadingCategories ? (
@@ -95,7 +105,7 @@ export default function Home() {
       <section className="py-12 md:py-20 bg-secondary/50">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
-            Our Bestsellers
+            Featured Books
           </h2>
           {isLoadingBooks ? (
             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">

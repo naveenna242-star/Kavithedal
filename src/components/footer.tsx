@@ -10,21 +10,21 @@ export function Footer() {
           <div className="space-y-4">
             <div className="flex items-center">
               <BookOpen className="h-8 w-8 text-primary mr-3" />
-              <span className="font-bold font-headline text-xl">Booksy</span>
+              <span className="font-bold font-headline text-xl">Kavithedal</span>
             </div>
             <p className="text-sm text-muted-foreground">
               Your curated corner for the world's most captivating books and literary adventures.
             </p>
              <div className="flex space-x-4 pt-2">
-              <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors magnetic-effect">
+              <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors">
                 <Twitter className="h-6 w-6" />
                 <span className="sr-only">Twitter</span>
               </Link>
-              <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors magnetic-effect">
+              <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors">
                 <Facebook className="h-6 w-6" />
                 <span className="sr-only">Facebook</span>
               </Link>
-              <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors magnetic-effect">
+              <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors">
                 <Instagram className="h-6 w-6" />
                 <span className="sr-only">Instagram</span>
               </Link>
@@ -41,7 +41,7 @@ export function Footer() {
               </li>
               <li className="flex items-start">
                 <Mail className="h-5 w-5 mr-3 mt-0.5 text-primary flex-shrink-0"/>
-                <a href="mailto:hello@bookly.com" className="text-muted-foreground hover:text-primary transition-colors">hello@booksy.com</a>
+                <a href="mailto:hello@kavithedal.com" className="text-muted-foreground hover:text-primary transition-colors">hello@kavithedal.com</a>
               </li>
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 mr-3 mt-0.5 text-primary flex-shrink-0"/>
@@ -54,16 +54,16 @@ export function Footer() {
           <div className="space-y-4">
             <h3 className="font-headline text-lg font-semibold">Quick Links</h3>
             <nav className="flex flex-col space-y-2 text-sm">
-              <Link href="/" className="animated-link w-fit">Home</Link>
-              <Link href="/books" className="animated-link w-fit">Books</Link>
-              <Link href="/categories" className="animated-link w-fit">Categories</Link>
-              <Link href="/about" className="animated-link w-fit">About</Link>
+              <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link>
+              <Link href="/books" className="text-muted-foreground hover:text-primary transition-colors">Books</Link>
+              <Link href="/categories" className="text-muted-foreground hover:text-primary transition-colors">Categories</Link>
+              <Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">About</Link>
             </nav>
           </div>
 
           {/* Column 4: Map */}
           <div className="space-y-4">
-             <h3 className="font-headline text-lg font-semibold">Explore Our Location</h3>
+             <h3 className="font-headline text-lg font-semibold">Our Location</h3>
              <div className="overflow-hidden rounded-lg shadow-md aspect-video">
                 <iframe 
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.608339333334!2d-73.98785368459388!3d40.74844097932824!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9a4b3f5a7%3A0x68bdfd188b8c2d58!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1628 Empire State Building" 
@@ -79,7 +79,7 @@ export function Footer() {
         </div>
         
         <div className="mt-8 pt-8 border-t border-border text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Booksy. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Kavithedal. All rights reserved.</p>
         </div>
       </div>
     </footer>
