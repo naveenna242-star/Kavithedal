@@ -12,6 +12,7 @@ import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
 import { sampleCategories } from '@/lib/sample-data';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useState, useEffect } from 'react';
 
 export default function Home() {
   const firestore = useFirestore();
@@ -27,6 +28,18 @@ export default function Home() {
   
   // Use first 5 books for the expanding gallery, or an empty array if loading/unavailable
   const galleryBooks = books?.slice(0, 5) || [];
+  
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (galleryBooks.length > 0) {
+      const interval = setInterval(() => {
+        setActiveIndex((prevIndex) => (prevIndex + 1) % galleryBooks.length);
+      }, 5000); // Change image every 5 seconds
+      return () => clearInterval(interval);
+    }
+  }, [galleryBooks.length]);
+
 
   return (
     <div className="flex flex-col">
@@ -40,6 +53,8 @@ export default function Home() {
                 key={book.id}
                 className="expanding-gallery-panel"
                 style={{ backgroundImage: `url(${book.imageUrl})` }}
+                data-active={index === activeIndex}
+                onMouseEnter={() => setActiveIndex(index)}
               >
                 <div className="expanding-gallery-content">
                   <h3 className="text-2xl font-headline font-bold">{book.title}</h3>

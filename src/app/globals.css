@@ -170,12 +170,11 @@
   flex: 0.5;
   margin: 0;
   position: relative;
-  transition: all 700ms ease-in;
-  -webkit-transition: all 700ms ease-in;
+  transition: flex 700ms ease-in;
+  -webkit-transition: flex 700ms ease-in;
 }
 
-.expanding-gallery-panel:hover,
-.expanding-gallery-container:not(:hover) .expanding-gallery-panel:first-child {
+.expanding-gallery-panel[data-active="true"] {
   flex: 5;
 }
 
@@ -191,8 +190,7 @@
   border-radius: 0.5rem;
 }
 
-.expanding-gallery-panel:hover .expanding-gallery-content,
-.expanding-gallery-container:not(:hover) .expanding-gallery-panel:first-child .expanding-gallery-content {
+.expanding-gallery-panel[data-active="true"] .expanding-gallery-content {
   opacity: 1;
 }
 
