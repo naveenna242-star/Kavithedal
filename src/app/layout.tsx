@@ -9,6 +9,7 @@ import { CartProvider } from '@/context/cart-context';
 import { NotificationProvider } from '@/context/notification-context';
 import { WishlistProvider } from '@/context/wishlist-context';
 import { WhatsAppButton } from '@/components/whatsapp-button';
+import { usePathname } from 'next/navigation';
 import { Header } from '@/components/header';
 
 export default function RootLayout({
@@ -16,6 +17,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = usePathname();
+  const isHomePage = pathname === '/';
+
   return (
     <html lang="en" className="scroll-smooth">
       <head>
@@ -32,7 +36,7 @@ export default function RootLayout({
             <WishlistProvider>
               <CartProvider>
                 <div className="min-h-screen flex flex-col overflow-x-hidden">
-                  <Header />
+                  {!isHomePage && <Header />}
                   <main className="flex-1">{children}</main>
                   <Footer />
                 </div>
