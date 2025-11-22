@@ -1,5 +1,5 @@
 
-import { Book, Category, CartItem, Review, User } from '@/lib/types';
+import { Book, Category, CartItem, Review, User, SlideshowImage } from '@/lib/types';
 
 export const sampleCategories: Category[] = [
   { id: '1', name: 'Classic Literature', imageUrl: 'https://picsum.photos/seed/cat1/400/600' },
@@ -301,4 +301,25 @@ export const sampleUsers: User[] = [
     lastLogin: '2024-07-22T00:00:00Z',
     isAdmin: true,
   },
+];
+
+export const sampleSlideshowImages: SlideshowImage[] = [
+  {
+    id: 'slide1',
+    imageUrl: 'https://picsum.photos/seed/slide1/800/800',
+    altText: 'A beautiful stack of old books.',
+    linkUrl: '/books'
+  },
+  {
+    id: 'slide2',
+    imageUrl: 'https://picsum.photos/seed/slide2/800/800',
+    altText: 'A person reading a book in a cozy chair.',
+    linkUrl: '/categories'
+  },
+  {
+    id: 'slide3',
+    imageUrl: 'https://picsum.photos/seed/slide3/800/800',
+    altText: 'An open book with pages fluttering.',
+    linkUrl: '/about'
+  }
 ];
