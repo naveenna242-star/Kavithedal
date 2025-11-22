@@ -227,10 +227,8 @@ export function Header() {
                 </SheetContent>
               </Sheet>
             )}
-            <Link href="/" className={cn("flex items-center h-full w-auto", navTextClasses)}>
-                <div className="relative h-full w-40">
-                  {logo && <Image src={logo.imageUrl} alt={logo.description} fill className="object-contain" />}
-                </div>
+            <Link href="/" className={cn("flex items-center", navTextClasses)}>
+              {logo && <Image src={logo.imageUrl} alt={logo.description} width={150} height={50} className="object-contain h-12 w-auto" />}
             </Link>
           </div>
 
