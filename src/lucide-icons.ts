@@ -36,6 +36,9 @@ export {
     Trash2,
     ChevronLeft,
     ChevronRight,
+    GalleryHorizontal,
 } from 'lucide-react';
+
+    
 
     

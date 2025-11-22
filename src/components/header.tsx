@@ -21,6 +21,7 @@ import {
   Users,
   LogOut,
   ShoppingBag,
+  GalleryHorizontal,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -52,6 +53,7 @@ const navLinks = [
 
 const adminNavLinks = [
     { href: '/admin', label: 'Dashboard', icon: Shield },
+    { href: '/admin/slideshow', label: 'Slideshow', icon: GalleryHorizontal },
     { href: '/admin/users', label: 'Users', icon: Users },
     { href: '/admin/orders', label: 'Orders', icon: ShoppingBag },
 ]
@@ -385,3 +387,5 @@ export function Header() {
     </header>
   );
 }
+
+    
