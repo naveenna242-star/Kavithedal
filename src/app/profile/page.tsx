@@ -20,6 +20,7 @@ import { useWishlist } from '@/context/wishlist-context';
 import { BookCard } from '@/components/book-card';
 import { OrderHistory } from '@/components/order-history';
 import { LoadingSpinner } from '@/components/loading-spinner';
+import { cn } from '@/lib/utils';
 
 function ProfileForm() {
   const { user } = useUser();
@@ -133,10 +134,14 @@ function ProfileForm() {
 
 function ProfilePageContent() {
   const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
   const auth = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { wishlistItems } = useWishlist();
+
+  const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
+  const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
 
   const defaultTab = searchParams.get('tab') || 'profile';
 
@@ -151,9 +156,11 @@ function ProfilePageContent() {
     router.push('/');
   };
 
-  if (isUserLoading || !user) {
+  if (isUserLoading || isUserDataLoading || !user) {
     return <LoadingSpinner />;
   }
+  
+  const isAdmin = userData?.isAdmin || false;
 
   return (
     <div className="container mx-auto px-4 py-12 md:py-20 max-w-4xl">
@@ -173,9 +180,9 @@ function ProfilePageContent() {
       </div>
 
       <Tabs defaultValue={defaultTab}>
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className={cn("grid w-full", isAdmin ? "grid-cols-2" : "grid-cols-3")}>
           <TabsTrigger value="profile"><UserIcon className="mr-2 h-4 w-4" />Profile</TabsTrigger>
-          <TabsTrigger value="orders"><ShoppingBag className="mr-2 h-4 w-4" />My Orders</TabsTrigger>
+          {!isAdmin && <TabsTrigger value="orders"><ShoppingBag className="mr-2 h-4 w-4" />My Orders</TabsTrigger>}
           <TabsTrigger value="wishlist"><Heart className="mr-2 h-4 w-4" />Wishlist</TabsTrigger>
         </TabsList>
         <TabsContent value="profile">
@@ -189,17 +196,19 @@ function ProfilePageContent() {
             </CardContent>
           </Card>
         </TabsContent>
-        <TabsContent value="orders">
-          <Card>
-            <CardHeader>
-              <CardTitle>My Orders</CardTitle>
-              <CardDescription>Here is a list of your past orders.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <OrderHistory />
-            </CardContent>
-          </Card>
-        </TabsContent>
+        {!isAdmin && (
+            <TabsContent value="orders">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>My Orders</CardTitle>
+                        <CardDescription>Here is a list of your past orders.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <OrderHistory />
+                    </CardContent>
+                </Card>
+            </TabsContent>
+        )}
         <TabsContent value="wishlist">
            <Card>
             <CardHeader>
