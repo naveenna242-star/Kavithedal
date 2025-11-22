@@ -17,7 +17,7 @@ const WhatsAppIcon = () => (
 export function WhatsAppButton() {
   return (
     <Link 
-      href="https://wa.me/1234567890" 
+      href="https://wa.link/b1h6zs" 
       target="_blank" 
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-3 rounded-full shadow-lg hover:bg-[#128C7E] transition-colors duration-300 ease-in-out transform hover:scale-110"
