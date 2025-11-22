@@ -40,6 +40,7 @@ import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/fireb
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { doc } from 'firebase/firestore';
 import type { User } from '@/lib/types';
+import Image from 'next/image';
 
 const navLinks = [
   { href: '/', label: 'Home', icon: Home },
@@ -58,8 +59,9 @@ const adminNavLinks = [
 export function Header() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
-  const logoUrl = "https://storage.googleapis.com/steyostudio-images/c88b50f7-58f1-432d-88e8-142278456107.png";
-  const logoDescription = "Kavithedal Logo";
+  const logoUrl = "https://storage.googleapis.com/steyostudio-images/2a758703-a19c-4545-93f4-0c58611833c8.png";
+  const logoDescription = "Kavithedal Puthakalayam Logo";
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -146,7 +148,7 @@ export function Header() {
     <header className={headerClasses}>
       <div className="container flex h-20 items-center justify-between">
         {/* Left Section: Logo and Mobile Menu */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 flex-1 md:flex-none">
           {isClient && (
             <Sheet>
               <SheetTrigger asChild>
@@ -160,9 +162,8 @@ export function Header() {
                     <SheetTitle className="sr-only">Navigation</SheetTitle>
                 </SheetHeader>
                 <div className="relative h-full overflow-y-auto">
-                    <Link href="/" className="mb-6 flex items-center space-x-2">
-                    <BookOpen className="h-6 w-6 text-primary" />
-                    <span className="font-bold font-headline text-lg">Kavithedal</span>
+                    <Link href="/" className="mb-6 flex items-center">
+                      <Image src={logoUrl} alt={logoDescription} width={150} height={40} className="object-contain" />
                     </Link>
                     <div className="flex flex-col space-y-3">
                     {navLinks.map((link) => (
@@ -242,7 +243,7 @@ export function Header() {
 
 
         {/* Right Section: Action Icons */}
-        <div className={cn("flex items-center justify-end gap-2", navTextClasses)}>
+        <div className={cn("flex items-center justify-end gap-2 flex-1 md:flex-none", navTextClasses)}>
           <Popover open={isSearchOpen} onOpenChange={setIsSearchOpen}>
             <PopoverTrigger asChild>
                <Button variant="ghost" size="icon" className={cn("hover:bg-primary/10", navTextClasses)}>
