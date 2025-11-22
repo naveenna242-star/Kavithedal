@@ -117,7 +117,9 @@ export default function BookDetailPage() {
             <span className="text-sm text-muted-foreground">({reviews.length} reviews)</span>
           </div>
 
-          <p className="mt-6 text-3xl font-bold text-primary">₹{book.discountedPrice.toFixed(2)}</p>
+          {typeof book.discountedPrice === 'number' && (
+            <p className="mt-6 text-3xl font-bold text-primary">₹{book.discountedPrice.toFixed(2)}</p>
+          )}
 
           <Separator className="my-8" />
 
