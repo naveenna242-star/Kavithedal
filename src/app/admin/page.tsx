@@ -46,21 +46,39 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const formSchema = z.object({
-  title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
-  author: z.string().min(2, { message: 'Author must be at least 2 characters.' }),
+  title: z.string().min(2, { message: 'Book Name must be at least 2 characters.' }),
+  author: z.string().min(2, { message: 'Author Name must be at least 2 characters.' }),
+  pages: z.coerce.number().positive({ message: 'Number of pages must be positive.' }),
+  mrp: z.coerce.number().positive({ message: 'MRP must be a positive number.' }),
+  discountedPrice: z.coerce.number().positive({ message: 'Discounted Price must be a positive number.' }),
+  isbn: z.string().min(10, { message: 'ISBN must be at least 10 characters.' }),
   categoryIds: z.array(z.string()).refine((value) => value.some((item) => item), {
     message: "You have to select at least one item.",
   }),
-  price: z.coerce.number().positive({ message: 'Price must be a positive number.' }),
   description: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
-  imageUrl: z.any().refine((file) => file instanceof File, "Image is required."),
+  imageUrl: z.any().refine((file) => file instanceof File, "Front cover image is required."),
+  imageUrlBack: z.any().refine((file) => file instanceof File, "Back cover image is required."),
+  samplePdfUrl: z.any().refine((file) => file instanceof File && file.type === 'application/pdf', "A sample PDF is required."),
+  ebookPdfUrl: z.any().refine((file) => file instanceof File && file.type === 'application/pdf', "An e-book PDF is required."),
 });
+
+// Helper to upload a file and get its Data URL
+const getFileDataURL = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target?.result as string);
+        reader.onerror = (error) => reject(error);
+        reader.readAsDataURL(file);
+    });
+};
+
 
 export default function AdminPage() {
   const { toast } = useToast();
   const router = useRouter();
   const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
@@ -93,10 +111,16 @@ export default function AdminPage() {
     defaultValues: {
       title: '',
       author: '',
+      pages: 0,
+      mrp: 0,
+      discountedPrice: 0,
+      isbn: '',
       categoryIds: [],
-      price: 0,
       description: '',
       imageUrl: undefined,
+      imageUrlBack: undefined,
+      samplePdfUrl: undefined,
+      ebookPdfUrl: undefined,
     },
   });
   
@@ -119,47 +143,41 @@ export default function AdminPage() {
     }
   };
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
     if (!firestore) return;
-
-    const file = values.imageUrl;
-    const reader = new FileReader();
+    setIsSubmitting(true);
     
-    reader.onload = async (e) => {
-        const imageUrl = e.target?.result as string;
+    try {
+        const imageUrl = await getFileDataURL(values.imageUrl);
+        const imageUrlBack = await getFileDataURL(values.imageUrlBack);
+        const samplePdfUrl = await getFileDataURL(values.samplePdfUrl);
+        const ebookPdfUrl = await getFileDataURL(values.ebookPdfUrl);
 
-        try {
-            const booksCollection = collection(firestore, 'books');
-            const docRef = await addDoc(booksCollection, {
-                ...values,
-                imageUrl,
-            });
-            // Also update the document with its own ID for easier reference
-            await setDoc(docRef, { id: docRef.id }, { merge: true });
+        const booksCollection = collection(firestore, 'books');
+        const docRef = await addDoc(booksCollection, {
+            ...values,
+            imageUrl,
+            imageUrlBack,
+            samplePdfUrl,
+            ebookPdfUrl,
+        });
+        
+        await setDoc(docRef, { id: docRef.id }, { merge: true });
 
-            toast({
-                title: 'Book Added!',
-                description: `"${values.title}" has been successfully added.`,
-            });
-            form.reset();
-        } catch (error: any) {
-            toast({
-                variant: 'destructive',
-                title: 'Error adding book',
-                description: error.message || 'There was an error adding the book.',
-            });
-        }
-    };
-
-    reader.onerror = (error) => {
+        toast({
+            title: 'Book Added!',
+            description: `"${values.title}" has been successfully added.`,
+        });
+        form.reset();
+    } catch (error: any) {
         toast({
             variant: 'destructive',
-            title: 'Error reading file',
-            description: 'Could not read the selected image file.',
+            title: 'Error adding book',
+            description: error.message || 'There was an error adding the book.',
         });
-    };
-
-    reader.readAsDataURL(file);
+    } finally {
+        setIsSubmitting(false);
+    }
 };
   
   if (isUserLoading || isUserDataLoading || !userData) {
@@ -191,7 +209,7 @@ export default function AdminPage() {
                     name="title"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Title</FormLabel>
+                        <FormLabel>Book Name</FormLabel>
                         <FormControl>
                           <Input placeholder="The Great Gatsby" {...field} />
                         </FormControl>
@@ -204,9 +222,63 @@ export default function AdminPage() {
                     name="author"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Author</FormLabel>
+                        <FormLabel>Author Name</FormLabel>
                         <FormControl>
                           <Input placeholder="F. Scott Fitzgerald" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="pages"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Num. of Book Pages</FormLabel>
+                        <FormControl>
+                          <Input type="number" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                   <div className="grid grid-cols-2 gap-4">
+                     <FormField
+                        control={form.control}
+                        name="mrp"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>MRP Price</FormLabel>
+                            <FormControl>
+                              <Input type="number" step="0.01" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="discountedPrice"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Discounted Price</FormLabel>
+                            <FormControl>
+                              <Input type="number" step="0.01" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                   </div>
+                   <FormField
+                    control={form.control}
+                    name="isbn"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>ISBN</FormLabel>
+                        <FormControl>
+                          <Input placeholder="978-3-16-148410-0" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -276,19 +348,6 @@ export default function AdminPage() {
                   />
                   <FormField
                     control={form.control}
-                    name="price"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Price</FormLabel>
-                        <FormControl>
-                          <Input type="number" step="0.01" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
                     name="description"
                     render={({ field }) => (
                       <FormItem>
@@ -305,7 +364,7 @@ export default function AdminPage() {
                       name="imageUrl"
                       render={({ field: { onChange, value, ...rest } }) => (
                           <FormItem>
-                          <FormLabel>Book Cover Image</FormLabel>
+                          <FormLabel>Book Cover Image (Front)</FormLabel>
                           <FormControl>
                               <Input
                               type="file"
@@ -321,8 +380,76 @@ export default function AdminPage() {
                           <FormMessage />
                           </FormItem>
                       )}
-                      />
-                  <Button type="submit" className="w-full">Add Book</Button>
+                    />
+                    <FormField
+                      control={form.control}
+                      name="imageUrlBack"
+                      render={({ field: { onChange, value, ...rest } }) => (
+                          <FormItem>
+                          <FormLabel>Book Cover Image (Back)</FormLabel>
+                          <FormControl>
+                              <Input
+                              type="file"
+                              accept="image/*"
+                              onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (file) {
+                                  onChange(file);
+                                  }
+                              }}
+                              />
+                          </FormControl>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name="samplePdfUrl"
+                      render={({ field: { onChange, value, ...rest } }) => (
+                          <FormItem>
+                          <FormLabel>Sample PDF</FormLabel>
+                          <FormControl>
+                              <Input
+                              type="file"
+                              accept="application/pdf"
+                              onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (file) {
+                                  onChange(file);
+                                  }
+                              }}
+                              />
+                          </FormControl>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name="ebookPdfUrl"
+                      render={({ field: { onChange, value, ...rest } }) => (
+                          <FormItem>
+                          <FormLabel>E-book PDF</FormLabel>
+                          <FormControl>
+                              <Input
+                              type="file"
+                              accept="application/pdf"
+                              onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (file) {
+                                  onChange(file);
+                                  }
+                              }}
+                              />
+                          </FormControl>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                    />
+                  <Button type="submit" className="w-full" disabled={isSubmitting}>
+                    {isSubmitting ? 'Adding Book...' : 'Add Book'}
+                  </Button>
                 </form>
               </Form>
             </CardContent>
@@ -363,7 +490,7 @@ export default function AdminPage() {
                                     </TableCell>
                                     <TableCell className="font-medium">{book.title}</TableCell>
                                     <TableCell>{book.author}</TableCell>
-                                    <TableCell className="hidden md:table-cell">₹{book.price.toFixed(2)}</TableCell>
+                                    <TableCell className="hidden md:table-cell">₹{book.discountedPrice.toFixed(2)}</TableCell>
                                     <TableCell>
                                          <div className="flex gap-2 justify-end">
                                             <Button asChild variant="outline" size="icon">

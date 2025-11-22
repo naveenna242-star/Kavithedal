@@ -19,9 +19,13 @@
           "type": "string",
           "description": "The author of the book."
         },
-        "price": {
+        "mrp": {
           "type": "number",
-          "description": "The price of the book."
+          "description": "The Maximum Retail Price (MRP) of the book."
+        },
+        "discountedPrice": {
+          "type": "number",
+          "description": "The discounted price of the book."
         },
         "description": {
           "type": "string",
@@ -36,17 +40,43 @@
         },
         "imageUrl": {
           "type": "string",
-          "description": "URL of the book's image."
+          "description": "URL of the book's front cover image."
+        },
+        "imageUrlBack": {
+          "type": "string",
+          "description": "URL of the book's back cover image."
+        },
+        "pages": {
+          "type": "number",
+          "description": "The number of pages in the book."
+        },
+        "isbn": {
+          "type": "string",
+          "description": "The ISBN of the book."
+        },
+        "samplePdfUrl": {
+          "type": "string",
+          "description": "URL to a sample PDF of the book."
+        },
+        "ebookPdfUrl": {
+          "type": "string",
+          "description": "URL to the full e-book PDF."
         }
       },
       "required": [
         "id",
         "title",
         "author",
-        "price",
+        "mrp",
+        "discountedPrice",
         "description",
         "categoryIds",
-        "imageUrl"
+        "imageUrl",
+        "imageUrlBack",
+        "pages",
+        "isbn",
+        "samplePdfUrl",
+        "ebookPdfUrl"
       ]
     },
     "Category": {

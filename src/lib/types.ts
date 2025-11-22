@@ -4,10 +4,16 @@ export type Book = {
   id: string;
   title: string;
   author: string;
-  price: number;
+  mrp: number; // MRP Price
+  discountedPrice: number;
   description: string;
   categoryIds: string[];
-  imageUrl: string;
+  imageUrl: string; // Front Cover
+  imageUrlBack: string;
+  pages: number;
+  isbn: string;
+  samplePdfUrl: string;
+  ebookPdfUrl: string;
   themeColor?: string; // HSL color value
 };
 

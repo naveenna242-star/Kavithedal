@@ -73,7 +73,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
-  const cartTotal = cartItems.reduce((total, item) => total + item.book.price * item.quantity, 0);
+  const cartTotal = cartItems.reduce((total, item) => total + item.book.discountedPrice * item.quantity, 0);
 
   return (
     <CartContext.Provider

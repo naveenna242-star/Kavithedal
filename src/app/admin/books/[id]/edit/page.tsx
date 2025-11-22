@@ -32,15 +32,32 @@ import { sampleCategories } from '@/lib/sample-data';
 import { LoadingSpinner } from '@/components/loading-spinner';
 
 const formSchema = z.object({
-  title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
-  author: z.string().min(2, { message: 'Author must be at least 2 characters.' }),
+  title: z.string().min(2, { message: 'Book Name must be at least 2 characters.' }),
+  author: z.string().min(2, { message: 'Author Name must be at least 2 characters.' }),
+  pages: z.coerce.number().positive({ message: 'Number of pages must be positive.' }),
+  mrp: z.coerce.number().positive({ message: 'MRP must be a positive number.' }),
+  discountedPrice: z.coerce.number().positive({ message: 'Discounted Price must be a positive number.' }),
+  isbn: z.string().min(10, { message: 'ISBN must be at least 10 characters.' }),
   categoryIds: z.array(z.string()).refine((value) => value.some((item) => item), {
     message: "You have to select at least one item.",
   }),
-  price: z.coerce.number().positive({ message: 'Price must be a positive number.' }),
   description: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
   imageUrl: z.any(),
+  imageUrlBack: z.any(),
+  samplePdfUrl: z.any(),
+  ebookPdfUrl: z.any(),
 });
+
+
+// Helper to upload a file and get its Data URL
+const getFileDataURL = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target?.result as string);
+        reader.onerror = (error) => reject(error);
+        reader.readAsDataURL(file);
+    });
+};
 
 
 export default function EditBookPage() {
@@ -70,10 +87,16 @@ export default function EditBookPage() {
     defaultValues: {
       title: '',
       author: '',
+      pages: 0,
+      mrp: 0,
+      discountedPrice: 0,
+      isbn: '',
       categoryIds: [],
-      price: 0,
       description: '',
       imageUrl: undefined,
+      imageUrlBack: undefined,
+      samplePdfUrl: undefined,
+      ebookPdfUrl: undefined,
     },
   });
   
@@ -82,10 +105,16 @@ export default function EditBookPage() {
       form.reset({
         title: bookData.title,
         author: bookData.author,
+        pages: bookData.pages,
+        mrp: bookData.mrp,
+        discountedPrice: bookData.discountedPrice,
+        isbn: bookData.isbn,
         categoryIds: bookData.categoryIds,
-        price: bookData.price,
         description: bookData.description,
-        imageUrl: bookData.imageUrl, // This will be a URL string
+        imageUrl: bookData.imageUrl,
+        imageUrlBack: bookData.imageUrlBack,
+        samplePdfUrl: bookData.samplePdfUrl,
+        ebookPdfUrl: bookData.ebookPdfUrl,
       });
     }
   }, [bookData, form]);
@@ -103,22 +132,22 @@ export default function EditBookPage() {
     const bookRef = doc(firestore, 'books', id as string);
   
     try {
-      let finalImageUrl = bookData?.imageUrl; // Keep the old URL by default
+      const updatedBookData: Partial<Book> = { ...values };
   
-      // Check if a new file was uploaded
       if (values.imageUrl instanceof File) {
-        finalImageUrl = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = (e) => resolve(e.target?.result as string);
-          reader.onerror = (error) => reject(error);
-          reader.readAsDataURL(values.imageUrl);
-        });
+        updatedBookData.imageUrl = await getFileDataURL(values.imageUrl);
+      }
+      if (values.imageUrlBack instanceof File) {
+        updatedBookData.imageUrlBack = await getFileDataURL(values.imageUrlBack);
+      }
+      if (values.samplePdfUrl instanceof File) {
+        updatedBookData.samplePdfUrl = await getFileDataURL(values.samplePdfUrl);
+      }
+       if (values.ebookPdfUrl instanceof File) {
+        updatedBookData.ebookPdfUrl = await getFileDataURL(values.ebookPdfUrl);
       }
   
-      await setDoc(bookRef, {
-        ...values,
-        imageUrl: finalImageUrl,
-      }, { merge: true });
+      await setDoc(bookRef, updatedBookData, { merge: true });
   
       toast({
         title: 'Book Updated!',
@@ -164,7 +193,7 @@ export default function EditBookPage() {
                   name="title"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Title</FormLabel>
+                      <FormLabel>Book Name</FormLabel>
                       <FormControl>
                         <Input placeholder="The Great Gatsby" {...field} />
                       </FormControl>
@@ -177,7 +206,7 @@ export default function EditBookPage() {
                   name="author"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Author</FormLabel>
+                      <FormLabel>Author Name</FormLabel>
                       <FormControl>
                         <Input placeholder="F. Scott Fitzgerald" {...field} />
                       </FormControl>
@@ -185,6 +214,60 @@ export default function EditBookPage() {
                     </FormItem>
                   )}
                 />
+                 <FormField
+                    control={form.control}
+                    name="pages"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Num. of Book Pages</FormLabel>
+                        <FormControl>
+                          <Input type="number" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                   <div className="grid grid-cols-2 gap-4">
+                     <FormField
+                        control={form.control}
+                        name="mrp"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>MRP Price</FormLabel>
+                            <FormControl>
+                              <Input type="number" step="0.01" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="discountedPrice"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Discounted Price</FormLabel>
+                            <FormControl>
+                              <Input type="number" step="0.01" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                   </div>
+                    <FormField
+                    control={form.control}
+                    name="isbn"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>ISBN</FormLabel>
+                        <FormControl>
+                          <Input placeholder="978-3-16-148410-0" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 <FormField
                   control={form.control}
                   name="categoryIds"
@@ -249,19 +332,6 @@ export default function EditBookPage() {
                 />
                 <FormField
                   control={form.control}
-                  name="price"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Price</FormLabel>
-                      <FormControl>
-                        <Input type="number" step="0.01" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
                   name="description"
                   render={({ field }) => (
                     <FormItem>
@@ -278,7 +348,7 @@ export default function EditBookPage() {
                     name="imageUrl"
                     render={({ field: { onChange, value, ...rest } }) => (
                         <FormItem>
-                        <FormLabel>Book Cover Image</FormLabel>
+                        <FormLabel>Book Cover Image (Front)</FormLabel>
                         <FormDescription>Leave blank to keep the current image.</FormDescription>
                         <FormControl>
                             <Input
@@ -296,6 +366,75 @@ export default function EditBookPage() {
                         </FormItem>
                     )}
                     />
+                 <FormField
+                    control={form.control}
+                    name="imageUrlBack"
+                    render={({ field: { onChange, value, ...rest } }) => (
+                        <FormItem>
+                        <FormLabel>Book Cover Image (Back)</FormLabel>
+                        <FormDescription>Leave blank to keep the current image.</FormDescription>
+                        <FormControl>
+                            <Input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                onChange(file);
+                                }
+                            }}
+                            />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                <FormField
+                    control={form.control}
+                    name="samplePdfUrl"
+                    render={({ field: { onChange, value, ...rest } }) => (
+                        <FormItem>
+                        <FormLabel>Sample PDF</FormLabel>
+                        <FormDescription>Leave blank to keep the current PDF.</FormDescription>
+                        <FormControl>
+                            <Input
+                            type="file"
+                            accept="application/pdf"
+                            onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                onChange(file);
+                                }
+                            }}
+                            />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                <FormField
+                    control={form.control}
+                    name="ebookPdfUrl"
+                    render={({ field: { onChange, value, ...rest } }) => (
+                        <FormItem>
+                        <FormLabel>E-book PDF</FormLabel>
+                        <FormDescription>Leave blank to keep the current PDF.</FormDescription>
+                        <FormControl>
+                            <Input
+                            type="file"
+                            accept="application/pdf"
+                            onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                onChange(file);
+                                }
+                            }}
+                            />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                 />
                 <Button type="submit" className="w-full" disabled={isSubmitting}>
                     {isSubmitting ? 'Saving...' : 'Save Changes'}
                 </Button>
