@@ -54,7 +54,9 @@ export function BookCard({ book }: BookCardProps) {
         <CardContent className="p-4 flex-grow flex flex-col text-center">
           <p className="text-sm text-muted-foreground mt-1">{book.author}</p>
           <h3 className="font-headline text-base md:text-lg leading-tight font-semibold flex-grow my-2">{book.title}</h3>
-          <p className="text-lg font-bold text-primary">₹{book.discountedPrice.toFixed(2)}</p>
+          <p className="text-lg font-bold text-primary">
+            {typeof book.discountedPrice === 'number' ? `₹${book.discountedPrice.toFixed(2)}` : 'N/A'}
+          </p>
         </CardContent>
         <CardFooter className="p-2 border-t mt-auto">
           <Button variant="ghost" className="w-full" onClick={handleAddToCart}>
