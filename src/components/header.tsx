@@ -39,6 +39,8 @@ import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/fireb
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { doc } from 'firebase/firestore';
 import type { User } from '@/lib/types';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 
 const navLinks = [
@@ -57,6 +59,7 @@ const adminNavLinks = [
 export function Header() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
+  const logo = PlaceHolderImages.find(p => p.id === 'kavithedal-logo');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -73,11 +76,13 @@ export function Header() {
     isHomePage
       ? isScrolled
         ? "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b"
-        : "bg-background"
+        : "bg-background/90"
       : "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b"
   );
   
-  const navTextClasses = "text-foreground";
+  const navTextClasses = cn(
+    'text-black'
+  );
 
   const router = useRouter();
   const { cartCount } = useCart();
@@ -219,11 +224,8 @@ export function Header() {
               </SheetContent>
             </Sheet>
           )}
-          <Link href="/" className={cn("flex items-center space-x-2", navTextClasses)}>
-            <BookOpen className="h-8 w-8 text-primary" />
-            <span className="font-bold font-headline text-2xl hidden sm:inline-block">
-              Kavithedal
-            </span>
+          <Link href="/" className={cn("flex items-center", navTextClasses)}>
+            {logo && <Image src={logo.imageUrl} alt={logo.description} width={150} height={50} className="object-contain" />}
           </Link>
         </div>
 

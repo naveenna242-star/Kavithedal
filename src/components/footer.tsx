@@ -1,7 +1,10 @@
 import Link from 'next/link';
-import { BookOpen, Twitter, Facebook, Instagram, Phone, Mail, MapPin } from 'lucide-react';
+import { Twitter, Facebook, Instagram, Phone, Mail, MapPin } from 'lucide-react';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export function Footer() {
+  const logo = PlaceHolderImages.find(p => p.id === 'kavithedal-logo');
   return (
     <footer className="bg-secondary text-secondary-foreground">
       <div className="container mx-auto px-4 py-12 md:py-16">
@@ -9,8 +12,7 @@ export function Footer() {
           {/* Column 1: About */}
           <div className="space-y-4">
             <div className="flex items-center">
-              <BookOpen className="h-8 w-8 text-primary mr-3" />
-              <span className="font-bold font-headline text-xl">Kavithedal</span>
+               {logo && <Image src={logo.imageUrl} alt={logo.description} width={150} height={50} className="object-contain" />}
             </div>
             <p className="text-sm text-muted-foreground">
               Your curated corner for the world's most captivating books and literary adventures.
