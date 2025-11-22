@@ -56,11 +56,31 @@ const adminNavLinks = [
 
 export function Header() {
   const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  // Return null for the homepage, as it has a custom header
-  if (pathname === '/') {
-    return null;
-  }
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const isHomePage = pathname === '/';
+  
+  const headerClasses = cn(
+    "sticky top-0 z-50 w-full transition-colors duration-300",
+    isHomePage
+      ? isScrolled
+        ? "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b"
+        : "bg-transparent"
+      : "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b"
+  );
+  
+  const navTextClasses = cn(
+    "transition-colors duration-300",
+    isHomePage && !isScrolled ? "text-white" : "text-foreground"
+  );
 
   const router = useRouter();
   const { cartCount } = useCart();
@@ -110,7 +130,9 @@ export function Header() {
       href={href}
       className={cn(
         'relative text-lg font-medium transition-colors hover:text-primary',
-        pathname === href ? 'text-primary' : 'text-foreground/80'
+        pathname === href ? 'text-primary' : `${navTextClasses}/80`,
+        isHomePage && !isScrolled && pathname === href && 'text-primary',
+        isHomePage && !isScrolled && 'hover:text-primary'
       )}
     >
       {children}
@@ -121,13 +143,13 @@ export function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className={headerClasses}>
       <div className="container flex h-20 items-center justify-between">
         <div className="flex items-center gap-4 shrink-0">
           {isClient && (
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
+                <Button variant="ghost" size="icon" className={cn("md:hidden", navTextClasses)}>
                   <Menu />
                   <span className="sr-only">Toggle Menu</span>
                 </Button>
@@ -202,7 +224,7 @@ export function Header() {
               </SheetContent>
             </Sheet>
           )}
-          <Link href="/" className="flex items-center space-x-2">
+          <Link href="/" className={cn("flex items-center space-x-2", navTextClasses)}>
             <BookOpen className="h-8 w-8 text-primary" />
             <span className="font-bold font-headline text-2xl hidden sm:inline-block">
               Kavithedal
@@ -218,10 +240,10 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center justify-end gap-2 shrink-0">
+        <div className={cn("flex items-center justify-end gap-2 shrink-0", navTextClasses)}>
           <Popover open={isSearchOpen} onOpenChange={setIsSearchOpen}>
             <PopoverTrigger asChild>
-               <Button variant="ghost" size="icon">
+               <Button variant="ghost" size="icon" className={cn("hover:bg-primary/10", navTextClasses)}>
                   <Search className="h-5 w-5" />
                   <span className="sr-only">Search</span>
                 </Button>
@@ -243,7 +265,7 @@ export function Header() {
             </PopoverContent>
           </Popover>
 
-          <Button asChild variant="ghost" size="icon" className="relative">
+          <Button asChild variant="ghost" size="icon" className={cn("relative hover:bg-primary/10", navTextClasses)}>
             <Link href="/wishlist">
               <Heart className="h-5 w-5" />
               {isClient && wishlistCount > 0 && (
@@ -255,7 +277,7 @@ export function Header() {
           
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="ghost" size="icon" className="relative">
+              <Button variant="ghost" size="icon" className={cn("relative hover:bg-primary/10", navTextClasses)}>
                 <Bell className="h-5 w-5" />
                 {isClient && unreadCount > 0 && (
                   <Badge variant="destructive" className="absolute -top-2 -right-2 h-5 w-5 justify-center rounded-full p-0 text-xs">{unreadCount}</Badge>
@@ -298,7 +320,7 @@ export function Header() {
           </Popover>
 
 
-          <Button asChild variant="ghost" size="icon" className="relative">
+          <Button asChild variant="ghost" size="icon" className={cn("relative hover:bg-primary/10", navTextClasses)}>
             <Link href="/cart">
               <ShoppingCart className="h-5 w-5" />
               {isClient && cartCount > 0 && (
@@ -353,7 +375,7 @@ export function Header() {
                   </PopoverContent>
                 </Popover>
               ) : (
-                <Button asChild variant="ghost" size="icon">
+                <Button asChild variant="ghost" size="icon" className={cn("hover:bg-primary/10", navTextClasses)}>
                   <Link href="/login">
                     <UserIcon className="h-5 w-5" />
                     <span className="sr-only">User Profile</span>

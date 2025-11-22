@@ -2,15 +2,17 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import Autoplay from "embla-carousel-autoplay"
 import { Button } from '@/components/ui/button';
 import { BookCard } from '@/components/book-card';
 import { BookLoader } from '@/components/book-loader';
-import type { Book, Category } from '@/lib/types';
+import type { Book, Category, SlideshowImage } from '@/lib/types';
 import { CategoryCard } from '@/components/category-card';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
-import { sampleCategories } from '@/lib/sample-data';
-import { HomeHeader } from '@/components/home-header';
+import { sampleCategories, sampleSlideshowImages } from '@/lib/sample-data';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Home() {
   const firestore = useFirestore();
@@ -21,38 +23,63 @@ export default function Home() {
   const categoriesQuery = useMemoFirebase(() => query(collection(firestore, 'categories'), limit(5)), [firestore]);
   const { data: dbCategories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
+  const slideshowQuery = useMemoFirebase(() => collection(firestore, 'slideshowImages'), [firestore]);
+  const { data: dbSlideshowImages, isLoading: isLoadingSlideshow } = useCollection<SlideshowImage>(slideshowQuery);
+
+  const slideshowImages = dbSlideshowImages && dbSlideshowImages.length > 0 ? dbSlideshowImages : sampleSlideshowImages;
   const featuredCategories = dbCategories && dbCategories.length > 0 ? dbCategories : sampleCategories.slice(0, 5);
   const featuredBooks = books?.slice(0, 10) || [];
 
   return (
     <div className="flex flex-col">
-      <section className="relative w-full bg-[#F9F5F0] overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full bg-no-repeat bg-contain" style={{ backgroundImage: "url('https://storage.googleapis.com/steyostudio-images/booksy_bg_shape.svg')" }}></div>
-        <div className="container mx-auto px-4">
-          <HomeHeader />
-          <div className="relative grid md:grid-cols-2 items-center gap-8 py-12 md:py-24">
-            <div className="flex justify-center">
-               <Image
-                  src="https://storage.googleapis.com/steyostudio-images/booksy_hero_illustration.svg"
-                  alt="Book store illustration"
-                  width={500}
-                  height={400}
-                  className="object-contain"
-                />
-            </div>
-            <div className="text-center md:text-left">
-              <h1 className="font-headline text-4xl md:text-6xl font-bold text-[#4B3F72]">
-                Book Store
-              </h1>
-              <p className="mt-4 max-w-xl text-lg text-muted-foreground">
-                Risus feugiat in ante metus dictum. Aliquet lectus proin nibh nisl. Quis risus sed vulputate odio maecenas.
-              </p>
-              <Button asChild variant="ghost" className="mt-8 bg-white shadow-sm hover:bg-gray-100 text-lg px-8 py-6 rounded-lg text-[#4B3F72]">
-                <Link href="/books">Read</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
+      <section className="relative h-[60vh] md:h-[80vh] w-full text-white">
+        {isLoadingSlideshow ? (
+          <Skeleton className="w-full h-full" />
+        ) : (
+          <Carousel
+            className="w-full h-full embla"
+            plugins={[
+              Autoplay({
+                delay: 5000,
+              }),
+            ]}
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+          >
+            <CarouselContent className="h-full">
+              {slideshowImages.map((slide) => (
+                <CarouselItem key={slide.id} className="h-full">
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={slide.imageUrl}
+                      alt={slide.altText}
+                      fill
+                      className="object-cover"
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
+                       <div className="text-center px-4">
+                          <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight">
+                            Find Your Next Story
+                          </h1>
+                          <p className="mt-4 max-w-xl text-lg text-white/80">
+                            Discover worlds of wonder, page by page. Your next great read awaits.
+                          </p>
+                          <Button asChild size="lg" className="mt-8">
+                            <Link href={slide.linkUrl || '/books'}>Explore Now</Link>
+                          </Button>
+                        </div>
+                    </div>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="embla__nav-button embla__nav-button--prev" />
+            <CarouselNext className="embla__nav-button embla__nav-button--next" />
+          </Carousel>
+        )}
       </section>
 
       {/* Categories Section */}
