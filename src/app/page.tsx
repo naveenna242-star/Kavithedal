@@ -52,15 +52,23 @@ export default function Home() {
               <div
                 key={book.id}
                 className="expanding-gallery-panel"
-                style={{ backgroundImage: `url(${book.imageUrl})` }}
                 data-active={index === activeIndex}
                 onMouseEnter={() => setActiveIndex(index)}
               >
-                <div className="expanding-gallery-content">
-                  <h3 className="text-2xl font-headline font-bold">{book.title}</h3>
-                   <Button asChild variant="secondary" className="mt-4">
-                    <Link href={`/books/${book.id}`}>View Details</Link>
-                  </Button>
+                <div className="gallery-book">
+                    <Image
+                      src={book.imageUrl}
+                      alt={book.title}
+                      fill
+                      className="object-cover next-image"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                    <div className="expanding-gallery-content">
+                      <h3 className="text-2xl font-headline font-bold text-white">{book.title}</h3>
+                      <Button asChild variant="secondary" className="mt-4">
+                        <Link href={`/books/${book.id}`}>View Details</Link>
+                      </Button>
+                    </div>
                 </div>
               </div>
             ))}
