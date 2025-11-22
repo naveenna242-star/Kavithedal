@@ -45,18 +45,20 @@ function PinnedAuthorsSection() {
         </h2>
         <div className="flex justify-center gap-8 md:gap-12 flex-wrap">
           {authors.map((author) => (
-            <div key={author.id} className="flex flex-col items-center text-center gap-3 w-32">
-              <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden shadow-lg border-2 border-primary/20 hover:border-primary transition-all duration-300 transform hover:scale-105">
-                <Image
-                  src={author.imageUrl}
-                  alt={author.name}
-                  fill
-                  className="object-cover"
-                  sizes="128px"
-                />
-              </div>
-              <p className="font-medium text-sm md:text-base">{author.name}</p>
-            </div>
+            <Link key={author.id} href={`/books?search=${encodeURIComponent(author.name)}`} className="group">
+                <div className="flex flex-col items-center text-center gap-3 w-32">
+                <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden shadow-lg border-2 border-primary/20 group-hover:border-primary transition-all duration-300 transform group-hover:scale-105">
+                    <Image
+                    src={author.imageUrl}
+                    alt={author.name}
+                    fill
+                    className="object-cover"
+                    sizes="128px"
+                    />
+                </div>
+                <p className="font-medium text-sm md:text-base group-hover:text-primary transition-colors">{author.name}</p>
+                </div>
+            </Link>
           ))}
         </div>
       </div>
