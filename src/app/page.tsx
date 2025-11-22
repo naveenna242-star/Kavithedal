@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -6,23 +5,15 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { BookCard } from '@/components/book-card';
 import { BookLoader } from '@/components/book-loader';
-import type { Book, Category, SlideshowImage } from '@/lib/types';
+import type { Book, Category } from '@/lib/types';
 import { CategoryCard } from '@/components/category-card';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import Autoplay from 'embla-carousel-autoplay';
-import { sampleSlideshowImages, sampleCategories } from '@/lib/sample-data';
-import { useState, useEffect, useCallback } from 'react';
-import { EmblaCarouselType } from 'embla-carousel';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Skeleton } from '@/components/ui/skeleton';
-
+import { sampleCategories } from '@/lib/sample-data';
+import { HomeHeader } from '@/components/home-header';
 
 export default function Home() {
   const firestore = useFirestore();
-  const [emblaApi, setEmblaApi] = useState<EmblaCarouselType | null>(null);
-  const [selectedIndex, setSelectedIndex] = useState(0);
 
   const booksQuery = useMemoFirebase(() => query(collection(firestore, 'books'), limit(10)), [firestore]);
   const { data: books, isLoading: isLoadingBooks } = useCollection<Book>(booksQuery);
@@ -30,94 +21,36 @@ export default function Home() {
   const categoriesQuery = useMemoFirebase(() => query(collection(firestore, 'categories'), limit(5)), [firestore]);
   const { data: dbCategories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
-  const slideshowQuery = useMemoFirebase(() => collection(firestore, 'slideshowImages'), [firestore]);
-  const { data: dbSlideshowImages, isLoading: isLoadingSlideshow } = useCollection<SlideshowImage>(slideshowQuery);
-  
-  const slideshowImages = dbSlideshowImages && dbSlideshowImages.length > 0 ? dbSlideshowImages : sampleSlideshowImages;
   const featuredCategories = dbCategories && dbCategories.length > 0 ? dbCategories : sampleCategories.slice(0, 5);
   const featuredBooks = books?.slice(0, 10) || [];
 
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return;
-    setSelectedIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    onSelect();
-    emblaApi.on('select', onSelect);
-    emblaApi.on('reInit', onSelect);
-  }, [emblaApi, onSelect]);
-
-  const scrollPrev = useCallback(() => emblaApi && emblaApi.scrollPrev(), [emblaApi]);
-  const scrollNext = useCallback(() => emblaApi && emblaApi.scrollNext(), [emblaApi]);
-  const scrollTo = useCallback((index: number) => emblaApi && emblaApi.scrollTo(index), [emblaApi]);
-
-
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative w-full h-[60vh] md:h-[80vh] bg-muted">
-        {isLoadingSlideshow ? (
-          <Skeleton className="w-full h-full" />
-        ) : (
-          <Carousel
-            setApi={setEmblaApi}
-            className="w-full h-full"
-            plugins={[
-              Autoplay({
-                delay: 5000,
-                stopOnInteraction: true,
-              }),
-            ]}
-            opts={{
-              loop: true,
-            }}
-          >
-            <CarouselContent className="w-full h-full">
-              {slideshowImages.map((slide, index) => (
-                <CarouselItem key={slide.id} className="w-full h-full">
-                  <div className="relative w-full h-full">
-                    <Image
-                      src={slide.imageUrl}
-                      alt={slide.altText}
-                      fill
-                      className="object-cover"
-                      priority={index === 0}
-                    />
-                    <div className="absolute inset-0 bg-black/50" />
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-             <button onClick={scrollPrev} className="embla__nav-button embla__nav-button--prev">
-              <ChevronLeft className="h-6 w-6" />
-            </button>
-            <button onClick={scrollNext} className="embla__nav-button embla__nav-button--next">
-              <ChevronRight className="h-6 w-6" />
-            </button>
-          </Carousel>
-        )}
-
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center p-4">
-          <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-white drop-shadow-lg">
-            Find Your Next Great Read
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-white/90 drop-shadow-md">
-            Explore a world of stories, from timeless classics to modern masterpieces.
-          </p>
-          <Button asChild className="mt-8" size="lg">
-            <Link href="/books">Shop Now</Link>
-          </Button>
-          
-           <div className="embla__dots">
-            {slideshowImages.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => scrollTo(index)}
-                className={`embla__dot ${index === selectedIndex ? 'embla__dot--selected' : ''}`}
-              />
-            ))}
+      <section className="relative w-full bg-[#F9F5F0] overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full bg-no-repeat bg-contain" style={{ backgroundImage: "url('https://storage.googleapis.com/steyostudio-images/booksy_bg_shape.svg')" }}></div>
+        <div className="container mx-auto px-4">
+          <HomeHeader />
+          <div className="relative grid md:grid-cols-2 items-center gap-8 py-12 md:py-24">
+            <div className="flex justify-center">
+               <Image
+                  src="https://storage.googleapis.com/steyostudio-images/booksy_hero_illustration.svg"
+                  alt="Book store illustration"
+                  width={500}
+                  height={400}
+                  className="object-contain"
+                />
+            </div>
+            <div className="text-center md:text-left">
+              <h1 className="font-headline text-4xl md:text-6xl font-bold text-[#4B3F72]">
+                Book Store
+              </h1>
+              <p className="mt-4 max-w-xl text-lg text-muted-foreground">
+                Risus feugiat in ante metus dictum. Aliquet lectus proin nibh nisl. Quis risus sed vulputate odio maecenas.
+              </p>
+              <Button asChild variant="ghost" className="mt-8 bg-white shadow-sm hover:bg-gray-100 text-lg px-8 py-6 rounded-lg text-[#4B3F72]">
+                <Link href="/books">Read</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -132,7 +65,7 @@ export default function Home() {
             {isLoadingCategories ? (
                [...Array(5)].map((_, i) => (
                 <div key={i} className="flex justify-center items-center h-full">
-                  <Skeleton className="w-full aspect-[2/3] bg-muted rounded-lg" />
+                  <div className="w-full aspect-[2/3] bg-muted rounded-lg" />
                 </div>
               ))
             ) : (

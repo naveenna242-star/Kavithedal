@@ -1,6 +1,7 @@
+'use client';
+
 import type { Metadata } from 'next';
 import './globals.css';
-import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
@@ -8,11 +9,7 @@ import { CartProvider } from '@/context/cart-context';
 import { NotificationProvider } from '@/context/notification-context';
 import { WishlistProvider } from '@/context/wishlist-context';
 import { WhatsAppButton } from '@/components/whatsapp-button';
-
-export const metadata: Metadata = {
-  title: 'Kavithedal',
-  description: 'Your one-stop shop for literary adventures.',
-};
+import { Header } from '@/components/header';
 
 export default function RootLayout({
   children,

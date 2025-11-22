@@ -56,6 +56,12 @@ const adminNavLinks = [
 
 export function Header() {
   const pathname = usePathname();
+
+  // Return null for the homepage, as it has a custom header
+  if (pathname === '/') {
+    return null;
+  }
+
   const router = useRouter();
   const { cartCount } = useCart();
   const { wishlistCount } = useWishlist();

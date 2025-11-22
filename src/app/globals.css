@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 40 20% 98%; /* Light Cream */
+    --background: 257 60% 98%; /* Light Cream from image */
     --foreground: 220 9% 26%; /* Dark Gray */
 
     --card: 0 0% 100%;
