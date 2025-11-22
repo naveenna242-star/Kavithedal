@@ -23,6 +23,7 @@ import { cn } from '@/lib/utils';
 import { CategoryCard } from '@/components/category-card';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
   const [api, setApi] = useState<CarouselApi>();
@@ -37,6 +38,8 @@ export default function Home() {
   const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
   const heroBooks = books?.slice(0, 5) || [];
+  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
+
 
   const handleSlideChange = useCallback((api: CarouselApi) => {
     if (api && heroBooks.length > 0) {
@@ -69,14 +72,26 @@ export default function Home() {
       <section
         className="w-full relative bg-background overflow-hidden"
       >
-        <div className="absolute inset-0 z-0 bg-gradient-rotate" />
-        <div className="relative container mx-auto px-4 z-10">
+        {heroImage && (
+            <Image
+                src={heroImage.imageUrl}
+                alt={heroImage.description}
+                fill
+                className="object-cover z-0"
+                data-ai-hint={heroImage.imageHint}
+                priority
+            />
+        )}
+        <div className="absolute inset-0 z-10 bg-black/40" />
+        <div className="relative container mx-auto px-4 z-20">
           <div className="grid md:grid-cols-2 gap-8 items-center min-h-[60vh] md:min-h-[70vh] py-16 md:py-0">
-            <div className="text-center md:text-left">
-              <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-foreground">
-                Featured Books
+            <div className="text-center md:text-left text-white">
+              <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight">
+                Explore the World.
+                <br />
+                Rediscover Yourself.
               </h1>
-              <p className="mt-4 max-w-lg mx-auto md:mx-0 text-lg text-foreground/80">
+              <p className="mt-4 max-w-lg mx-auto md:mx-0 text-lg text-white/80">
                 Discover worlds of wonder and adventure. Find your next great
                 read from our curated collection of featured books.
               </p>
@@ -181,5 +196,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
