@@ -55,7 +55,7 @@ export function BookCard({ book }: BookCardProps) {
           <h3 className="font-headline text-base md:text-lg leading-tight font-semibold flex-grow">{book.title}</h3>
           <p className="text-sm text-muted-foreground mt-1">{book.author}</p>
           <div className="flex justify-between items-end mt-4">
-             <p className="text-lg font-bold text-primary">${book.price.toFixed(2)}</p>
+             <p className="text-lg font-bold text-primary">₹{book.price.toFixed(2)}</p>
              <Button variant="outline" size="icon" onClick={handleAddToCart} className="magnetic-effect">
                 <ShoppingCart className="h-4 w-4" />
                 <span className="sr-only">Add to Cart</span>

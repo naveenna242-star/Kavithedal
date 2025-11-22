@@ -51,17 +51,17 @@ The email should be in HTML format.
 The subject line should be "Your Kavithedal Order Confirmation ({{orderId}})"
 The body should:
 1. Thank the customer ({{customerName}}) for their order.
-2. Confirm the order total: \${{totalAmount}}.
+2. Confirm the order total: ₹{{totalAmount}}.
 3. List the items purchased with their quantity and price.
 4. Mention the shipping address: {{shippingAddress}}.
 5. End with a friendly closing.
 
 Order ID: {{orderId}}
 Customer: {{customerName}}
-Total: \${{totalAmount}}
+Total: ₹{{totalAmount}}
 Address: {{shippingAddress}}
 Items:
-{{#each items}}- {{quantity}}x {{title}} (\${{price}} each)
+{{#each items}}- {{quantity}}x {{title}} (₹{{price}} each)
 {{/each}}
 `,
 });

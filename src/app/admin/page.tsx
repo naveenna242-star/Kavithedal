@@ -33,7 +33,7 @@ import type { Book, Category, User } from '@/lib/types';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useCollection, useFirestore, useUser, useMemoFirebase, useDoc } from '@/firebase';
-import { collection, addDoc, doc, deleteDoc } from 'firebase/firestore';
+import { collection, addDoc, doc, deleteDoc, setDoc } from 'firebase/firestore';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Check, ChevronsUpDown, Trash2, Edit } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -134,11 +134,9 @@ export default function AdminPage() {
                 ...values,
                 imageUrl,
             });
-            await addDoc(booksCollection, {
-                ...values,
-                id: docRef.id,
-                imageUrl,
-            });
+            // Also update the document with its own ID for easier reference
+            await setDoc(docRef, { id: docRef.id }, { merge: true });
+
             toast({
                 title: 'Book Added!',
                 description: `"${values.title}" has been successfully added.`,
@@ -365,7 +363,7 @@ export default function AdminPage() {
                                     </TableCell>
                                     <TableCell className="font-medium">{book.title}</TableCell>
                                     <TableCell>{book.author}</TableCell>
-                                    <TableCell className="hidden md:table-cell">${book.price.toFixed(2)}</TableCell>
+                                    <TableCell className="hidden md:table-cell">₹{book.price.toFixed(2)}</TableCell>
                                     <TableCell>
                                          <div className="flex gap-2 justify-end">
                                             <Button asChild variant="outline" size="icon">
@@ -411,5 +409,3 @@ export default function AdminPage() {
     </div>
   );
 }
-
-    
