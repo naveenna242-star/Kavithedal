@@ -32,7 +32,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative h-[60vh] md:h-[80vh] w-full text-white">
+      <section className="relative h-[60vh] md:h-[80vh] w-full bg-background">
         {isLoadingSlideshow ? (
           <Skeleton className="w-full h-full" />
         ) : (
@@ -56,15 +56,15 @@ export default function Home() {
                       src={slide.imageUrl}
                       alt={slide.altText}
                       fill
-                      className="object-cover"
+                      className="object-cover opacity-20"
                       priority
                     />
-                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                       <div className="text-center px-4">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                       <div className="text-center px-4 text-foreground">
                           <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight">
                             Find Your Next Story
                           </h1>
-                          <p className="mt-4 max-w-xl text-lg text-white/80">
+                          <p className="mt-4 max-w-xl text-lg text-foreground/80">
                             Discover worlds of wonder, page by page. Your next great read awaits.
                           </p>
                           <Button asChild size="lg" className="mt-8">

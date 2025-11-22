@@ -73,14 +73,11 @@ export function Header() {
     isHomePage
       ? isScrolled
         ? "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b"
-        : "bg-transparent"
+        : "bg-background"
       : "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b"
   );
   
-  const navTextClasses = cn(
-    "transition-colors duration-300",
-    isHomePage && !isScrolled ? "text-white" : "text-foreground"
-  );
+  const navTextClasses = "text-foreground";
 
   const router = useRouter();
   const { cartCount } = useCart();
@@ -131,8 +128,6 @@ export function Header() {
       className={cn(
         'relative text-lg font-medium transition-colors hover:text-primary',
         pathname === href ? 'text-primary' : `${navTextClasses}/80`,
-        isHomePage && !isScrolled && pathname === href && 'text-primary',
-        isHomePage && !isScrolled && 'hover:text-primary'
       )}
     >
       {children}
