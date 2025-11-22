@@ -37,6 +37,7 @@ export {
     ChevronLeft,
     ChevronRight,
     GalleryHorizontal,
+    PenSquare,
 } from 'lucide-react';
 
     

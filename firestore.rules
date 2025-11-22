@@ -205,5 +205,18 @@ service cloud.firestore {
       allow create: if isAdmin();
       allow update, delete: if isAdmin() && isExistingDoc();
     }
+
+    /**
+     * @description Manages authors pinned to the homepage. All users can see them,
+     *              but only admins can manage the list.
+     * @path        /pinnedAuthors/{authorId}
+     * @allow       Any user, signed in or not, can (get) a pinned author document.
+     * @deny        A regular signed-in user cannot (create) a new pinned author.
+     * @principle   Provides public read access while restricting management to admins.
+     */
+    match /pinnedAuthors/{authorId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
   }
 }

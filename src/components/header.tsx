@@ -22,6 +22,7 @@ import {
   LogOut,
   ShoppingBag,
   GalleryHorizontal,
+  PenSquare,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -51,6 +52,7 @@ const navLinks = [
 
 const adminNavLinks = [
     { href: '/admin', label: 'Dashboard', icon: Shield },
+    { href: '/admin/authors', label: 'Authors', icon: PenSquare },
     { href: '/admin/slideshow', label: 'Slideshow', icon: GalleryHorizontal },
     { href: '/admin/users', label: 'Users', icon: Users },
     { href: '/admin/orders', label: 'Orders', icon: ShoppingBag },
@@ -59,8 +61,8 @@ const adminNavLinks = [
 export function Header() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
-  const logoUrl = "https://storage.googleapis.com/steyostudio-images/2a758703-a19c-4545-93f4-0c58611833c8.png";
-  const logoDescription = "Kavithedal Puthakalayam Logo";
+  const logoUrl = "https://storage.googleapis.com/steyostudio-images/c88b50f7-58f1-432d-88e8-142278456107.png";
+  const logoDescription = "Kavithedal Logo";
 
 
   useEffect(() => {
@@ -163,7 +165,7 @@ export function Header() {
                 </SheetHeader>
                 <div className="relative h-full overflow-y-auto">
                     <Link href="/" className="mb-6 flex items-center">
-                      <Image src={logoUrl} alt={logoDescription} width={150} height={40} className="object-contain" />
+                      <img src={logoUrl} alt={logoDescription} className="h-10 w-auto object-contain" />
                     </Link>
                     <div className="flex flex-col space-y-3">
                     {navLinks.map((link) => (
@@ -227,7 +229,6 @@ export function Header() {
             </Sheet>
           )}
           <Link href="/" className={cn("flex items-center h-full py-2", navTextClasses)}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={logoUrl} alt={logoDescription} className="h-10 w-auto object-contain" />
           </Link>
         </div>

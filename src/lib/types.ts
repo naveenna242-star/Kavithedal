@@ -30,6 +30,12 @@ export type SlideshowImage = {
     linkUrl?: string;
 };
 
+export type PinnedAuthor = {
+    id: string;
+    name: string;
+    imageUrl: string;
+};
+
 export type CartItem = {
     id: string; // This will be the book's id
     book: Book;

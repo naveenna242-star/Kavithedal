@@ -293,6 +293,30 @@
         "imageUrl",
         "altText"
       ]
+    },
+     "PinnedAuthor": {
+      "title": "PinnedAuthor",
+      "type": "object",
+      "description": "Represents an author pinned by an admin to the homepage.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PinnedAuthor entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the author."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the author's image."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "imageUrl"
+      ]
     }
   },
   "auth": {
@@ -438,6 +462,22 @@
             {
               "name": "imageId",
               "description": "Unique identifier for the slideshow image."
+            }
+          ]
+        }
+      },
+       {
+        "path": "/pinnedAuthors/{authorId}",
+        "definition": {
+          "entityName": "PinnedAuthor",
+          "schema": {
+            "$ref": "#/backend/entities/PinnedAuthor"
+          },
+          "description": "Stores authors pinned to the homepage. Publicly readable, admin-writable.",
+          "params": [
+            {
+              "name": "authorId",
+              "description": "Unique identifier for the pinned author."
             }
           ]
         }

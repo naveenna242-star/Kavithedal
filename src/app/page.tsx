@@ -6,12 +6,64 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { BookCard } from '@/components/book-card';
 import { BookLoader } from '@/components/book-loader';
-import type { Book, Category, SlideshowImage } from '@/lib/types';
+import type { Book, Category, SlideshowImage, PinnedAuthor } from '@/lib/types';
 import { CategoryCard } from '@/components/category-card';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
 import { sampleCategories } from '@/lib/sample-data';
 import { useState, useEffect } from 'react';
+
+function PinnedAuthorsSection() {
+  const firestore = useFirestore();
+  const authorsQuery = useMemoFirebase(() => query(collection(firestore, 'pinnedAuthors'), limit(12)), [firestore]);
+  const { data: authors, isLoading } = useCollection<PinnedAuthor>(authorsQuery);
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto px-4">
+        <div className="flex justify-center gap-8 md:gap-12 overflow-x-auto pb-4">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="flex flex-col items-center gap-2">
+              <div className="w-24 h-24 md:w-32 md:h-32 bg-muted rounded-full animate-pulse" />
+              <div className="w-20 h-4 bg-muted rounded animate-pulse" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (!authors || authors.length === 0) {
+    return null; // Don't render the section if there are no pinned authors
+  }
+
+  return (
+    <section className="py-12 md:py-16 bg-background">
+      <div className="container mx-auto px-4">
+        <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
+          Featured Authors
+        </h2>
+        <div className="flex justify-center gap-8 md:gap-12 flex-wrap">
+          {authors.map((author) => (
+            <div key={author.id} className="flex flex-col items-center text-center gap-3 w-32">
+              <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden shadow-lg border-2 border-primary/20 hover:border-primary transition-all duration-300 transform hover:scale-105">
+                <Image
+                  src={author.imageUrl}
+                  alt={author.name}
+                  fill
+                  className="object-cover"
+                  sizes="128px"
+                />
+              </div>
+              <p className="font-medium text-sm md:text-base">{author.name}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 
 export default function Home() {
   const firestore = useFirestore();
@@ -34,7 +86,7 @@ export default function Home() {
   const logoSlideshowImage: SlideshowImage[] = [
     {
       id: 'kavithedal-logo-slide',
-      imageUrl: 'https://storage.googleapis.com/steyostudio-images/2a758703-a19c-4545-93f4-0c58611833c8.png',
+      imageUrl: 'https://storage.googleapis.com/steyostudio-images/c88b50f7-58f1-432d-88e8-142278456107.png',
       altText: 'கவித்தேடல் பதிப்பகம்',
     },
   ];
@@ -89,6 +141,7 @@ export default function Home() {
         )}
       </section>
 
+      <PinnedAuthorsSection />
 
       {/* Categories Section */}
       <section className="py-12 md:py-20 bg-secondary/50">
