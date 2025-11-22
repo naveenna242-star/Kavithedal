@@ -490,7 +490,9 @@ export default function AdminPage() {
                                     </TableCell>
                                     <TableCell className="font-medium">{book.title}</TableCell>
                                     <TableCell>{book.author}</TableCell>
-                                    <TableCell className="hidden md:table-cell">₹{book.discountedPrice.toFixed(2)}</TableCell>
+                                    <TableCell className="hidden md:table-cell">
+                                        {typeof book.discountedPrice === 'number' ? `₹${book.discountedPrice.toFixed(2)}` : 'N/A'}
+                                    </TableCell>
                                     <TableCell>
                                          <div className="flex gap-2 justify-end">
                                             <Button asChild variant="outline" size="icon">
@@ -536,3 +538,5 @@ export default function AdminPage() {
     </div>
   );
 }
+
+    
