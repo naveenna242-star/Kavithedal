@@ -229,7 +229,7 @@ export function Header() {
           )}
           <Link href="/" className={cn("flex items-center h-full py-2", navTextClasses)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {logo && <img src={logo.imageUrl} alt={logo.description} className="h-full w-auto object-contain" />}
+            {logo && <img src={logo.imageUrl} alt={logo.description} className="h-10 w-auto object-contain" />}
           </Link>
         </div>
 
