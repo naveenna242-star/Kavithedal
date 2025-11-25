@@ -13,7 +13,17 @@ export function Footer() {
           {/* Column 1: About */}
           <div className="space-y-4">
             <div className="flex items-center">
-               <Image src={logoUrl} alt={logoDescription} width={150} height={50} className="object-contain" />
+               <div
+                  style={{
+                      backgroundImage: `url(${logoUrl})`,
+                      backgroundSize: 'contain',
+                      backgroundRepeat: 'no-repeat',
+                      backgroundPosition: 'center left',
+                      width: '150px',
+                      height: '50px',
+                  }}
+                  aria-label={logoDescription}
+                />
             </div>
             <p className="text-sm text-muted-foreground">
               Your curated corner for the world's most captivating books and literary adventures.

@@ -85,24 +85,14 @@ export default function Home() {
 
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const logoSlideshowImage: SlideshowImage[] = [
-    {
-      id: 'kavithedal-logo-slide',
-      imageUrl: 'https://i.imgur.com/gOFq3Iu.png',
-      altText: 'கவித்தேடல் பதிப்பகம்',
-    },
-  ];
-
-  const displayImages = slideshowImages && slideshowImages.length > 0 ? slideshowImages : logoSlideshowImage;
-
   useEffect(() => {
-    if (displayImages && displayImages.length > 1) {
+    if (slideshowImages && slideshowImages.length > 1) {
       const interval = setInterval(() => {
-        setActiveIndex((current) => (current + 1) % displayImages.length);
+        setActiveIndex((current) => (current + 1) % slideshowImages.length);
       }, 4000); // Change image every 4 seconds
       return () => clearInterval(interval);
     }
-  }, [displayImages]);
+  }, [slideshowImages]);
 
   return (
     <div className="flex flex-col">
@@ -111,7 +101,7 @@ export default function Home() {
           <BookLoader />
         ) : (
           <div className="book-gallery">
-            {displayImages?.map((image, index) => (
+            {slideshowImages?.map((image, index) => (
               <div
                 key={image.id}
                 className="gallery-book-wrapper"
