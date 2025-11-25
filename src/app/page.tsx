@@ -10,7 +10,6 @@ import type { Book, Category, SlideshowImage, PinnedAuthor } from '@/lib/types';
 import { CategoryCard } from '@/components/category-card';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
-import { sampleCategories } from '@/lib/sample-data';
 import { useState, useEffect } from 'react';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
@@ -78,21 +77,18 @@ export default function Home() {
   const { data: books, isLoading: isLoadingBooks } = useCollection<Book>(booksQuery);
 
   const categoriesQuery = useMemoFirebase(() => query(collection(firestore, 'categories'), limit(5)), [firestore]);
-  const { data: dbCategories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
+  const { data: featuredCategories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
   const slideshowQuery = useMemoFirebase(() => query(collection(firestore, 'slideshowImages'), limit(5)), [firestore]);
   const { data: slideshowImages, isLoading: isLoadingSlideshow } = useCollection<SlideshowImage>(slideshowQuery);
 
 
-  const featuredCategories = dbCategories && dbCategories.length > 0 ? dbCategories : sampleCategories.slice(0, 5);
-  const featuredBooks = books?.slice(0, 10) || [];
-  
   const [activeIndex, setActiveIndex] = useState(0);
 
   const logoSlideshowImage: SlideshowImage[] = [
     {
       id: 'kavithedal-logo-slide',
-      imageUrl: 'https://i.imgur.com/1000065741.png',
+      imageUrl: 'https://i.imgur.com/gOFq3Iu.png',
       altText: 'கவித்தேடல் பதிப்பகம்',
     },
   ];
@@ -163,7 +159,7 @@ export default function Home() {
                 </div>
               ))
             ) : (
-              featuredCategories.map((category) => (
+              featuredCategories?.map((category) => (
                 <CategoryCard key={category.id} category={category} />
               ))
             )}
@@ -192,7 +188,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
-              {featuredBooks.map((book) => (
+              {books?.map((book) => (
                 <BookCard key={book.id} book={book} />
               ))}
             </div>

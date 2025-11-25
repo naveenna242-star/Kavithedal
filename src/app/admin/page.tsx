@@ -40,11 +40,12 @@ import { Check, ChevronsUpDown, Trash2, Edit, PlusCircle } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
-import { sampleCategories } from '@/lib/sample-data';
 import { LoadingSpinner } from '@/components/loading-spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import Image from 'next/image';
 import Link from 'next/link';
+
+const fileRefine = (val: any) => val instanceof File;
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Book Name must be at least 2 characters.' }),
@@ -57,10 +58,10 @@ const formSchema = z.object({
     message: "You have to select at least one item.",
   }),
   description: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
-  imageUrl: z.any().refine((file) => file instanceof File, "Front cover image is required."),
-  imageUrlBack: z.any().refine((file) => file instanceof File, "Back cover image is required."),
-  samplePdfUrl: z.any().refine((file) => file instanceof File && file.type === 'application/pdf', "A sample PDF is required."),
-  ebookPdfUrl: z.any().refine((file) => file instanceof File && file.type === 'application/pdf', "An e-book PDF is required."),
+  imageUrl: z.any().refine(fileRefine, "Front cover image is required."),
+  imageUrlBack: z.any().refine(fileRefine, "Back cover image is required."),
+  samplePdfUrl: z.any().refine(fileRefine, "A sample PDF is required.").refine(file => file?.type === "application/pdf", "Sample must be a PDF."),
+  ebookPdfUrl: z.any().refine(fileRefine, "An e-book PDF is required.").refine(file => file?.type === "application/pdf", "E-book must be a PDF."),
 });
 
 // Helper to upload a file and get its Data URL
@@ -90,9 +91,7 @@ export default function AdminPage() {
   const { data: books, isLoading: isLoadingBooks } = useCollection<Book>(booksQuery);
 
   const categoriesQuery = useMemoFirebase(() => collection(firestore, 'categories'), [firestore]);
-  const { data: dbCategories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
-
-  const categories = dbCategories && dbCategories.length > 0 ? dbCategories : sampleCategories;
+  const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
   useEffect(() => {
     if (isUserLoading || isUserDataLoading) {
@@ -157,13 +156,16 @@ export default function AdminPage() {
         const ebookPdfUrl = await getFileDataURL(values.ebookPdfUrl);
 
         const booksCollection = collection(firestore, 'books');
-        const docRef = await addDoc(booksCollection, {
-            ...values,
-            imageUrl,
-            imageUrlBack,
-            samplePdfUrl,
-            ebookPdfUrl,
-        });
+        
+        const bookData = {
+          ...values,
+          imageUrl,
+          imageUrlBack,
+          samplePdfUrl,
+          ebookPdfUrl,
+        };
+        
+        const docRef = await addDoc(booksCollection, bookData);
         
         await setDoc(docRef, { id: docRef.id }, { merge: true });
 
@@ -397,89 +399,53 @@ export default function AdminPage() {
                     <FormField
                         control={form.control}
                         name="imageUrl"
-                        render={({ field: { onChange, value, ...rest } }) => (
+                        render={({ field: { onChange } }) => (
                             <FormItem>
-                            <FormLabel>Book Cover Image (Front)</FormLabel>
-                            <FormControl>
-                                <Input
-                                type="file"
-                                accept="image/*"
-                                onChange={(e) => {
-                                    const file = e.target.files?.[0];
-                                    if (file) {
-                                    onChange(file);
-                                    }
-                                }}
-                                />
-                            </FormControl>
-                            <FormMessage />
+                              <FormLabel>Book Cover Image (Front)</FormLabel>
+                              <FormControl>
+                                <Input type="file" accept="image/*" onChange={e => onChange(e.target.files?.[0])} />
+                              </FormControl>
+                              <FormMessage />
                             </FormItem>
                         )}
                       />
                       <FormField
                         control={form.control}
                         name="imageUrlBack"
-                        render={({ field: { onChange, value, ...rest } }) => (
-                            <FormItem>
+                        render={({ field: { onChange } }) => (
+                          <FormItem>
                             <FormLabel>Book Cover Image (Back)</FormLabel>
                             <FormControl>
-                                <Input
-                                type="file"
-                                accept="image/*"
-                                onChange={(e) => {
-                                    const file = e.target.files?.[0];
-                                    if (file) {
-                                    onChange(file);
-                                    }
-                                }}
-                                />
+                              <Input type="file" accept="image/*" onChange={e => onChange(e.target.files?.[0])} />
                             </FormControl>
                             <FormMessage />
-                            </FormItem>
+                          </FormItem>
                         )}
                       />
                       <FormField
                         control={form.control}
                         name="samplePdfUrl"
-                        render={({ field: { onChange, value, ...rest } }) => (
-                            <FormItem>
+                        render={({ field: { onChange } }) => (
+                          <FormItem>
                             <FormLabel>Sample PDF</FormLabel>
                             <FormControl>
-                                <Input
-                                type="file"
-                                accept="application/pdf"
-                                onChange={(e) => {
-                                    const file = e.target.files?.[0];
-                                    if (file) {
-                                    onChange(file);
-                                    }
-                                }}
-                                />
+                              <Input type="file" accept="application/pdf" onChange={e => onChange(e.target.files?.[0])} />
                             </FormControl>
                             <FormMessage />
-                            </FormItem>
+                          </FormItem>
                         )}
                       />
                       <FormField
                         control={form.control}
                         name="ebookPdfUrl"
-                        render={({ field: { onChange, value, ...rest } }) => (
-                            <FormItem>
+                        render={({ field: { onChange } }) => (
+                          <FormItem>
                             <FormLabel>E-book PDF</FormLabel>
                             <FormControl>
-                                <Input
-                                type="file"
-                                accept="application/pdf"
-                                onChange={(e) => {
-                                    const file = e.target.files?.[0];
-                                    if (file) {
-                                    onChange(file);
-                                    }
-                                }}
-                                />
+                              <Input type="file" accept="application/pdf" onChange={e => onChange(e.target.files?.[0])} />
                             </FormControl>
                             <FormMessage />
-                            </FormItem>
+                          </FormItem>
                         )}
                       />
                     <Button type="submit" className="w-full" disabled={isSubmitting}>

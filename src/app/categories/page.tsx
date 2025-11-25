@@ -6,15 +6,12 @@ import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import type { Category } from '@/lib/types';
 import { collection } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
-import { sampleCategories } from '@/lib/sample-data';
 
 export default function CategoriesPage() {
   const firestore = useFirestore();
 
   const categoriesQuery = useMemoFirebase(() => collection(firestore, 'categories'), [firestore]);
-  const { data: dbCategories, isLoading } = useCollection<Category>(categoriesQuery);
-
-  const categories = dbCategories && dbCategories.length > 0 ? dbCategories : sampleCategories;
+  const { data: categories, isLoading } = useCollection<Category>(categoriesQuery);
 
   return (
     <div className="container mx-auto px-4 py-12 md:py-20">
@@ -39,7 +36,7 @@ export default function CategoriesPage() {
         </div>
       ) : (
          <div className="text-center py-20">
-            <p className="text-xl text-muted-foreground">No categories found.</p>
+            <p className="text-xl text-muted-foreground">No categories found. Please check back later.</p>
           </div>
       )}
     </div>
