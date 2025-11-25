@@ -1,6 +1,4 @@
 
-
-
 export type Book = {
   id: string;
   title: string;
@@ -109,4 +107,12 @@ export type Order = {
   status: 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled';
 };
 
+export type AuthorSubmission = {
+  id: string;
+  name: string;
+  bio: string;
+  imageUrl: string;
+  status: 'pending' | 'approved' | 'declined';
+  submittedAt: string; // ISO String
+};
     

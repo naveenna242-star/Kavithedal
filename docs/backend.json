@@ -333,6 +333,20 @@
             "createdAt": { "type": "string", "format": "date-time" }
         },
         "required": ["id", "userId", "bookId", "rating", "comment", "reviewerName", "createdAt"]
+    },
+    "AuthorSubmission": {
+      "title": "AuthorSubmission",
+      "type": "object",
+      "description": "Represents an author's submission for admin approval.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "bio": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "declined"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "bio", "imageUrl", "status", "submittedAt"]
     }
   },
   "auth": {
@@ -514,6 +528,22 @@
             {
               "name": "authorId",
               "description": "Unique identifier for the pinned author."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/authorSubmissions/{submissionId}",
+        "definition": {
+          "entityName": "AuthorSubmission",
+          "schema": {
+            "$ref": "#/backend/entities/AuthorSubmission"
+          },
+          "description": "Stores author submissions for admin approval. Publicly writable, admin-readable/updatable.",
+          "params": [
+            {
+              "name": "submissionId",
+              "description": "Unique identifier for the submission."
             }
           ]
         }

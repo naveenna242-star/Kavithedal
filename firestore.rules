@@ -232,7 +232,20 @@ service cloud.firestore {
       allow get, list: if true;
       allow create, update, delete: if isAdmin();
     }
+
+     /**
+     * @description Manages author submissions for admin approval.
+     *              Anyone can create a submission, but only admins can view and modify them.
+     * @path        /authorSubmissions/{submissionId}
+     * @allow       Any user can create a submission document.
+     * @deny        A regular user cannot view or modify other submissions.
+     * @principle   Allows public submissions while restricting management to admins.
+     */
+    match /authorSubmissions/{submissionId} {
+      allow create: if request.resource.data.status == 'pending';
+      allow read, update: if isAdmin();
+      allow delete: if false;
+    }
   }
 }
-
     

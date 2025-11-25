@@ -39,9 +39,10 @@ export {
     GalleryHorizontal,
     PenSquare,
     PlusCircle,
+    FileCheck,
 } from 'lucide-react';
 
     
 
     
-
+    
