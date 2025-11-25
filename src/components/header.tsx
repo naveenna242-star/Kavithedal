@@ -176,7 +176,7 @@ export function Header() {
                 </SheetHeader>
                 <div className="relative h-full overflow-y-auto">
                     <Link href="/" className="mb-6 flex items-center">
-                      <img src={logoUrl} alt={logoDescription} className="h-10 w-auto object-contain" />
+                      <Image src={logoUrl} alt={logoDescription} width={150} height={40} className="object-contain" />
                     </Link>
                     <div className="flex flex-col space-y-3">
                     {navLinks.map((link) => (
@@ -243,7 +243,7 @@ export function Header() {
             </Sheet>
           )}
           <Link href="/" className={cn("flex items-center h-full py-2", navTextClasses)}>
-            <img src={logoUrl} alt={logoDescription} className="h-10 w-auto object-contain" />
+            <Image src={logoUrl} alt={logoDescription} width={150} height={40} className="object-contain" />
           </Link>
         </div>
 
@@ -409,5 +409,3 @@ export function Header() {
     </header>
   );
 }
-
-    
