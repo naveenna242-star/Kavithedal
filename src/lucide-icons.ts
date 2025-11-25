@@ -38,8 +38,10 @@ export {
     ChevronRight,
     GalleryHorizontal,
     PenSquare,
+    PlusCircle,
 } from 'lucide-react';
 
     
 
     
+
