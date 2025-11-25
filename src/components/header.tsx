@@ -38,10 +38,10 @@ import { ScrollArea } from './ui/scroll-area';
 import { Separator } from './ui/separator';
 import { useEffect, useState } from 'react';
 import { useWishlist } from '@/context/wishlist-context';
-import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase, useCollection } from '@/firebase';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { doc } from 'firebase/firestore';
-import type { User } from '@/lib/types';
+import { collection, doc, query, where } from 'firebase/firestore';
+import type { User, AuthorSubmission } from '@/lib/types';
 import Image from 'next/image';
 
 const navLinks = [
@@ -119,6 +119,14 @@ export function Header() {
       setIsAdmin(false);
     }
   }, [userData, isUserLoading, isUserDataLoading]);
+  
+  const submissionsQuery = useMemoFirebase(() => {
+    if (!firestore || !isAdmin) return null;
+    return query(collection(firestore, 'authorSubmissions'), where('status', '==', 'pending'));
+  }, [firestore, isAdmin]);
+
+  const { data: pendingSubmissions } = useCollection<AuthorSubmission>(submissionsQuery);
+  const pendingSubmissionsCount = pendingSubmissions?.length || 0;
 
   const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -192,12 +200,15 @@ export function Header() {
                                     key={link.href}
                                     href={link.href}
                                     className={cn(
-                                        'flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
+                                        'relative flex items-center space-x-3 rounded-md p-2 text-lg font-medium transition-colors hover:bg-accent',
                                         pathname === link.href ? 'bg-accent text-primary' : 'text-foreground'
                                     )}
                                     >
                                     <link.icon className="h-5 w-5" />
                                     <span>{link.label}</span>
+                                     {link.href === '/admin/submissions' && pendingSubmissionsCount > 0 && (
+                                        <Badge variant="destructive" className="ml-auto">{pendingSubmissionsCount}</Badge>
+                                    )}
                                 </Link>
                             ))}
                             <Separator className="my-2" />
@@ -358,10 +369,13 @@ export function Header() {
                       {isAdmin && (
                         <>
                             {adminNavLinks.map(link => (
-                               <Button key={link.href} variant="ghost" className="w-full justify-start mt-1" asChild>
+                               <Button key={link.href} variant="ghost" className="w-full justify-start mt-1 relative" asChild>
                                    <Link href={link.href}>
                                      <link.icon className="mr-2 h-4 w-4" />
                                      {link.label}
+                                     {link.href === '/admin/submissions' && pendingSubmissionsCount > 0 && (
+                                        <Badge variant="destructive" className="absolute right-2">{pendingSubmissionsCount}</Badge>
+                                    )}
                                    </Link>
                                </Button>
                             ))}
@@ -394,4 +408,3 @@ export function Header() {
     </header>
   );
 }
-    
