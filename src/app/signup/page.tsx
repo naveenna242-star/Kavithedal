@@ -9,85 +9,54 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { UserPlus } from 'lucide-react';
-import { useAuth, useFirestore } from '@/firebase';
-import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
-import { doc, setDoc } from 'firebase/firestore';
+import { Mail } from 'lucide-react';
+import { useAuth } from '@/firebase';
+import { sendSignInLinkToEmail } from 'firebase/auth';
 
 export default function SignUpPage() {
-  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
   const auth = useAuth();
-  const firestore = useFirestore();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
-    if (!name || !email || !password) {
+    if (!email) {
       toast({
         variant: 'destructive',
-        title: 'Sign Up Failed',
-        description: 'Please fill in all fields.',
-      });
-      setIsLoading(false);
-      return;
-    }
-
-    if (password.length < 6) {
-      toast({
-        variant: 'destructive',
-        title: 'Sign Up Failed',
-        description: 'Password must be at least 6 characters long.',
+        title: 'Email Required',
+        description: 'Please enter your email address.',
       });
       setIsLoading(false);
       return;
     }
     
     try {
-        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        const user = userCredential.user;
-        await updateProfile(user, { displayName: name });
-        
-        // Save user data to Firestore
-        const userRef = doc(firestore, 'users', user.uid);
-        const now = new Date().toISOString();
-        await setDoc(userRef, {
-            id: user.uid,
-            name: name,
-            email: user.email,
-            phoneNumber: '',
-            address: '',
-            isAdmin: false, // Explicitly set isAdmin to false for all new sign-ups
-            signupDate: now,
-            lastLogin: now,
-        });
+      const actionCodeSettings = {
+        url: `${window.location.origin}/finish-signup`,
+        handleCodeInApp: true,
+      };
+      
+      await sendSignInLinkToEmail(auth, email, actionCodeSettings);
 
-        toast({
-            title: 'Sign Up Successful!',
-            description: 'You can now log in with your new account.',
-        });
+      // Save the email locally to be used after the user clicks the link
+      window.localStorage.setItem('emailForSignIn', email);
 
-        router.push('/login');
+      toast({
+        title: 'Verification Email Sent!',
+        description: 'A sign-up link has been sent to your email address. Please check your inbox.',
+      });
+      setEmail('');
 
     } catch (error: any) {
-       if (error.code === 'auth/email-already-in-use') {
-            toast({
-                variant: 'destructive',
-                title: 'Sign Up Failed',
-                description: 'This email is already in use. Please log in or use a different email.',
-            });
-        } else {
-            toast({
-                variant: 'destructive',
-                title: 'Sign Up Failed',
-                description: error.message || 'An unexpected error occurred.',
-            });
-        }
+        toast({
+            variant: 'destructive',
+            title: 'Sign Up Failed',
+            description: error.message || 'An unexpected error occurred.',
+        });
     } finally {
         setIsLoading(false);
     }
@@ -98,21 +67,10 @@ export default function SignUpPage() {
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <CardTitle className="font-headline text-3xl">Create an Account</CardTitle>
-          <CardDescription>Join our community of book lovers</CardDescription>
+          <CardDescription>Start by entering your email to get a secure sign-in link.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="name">Full Name</Label>
-              <Input
-                id="name"
-                placeholder="Jane Doe"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                disabled={isLoading}
-              />
-            </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -125,19 +83,8 @@ export default function SignUpPage() {
                 disabled={isLoading}
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                disabled={isLoading}
-              />
-            </div>
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? 'Creating Account...' : <><UserPlus className="mr-2 h-4 w-4" /> Create Account</>}
+              {isLoading ? 'Sending Link...' : <><Mail className="mr-2 h-4 w-4" /> Send Verification Link</>}
             </Button>
           </form>
           <div className="mt-4 text-center text-sm">
