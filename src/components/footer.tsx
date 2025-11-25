@@ -61,6 +61,7 @@ export function Footer() {
               <Link href="/books" className="text-muted-foreground hover:text-primary transition-colors">Books</Link>
               <Link href="/categories" className="text-muted-foreground hover:text-primary transition-colors">Categories</Link>
               <Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">About</Link>
+              <Link href="/author-submission" className="text-muted-foreground hover:text-primary transition-colors">For Authors</Link>
             </nav>
           </div>
 
