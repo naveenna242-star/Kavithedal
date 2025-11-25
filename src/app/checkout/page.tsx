@@ -126,7 +126,7 @@ export default function CheckoutPage() {
                 id: item.book.id,
                 bookId: item.book.id,
                 quantity: item.quantity,
-                price: item.book.price,
+                price: item.book.discountedPrice,
                 bookTitle: item.book.title,
                 bookImageUrl: item.book.imageUrl,
             })),
@@ -140,7 +140,7 @@ export default function CheckoutPage() {
               customerName: addressValues.fullName,
               totalAmount: total,
               shippingAddress: `${addressValues.flat}, ${addressValues.area}, ${addressValues.city}, ${addressValues.state} ${addressValues.pincode}`,
-              items: cartItems.map(item => ({ title: item.book.title, quantity: item.quantity, price: item.book.price }))
+              items: cartItems.map(item => ({ title: item.book.title, quantity: item.quantity, price: item.book.discountedPrice }))
             });
             console.log("--- SIMULATED EMAIL ---", emailContent);
         } catch (emailError) {
