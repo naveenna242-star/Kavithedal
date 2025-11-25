@@ -90,7 +90,7 @@ function LoginPageContent() {
       router.push(redirectUrl);
 
     } catch (error: any) {
-      if (email === 'naveenprakash1424@gmail.com' && error.code === 'auth/user-not-found') {
+      if (email === 'kavithedaldpi@gmail.com' && error.code === 'auth/user-not-found') {
         // Only trigger admin setup if the specific admin email is used and the user doesn't exist.
         await handleAdminSetup();
       } else if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
