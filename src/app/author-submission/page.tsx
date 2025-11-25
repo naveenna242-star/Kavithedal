@@ -54,7 +54,14 @@ export default function AuthorSubmissionPage() {
   });
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    if (!firestore) return;
+    if (!firestore) {
+        toast({
+            variant: 'destructive',
+            title: 'Submission Failed',
+            description: 'Cannot connect to the database. Please try again later.',
+        });
+        return;
+    };
     setIsSubmitting(true);
 
     try {
@@ -162,8 +169,8 @@ export default function AuthorSubmissionPage() {
                         </FormItem>
                     )}
                   />
-                <Button type="submit" className="w-full" disabled={isSubmitting}>
-                  {isSubmitting ? 'Submitting...' : <><Send className="mr-2 h-4 w-4" /> Submit for Review</>}
+                <Button type="submit" className="w-full" disabled={isSubmitting || !firestore}>
+                  {isSubmitting ? 'Submitting...' : !firestore ? 'Connecting...' : <><Send className="mr-2 h-4 w-4" /> Submit for Review</>}
                 </Button>
               </form>
             </Form>
@@ -173,4 +180,3 @@ export default function AuthorSubmissionPage() {
     </div>
   );
 }
-    
