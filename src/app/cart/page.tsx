@@ -79,7 +79,7 @@ export default function CartPage() {
                       <div className="flex-grow">
                         <h3 className="font-semibold">{item.book.title}</h3>
                         <p className="text-sm text-muted-foreground">{item.book.author}</p>
-                        <p className="text-sm font-medium mt-1">₹{item.book.discountedPrice.toFixed(2)}</p>
+                        <p className="text-sm font-medium mt-1">{item.book.discountedPrice.toFixed(2)}</p>
                       </div>
                       <div className="flex items-center gap-2">
                          <Button variant="outline" size="icon" className="h-8 w-8 flex-shrink-0" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
@@ -96,7 +96,7 @@ export default function CartPage() {
                            <Plus className="h-4 w-4" />
                          </Button>
                       </div>
-                      <p className="font-semibold w-24 text-right">₹{(item.book.discountedPrice * item.quantity).toFixed(2)}</p>
+                      <p className="font-semibold w-24 text-right">{(item.book.discountedPrice * item.quantity).toFixed(2)}</p>
                       <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => removeFromCart(item.id)}>
                         <X className="h-5 w-5" />
                       </Button>
@@ -115,16 +115,16 @@ export default function CartPage() {
              <CardContent className="space-y-4">
                <div className="flex justify-between">
                  <span>Subtotal</span>
-                 <span className="font-medium">₹{cartTotal.toFixed(2)}</span>
+                 <span className="font-medium">{cartTotal.toFixed(2)}</span>
                </div>
                <div className="flex justify-between">
                  <span>Shipping</span>
-                 <span className="font-medium">₹{shipping.toFixed(2)}</span>
+                 <span className="font-medium">{shipping.toFixed(2)}</span>
                </div>
                <Separator />
                <div className="flex justify-between text-lg font-bold">
                  <span>Total</span>
-                 <span>₹{total.toFixed(2)}</span>
+                 <span>{total.toFixed(2)}</span>
                </div>
              </CardContent>
              <CardFooter>
@@ -138,5 +138,3 @@ export default function CartPage() {
     </div>
   );
 }
-
-    

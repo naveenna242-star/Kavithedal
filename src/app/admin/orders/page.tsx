@@ -30,7 +30,7 @@ function OrderItemDetails({ item }: { item: any }) {
         <p className="font-medium">{item.bookTitle || 'Book Title Not Available'}</p>
         <p className="text-sm text-muted-foreground">Qty: {item.quantity}</p>
       </div>
-      <p className="text-sm font-medium">₹{(item.price * item.quantity).toFixed(2)}</p>
+      <p className="text-sm font-medium">{(item.price * item.quantity).toFixed(2)}</p>
     </div>
   );
 }
@@ -117,7 +117,7 @@ export default function AdminOrdersPage() {
                              <p className="text-xs text-muted-foreground">User: {order.email}</p>
                         </div>
                         <div className='text-right'>
-                            <p className="font-semibold">₹{order.totalAmount.toFixed(2)}</p>
+                            <p className="font-semibold">{order.totalAmount.toFixed(2)}</p>
                             <Badge 
                                 variant={order.status === 'Delivered' ? 'default' : order.status === 'Cancelled' ? 'destructive' : 'secondary'}
                                 className="mt-1"
@@ -170,5 +170,3 @@ export default function AdminOrdersPage() {
     </div>
   );
 }
-
-    
