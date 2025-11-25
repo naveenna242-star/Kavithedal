@@ -242,7 +242,7 @@ service cloud.firestore {
      * @principle   Allows public submissions while restricting management to admins.
      */
     match /authorSubmissions/{submissionId} {
-      allow create: if request.resource.data.status == 'pending';
+      allow create: if true;
       allow read, update: if isAdmin();
       allow delete: if false;
     }
