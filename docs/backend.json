@@ -92,6 +92,10 @@
         "name": {
           "type": "string",
           "description": "The name of the category."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of an image representing the category."
         }
       },
       "required": [

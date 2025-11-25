@@ -54,6 +54,7 @@ const navLinks = [
 const adminNavLinks = [
     { href: '/admin', label: 'Dashboard', icon: Shield },
     { href: '/admin/authors', label: 'Authors', icon: PenSquare },
+    { href: '/admin/categories', label: 'Categories', icon: LayoutGrid },
     { href: '/admin/submissions', label: 'Submissions', icon: FileCheck },
     { href: '/admin/slideshow', label: 'Slideshow', icon: GalleryHorizontal },
     { href: '/admin/users', label: 'Users', icon: Users },
@@ -408,3 +409,5 @@ export function Header() {
     </header>
   );
 }
+
+    
