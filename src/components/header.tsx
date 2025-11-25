@@ -24,6 +24,7 @@ import {
   GalleryHorizontal,
   PenSquare,
   FileCheck,
+  Settings,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -53,13 +54,14 @@ const navLinks = [
 
 const adminNavLinks = [
     { href: '/admin', label: 'Dashboard', icon: Shield },
-    { href: '/admin/about', label: 'About Page', icon: Info },
-    { href: '/admin/authors', label: 'Authors', icon: PenSquare },
-    { href: '/admin/categories', label: 'Categories', icon: LayoutGrid },
-    { href: '/admin/submissions', label: 'Submissions', icon: FileCheck },
-    { href: '/admin/slideshow', label: 'Slideshow', icon: GalleryHorizontal },
-    { href: '/admin/users', label: 'Users', icon: Users },
     { href: '/admin/orders', label: 'Orders', icon: ShoppingBag },
+    { href: '/admin/users', label: 'Users', icon: Users },
+    { href: '/admin/slideshow', label: 'Slideshow', icon: GalleryHorizontal },
+    { href: '/admin/authors', label: 'Authors', icon: PenSquare },
+    { href: '/admin/submissions', label: 'Submissions', icon: FileCheck },
+    { href: '/admin/categories', label: 'Categories', icon: LayoutGrid },
+    { href: '/admin/about', label: 'About Page', icon: Info },
+    { href: '/admin/settings', label: 'Settings', icon: Settings },
 ]
 
 export function Header() {

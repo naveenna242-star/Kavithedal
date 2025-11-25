@@ -362,6 +362,16 @@
             "imageUrl": { "type": "string" }
         },
         "required": ["title", "description", "imageUrl"]
+    },
+    "SocialLinks": {
+      "title": "SocialLinks",
+      "type": "object",
+      "description": "Represents the social media links for the website.",
+      "properties": {
+        "twitterUrl": { "type": "string", "description": "URL for the Twitter profile." },
+        "facebookUrl": { "type": "string", "description": "URL for the Facebook profile." },
+        "instagramUrl": { "type": "string", "description": "URL for the Instagram profile." }
+      }
     }
   },
   "auth": {
@@ -577,6 +587,17 @@
               "description": "The name of the page (e.g., 'about')."
             }
           ]
+        }
+      },
+      {
+        "path": "/siteContent/socialLinks",
+        "definition": {
+          "entityName": "SocialLinks",
+          "schema": {
+            "$ref": "#/backend/entities/SocialLinks"
+          },
+          "description": "Stores social media links for the website footer. Publicly readable, admin-writable.",
+          "params": []
         }
       }
     ],

@@ -1,11 +1,22 @@
 
+'use client';
+
 import Link from 'next/link';
 import { Twitter, Facebook, Instagram, Phone, Mail, MapPin } from 'lucide-react';
 import Image from 'next/image';
+import { useDoc, useFirestore, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
+import type { SocialLinks } from '@/lib/types';
+import { Skeleton } from './ui/skeleton';
 
 export function Footer() {
   const logoUrl = "https://i.imgur.com/gOFq3Iu.png";
   const logoDescription = "Kavithedal Logo";
+  
+  const firestore = useFirestore();
+  const socialLinksRef = useMemoFirebase(() => doc(firestore, 'siteContent', 'socialLinks'), [firestore]);
+  const { data: socialLinks, isLoading } = useDoc<SocialLinks>(socialLinksRef);
+
   return (
     <footer className="bg-secondary text-secondary-foreground">
       <div className="container mx-auto px-4 py-12 md:py-16">
@@ -29,18 +40,34 @@ export function Footer() {
               Your curated corner for the world's most captivating books and literary adventures.
             </p>
              <div className="flex space-x-4 pt-2">
-              <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors">
-                <Twitter className="h-6 w-6" />
-                <span className="sr-only">Twitter</span>
-              </Link>
-              <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors">
-                <Facebook className="h-6 w-6" />
-                <span className="sr-only">Facebook</span>
-              </Link>
-              <Link href="#" className="text-secondary-foreground/70 hover:text-primary transition-colors">
-                <Instagram className="h-6 w-6" />
-                <span className="sr-only">Instagram</span>
-              </Link>
+                {isLoading ? (
+                    <div className="flex space-x-4">
+                        <Skeleton className="h-6 w-6" />
+                        <Skeleton className="h-6 w-6" />
+                        <Skeleton className="h-6 w-6" />
+                    </div>
+                ) : (
+                    <>
+                        {socialLinks?.twitterUrl && (
+                            <Link href={socialLinks.twitterUrl} target="_blank" rel="noopener noreferrer" className="text-secondary-foreground/70 hover:text-primary transition-colors">
+                                <Twitter className="h-6 w-6" />
+                                <span className="sr-only">Twitter</span>
+                            </Link>
+                        )}
+                        {socialLinks?.facebookUrl && (
+                            <Link href={socialLinks.facebookUrl} target="_blank" rel="noopener noreferrer" className="text-secondary-foreground/70 hover:text-primary transition-colors">
+                                <Facebook className="h-6 w-6" />
+                                <span className="sr-only">Facebook</span>
+                            </Link>
+                        )}
+                        {socialLinks?.instagramUrl && (
+                            <Link href={socialLinks.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-secondary-foreground/70 hover:text-primary transition-colors">
+                                <Instagram className="h-6 w-6" />
+                                <span className="sr-only">Instagram</span>
+                            </Link>
+                        )}
+                    </>
+                )}
             </div>
           </div>
 

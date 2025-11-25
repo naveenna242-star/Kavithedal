@@ -36,6 +36,12 @@ export type AboutPageContent = {
     imageUrl: string;
 };
 
+export type SocialLinks = {
+    twitterUrl?: string;
+    facebookUrl?: string;
+    instagramUrl?: string;
+};
+
 export type PinnedAuthor = {
     id: string;
     name: string;

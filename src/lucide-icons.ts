@@ -40,6 +40,7 @@ export {
     PenSquare,
     PlusCircle,
     FileCheck,
+    Settings,
 } from 'lucide-react';
 
     
