@@ -12,6 +12,7 @@ import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
 import { sampleCategories } from '@/lib/sample-data';
 import { useState, useEffect } from 'react';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 function PinnedAuthorsSection() {
   const firestore = useFirestore();
@@ -21,9 +22,9 @@ function PinnedAuthorsSection() {
   if (isLoading) {
     return (
       <div className="container mx-auto px-4">
-        <div className="flex justify-center gap-8 md:gap-12 overflow-x-auto pb-4">
+        <div className="flex gap-8 md:gap-12 overflow-x-auto pb-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="flex flex-col items-center gap-2">
+            <div key={i} className="flex flex-col items-center gap-2 flex-shrink-0">
               <div className="w-24 h-24 md:w-32 md:h-32 bg-muted rounded-full animate-pulse" />
               <div className="w-20 h-4 bg-muted rounded animate-pulse" />
             </div>
@@ -43,24 +44,27 @@ function PinnedAuthorsSection() {
         <h2 className="font-headline text-3xl md:text-4xl font-bold text-center mb-12">
           Featured Authors
         </h2>
-        <div className="flex justify-center gap-8 md:gap-12 flex-wrap">
-          {authors.map((author) => (
-            <Link key={author.id} href={`/books?search=${encodeURIComponent(author.name)}`} className="group">
-                <div className="flex flex-col items-center text-center gap-3 w-32">
-                <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden shadow-lg border-2 border-primary/20 group-hover:border-primary transition-all duration-300 transform group-hover:scale-105">
-                    <Image
-                    src={author.imageUrl}
-                    alt={author.name}
-                    fill
-                    className="object-cover"
-                    sizes="128px"
-                    />
-                </div>
-                <p className="font-medium text-sm md:text-base group-hover:text-primary transition-colors">{author.name}</p>
-                </div>
-            </Link>
-          ))}
-        </div>
+        <ScrollArea className="w-full whitespace-nowrap">
+            <div className="flex w-max space-x-8 pb-4">
+            {authors.map((author) => (
+                <Link key={author.id} href={`/books?search=${encodeURIComponent(author.name)}`} className="group">
+                    <div className="flex flex-col items-center text-center gap-3 w-32">
+                    <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden shadow-lg border-2 border-primary/20 group-hover:border-primary transition-all duration-300 transform group-hover:scale-105">
+                        <Image
+                        src={author.imageUrl}
+                        alt={author.name}
+                        fill
+                        className="object-cover"
+                        sizes="128px"
+                        />
+                    </div>
+                    <p className="font-medium text-sm md:text-base group-hover:text-primary transition-colors">{author.name}</p>
+                    </div>
+                </Link>
+            ))}
+            </div>
+            <ScrollBar orientation="horizontal" />
+        </ScrollArea>
       </div>
     </section>
   );
