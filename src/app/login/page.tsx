@@ -2,8 +2,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -14,30 +14,42 @@ import { useAuth, useFirestore } from '@/firebase';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import type { User } from '@/lib/types';
+import { Suspense } from 'react';
 
-export default function LoginPage() {
+function LoginPageContent() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { toast } = useToast();
   const auth = useAuth();
   const firestore = useFirestore();
 
+  useEffect(() => {
+    const redirect = searchParams.get('redirect');
+    if (redirect) {
+        toast({
+            title: 'Authentication Required',
+            description: 'Please log in to continue.',
+        });
+    }
+  }, [searchParams, toast]);
+
   const handleAdminSetup = async () => {
+    // This function is now only for the one-time setup of the admin account.
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
       const userRef = doc(firestore, 'users', user.uid);
       const now = new Date().toISOString();
       
-      // Use setDoc to create the admin user with isAdmin: true
       await setDoc(userRef, { 
         isAdmin: true,
         id: user.uid,
         email: user.email,
-        name: 'Admin', // Default name for admin
+        name: 'Admin',
         signupDate: now,
         lastLogin: now,
       });
@@ -58,38 +70,28 @@ export default function LoginPage() {
   };
 
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    
+  const handleLogin = async () => {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
       const userRef = doc(firestore, 'users', user.uid);
       
-      // Use setDoc with merge: true to safely update or create the document.
       await setDoc(userRef, { lastLogin: new Date().toISOString() }, { merge: true });
       
       const userDoc = await getDoc(userRef);
       const userData = userDoc.data() as User;
 
-      if (userData && userData.isAdmin) {
-          toast({
-            title: 'Admin Login Successful',
-            description: 'Welcome back, Admin!',
-          });
-          router.push('/admin');
-      } else {
-          toast({
-            title: 'Login Successful',
-            description: 'Welcome back!',
-          });
-          router.push('/');
-      }
+      const redirectUrl = searchParams.get('redirect') || (userData?.isAdmin ? '/admin' : '/');
+
+      toast({
+        title: userData?.isAdmin ? 'Admin Login Successful' : 'Login Successful',
+        description: 'Welcome back!',
+      });
+      router.push(redirectUrl);
 
     } catch (error: any) {
-      // Special case: If admin tries to log in and doesn't exist, create the account.
       if (email === 'naveenprakash1424@gmail.com' && error.code === 'auth/user-not-found') {
+        // Only trigger admin setup if the specific admin email is used and the user doesn't exist.
         await handleAdminSetup();
       } else if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
         toast({
@@ -104,9 +106,14 @@ export default function LoginPage() {
           description: error.message || 'An unexpected error occurred.',
         });
       }
-    } finally {
-      setIsLoading(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    await handleLogin();
+    setIsLoading(false);
   };
 
   return (
@@ -154,6 +161,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
@@ -173,4 +181,12 @@ export default function LoginPage() {
       </Card>
     </div>
   );
+}
+
+export default function LoginPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <LoginPageContent />
+        </Suspense>
+    )
 }
