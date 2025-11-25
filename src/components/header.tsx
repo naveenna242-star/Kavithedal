@@ -161,8 +161,8 @@ export function Header() {
   return (
     <header className={headerClasses}>
       <div className="container flex h-20 items-center justify-between">
-        {/* Left Section: Logo and Mobile Menu */}
-        <div className="flex items-center gap-4 flex-1 md:flex-none">
+        {/* Left Section: Logo, Mobile Menu, and Desktop Nav */}
+        <div className="flex items-center gap-4">
           {isClient && (
             <Sheet>
               <SheetTrigger asChild>
@@ -266,20 +266,19 @@ export function Header() {
                 aria-label={logoDescription}
               />
           </Link>
+           {/* Center Section: Desktop Navigation */}
+            <nav className="hidden items-center space-x-8 text-base font-medium md:flex ml-6">
+                {navLinks.map((link) => (
+                <NavLink key={link.href} href={link.href}>
+                    {link.label}
+                </NavLink>
+                ))}
+            </nav>
         </div>
-
-        {/* Center Section: Desktop Navigation */}
-        <nav className="hidden items-center space-x-8 text-base font-medium md:flex flex-1 justify-center">
-            {navLinks.map((link) => (
-              <NavLink key={link.href} href={link.href}>
-                {link.label}
-              </NavLink>
-            ))}
-        </nav>
 
 
         {/* Right Section: Action Icons */}
-        <div className={cn("flex items-center justify-end gap-2 flex-1 md:flex-none", navTextClasses)}>
+        <div className={cn("flex items-center justify-end gap-2", navTextClasses)}>
           <Popover open={isSearchOpen} onOpenChange={setIsSearchOpen}>
             <PopoverTrigger asChild>
                <Button variant="ghost" size="icon" className={cn("hover:bg-primary/10", navTextClasses)}>
