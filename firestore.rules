@@ -246,6 +246,18 @@ service cloud.firestore {
       allow read, update: if isAdmin();
       allow delete: if false;
     }
+
+     /**
+     * @description Manages dynamic content for static pages like 'About Us'.
+     *              Publicly readable, but only writable by administrators.
+     * @path        /siteContent/{pageName}
+     * @allow       Any user can read the content for pages like 'About Us'.
+     * @deny        Only an admin can write or update this content.
+     * @principle   Separates site content management from code, allowing dynamic page updates.
+     */
+    match /siteContent/{pageName} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
   }
 }
-    

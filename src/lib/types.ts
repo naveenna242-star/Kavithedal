@@ -1,4 +1,5 @@
 
+
 export type Book = {
   id: string;
   title: string;
@@ -27,6 +28,12 @@ export type SlideshowImage = {
     imageUrl: string;
     altText: string;
     linkUrl?: string;
+};
+
+export type AboutPageContent = {
+    title: string;
+    description: string;
+    imageUrl: string;
 };
 
 export type PinnedAuthor = {

@@ -53,6 +53,7 @@ const navLinks = [
 
 const adminNavLinks = [
     { href: '/admin', label: 'Dashboard', icon: Shield },
+    { href: '/admin/about', label: 'About Page', icon: Info },
     { href: '/admin/authors', label: 'Authors', icon: PenSquare },
     { href: '/admin/categories', label: 'Categories', icon: LayoutGrid },
     { href: '/admin/submissions', label: 'Submissions', icon: FileCheck },
@@ -64,7 +65,7 @@ const adminNavLinks = [
 export function Header() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
-  const logoUrl = "https://i.imgur.com/1000065741.png";
+  const logoUrl = "https://i.imgur.com/gOFq3Iu.png";
   const logoDescription = "Kavithedal Logo";
 
 
