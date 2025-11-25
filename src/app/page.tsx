@@ -92,7 +92,7 @@ export default function Home() {
   const logoSlideshowImage: SlideshowImage[] = [
     {
       id: 'kavithedal-logo-slide',
-      imageUrl: 'https://storage.googleapis.com/steyostudio-images/c88b50f7-58f1-432d-88e8-142278456107.png',
+      imageUrl: 'https://i.imgur.com/1000065741.png',
       altText: 'கவித்தேடல் பதிப்பகம்',
     },
   ];

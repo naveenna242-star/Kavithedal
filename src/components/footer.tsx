@@ -4,7 +4,7 @@ import { Twitter, Facebook, Instagram, Phone, Mail, MapPin } from 'lucide-react'
 import Image from 'next/image';
 
 export function Footer() {
-  const logoUrl = "https://storage.googleapis.com/steyostudio-images/c88b50f7-58f1-432d-88e8-142278456107.png";
+  const logoUrl = "https://i.imgur.com/1000065741.png";
   const logoDescription = "Kavithedal Logo";
   return (
     <footer className="bg-secondary text-secondary-foreground">

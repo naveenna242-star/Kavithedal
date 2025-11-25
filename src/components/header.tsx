@@ -64,7 +64,7 @@ const adminNavLinks = [
 export function Header() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
-  const logoUrl = "https://storage.googleapis.com/steyostudio-images/c88b50f7-58f1-432d-88e8-142278456107.png";
+  const logoUrl = "https://i.imgur.com/1000065741.png";
   const logoDescription = "Kavithedal Logo";
 
 
