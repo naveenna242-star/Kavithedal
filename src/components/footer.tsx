@@ -4,7 +4,7 @@ import { Twitter, Facebook, Instagram, Phone, Mail, MapPin } from 'lucide-react'
 import Image from 'next/image';
 
 export function Footer() {
-  const logoUrl = "https://i.imgur.com/1000065741.png";
+  const logoUrl = "https://i.imgur.com/gOFq3Iu.png";
   const logoDescription = "Kavithedal Logo";
   return (
     <footer className="bg-secondary text-secondary-foreground">
@@ -44,7 +44,7 @@ export function Footer() {
               </li>
               <li className="flex items-start">
                 <Mail className="h-5 w-5 mr-3 mt-0.5 text-primary flex-shrink-0"/>
-                <a href="mailto:hello@kavithedal.com" className="text-muted-foreground hover:text-primary transition-colors">hello@kavithedal.com</a>
+                <a href="mailto:kavithedaldpi@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">kavithedaldpi@gmail.com</a>
               </li>
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 mr-3 mt-0.5 text-primary flex-shrink-0"/>
