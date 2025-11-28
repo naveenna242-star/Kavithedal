@@ -12,6 +12,16 @@ import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, limit, query } from 'firebase/firestore';
 import { useState, useEffect } from 'react';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { Card, CardContent } from '@/components/ui/card';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+
 
 function PinnedAuthorsSection() {
   const firestore = useFirestore();
@@ -82,54 +92,45 @@ export default function Home() {
   const slideshowQuery = useMemoFirebase(() => query(collection(firestore, 'slideshowImages'), limit(5)), [firestore]);
   const { data: slideshowImages, isLoading: isLoadingSlideshow } = useCollection<SlideshowImage>(slideshowQuery);
 
-
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    if (slideshowImages && slideshowImages.length > 1) {
-      const interval = setInterval(() => {
-        setActiveIndex((current) => (current + 1) % slideshowImages.length);
-      }, 4000); // Change image every 4 seconds
-      return () => clearInterval(interval);
-    }
-  }, [slideshowImages]);
-
   return (
     <div className="flex flex-col">
        <section className="relative w-full h-[60vh] min-h-[400px] md:h-[70vh] flex items-center justify-center overflow-hidden bg-background">
         {isLoadingSlideshow ? (
           <BookLoader />
         ) : (
-          <div className="book-gallery">
-            {slideshowImages?.map((image, index) => (
-              <div
-                key={image.id}
-                className="gallery-book-wrapper"
-                data-active={index === activeIndex}
-                onMouseEnter={() => setActiveIndex(index)}
-              >
-                <div className="gallery-book-perspective">
-                  <div className="gallery-book">
+          <Carousel 
+            className="w-full h-full"
+            plugins={[Autoplay({ delay: 4000, stopOnInteraction: true })]}
+            opts={{ loop: true }}
+          >
+            <CarouselContent>
+              {slideshowImages?.map((image) => (
+                <CarouselItem key={image.id}>
+                  <div className="relative h-[60vh] min-h-[400px] md:h-[70vh]">
                     <Image
                       src={image.imageUrl}
                       alt={image.altText}
                       fill
-                      className="gallery-book-cover"
-                      sizes="33vw"
+                      className="object-cover"
+                      priority
                     />
-                     <div className="gallery-book-content">
-                        <h2 className="gallery-book-title">{image.altText}</h2>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end">
+                      <div className="container mx-auto px-4 pb-12 text-white">
+                        <h2 className="font-headline text-3xl md:text-5xl font-bold mb-4">{image.altText}</h2>
                         {image.linkUrl && (
-                           <Button asChild variant="secondary" size="sm">
-                              <Link href={image.linkUrl}>View Details</Link>
-                           </Button>
+                          <Button asChild variant="secondary">
+                            <Link href={image.linkUrl}>View Details</Link>
+                          </Button>
                         )}
                       </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 text-white bg-black/30 hover:bg-black/50 border-none" />
+            <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 text-white bg-black/30 hover:bg-black/50 border-none" />
+          </Carousel>
         )}
       </section>
 
