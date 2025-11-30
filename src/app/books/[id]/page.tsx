@@ -6,7 +6,7 @@ import Image from 'next/image';
 import type { Book, Review, Category } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { ShoppingCart, Star, BookOpen, Send, Zap } from 'lucide-react';
+import { ShoppingCart, Star, BookOpen, Send, Zap, Download } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { BookCard } from '@/components/book-card';
 import Link from 'next/link';
@@ -148,16 +148,27 @@ export default function BookDetailPage() {
   return (
     <div className="container mx-auto px-4 py-12 md:py-20">
       <div className="grid md:grid-cols-3 gap-8 md:gap-12">
-        <div className="md:col-span-1">
-          <div className="relative aspect-[2/3] w-full max-w-sm mx-auto rounded-lg shadow-2xl overflow-hidden">
-            <Image
-              src={book.imageUrl}
-              alt={`Cover of ${book.title}`}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 33vw"
-            />
-          </div>
+        <div className="md:col-span-1 space-y-8">
+            <div className="relative aspect-[2/3] w-full max-w-sm mx-auto rounded-lg shadow-2xl overflow-hidden">
+                <Image
+                src={book.imageUrl}
+                alt={`Front cover of ${book.title}`}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 33vw"
+                />
+            </div>
+            {book.imageUrlBack && (
+                 <div className="relative aspect-[2/3] w-full max-w-sm mx-auto rounded-lg shadow-2xl overflow-hidden">
+                    <Image
+                    src={book.imageUrlBack}
+                    alt={`Back cover of ${book.title}`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                </div>
+            )}
         </div>
 
         <div className="md:col-span-2">
@@ -223,7 +234,13 @@ export default function BookDetailPage() {
               <Button asChild size="lg" variant="secondary" disabled={!book.samplePdfUrl}>
                 <Link href={book.samplePdfUrl || '#'} target="_blank" aria-disabled={!book.samplePdfUrl} tabIndex={!book.samplePdfUrl ? -1 : undefined}>
                   <BookOpen className="mr-2 h-5 w-5" />
-                  View Sample PDF
+                  View Sample
+                </Link>
+              </Button>
+               <Button asChild size="lg" variant="secondary" disabled={!book.ebookPdfUrl}>
+                <Link href={book.ebookPdfUrl || '#'} target="_blank" aria-disabled={!book.ebookPdfUrl} tabIndex={!book.ebookPdfUrl ? -1 : undefined}>
+                  <Download className="mr-2 h-5 w-5" />
+                  Download E-book
                 </Link>
               </Button>
           </div>
@@ -321,3 +338,5 @@ export default function BookDetailPage() {
     </div>
   );
 }
+
+    
