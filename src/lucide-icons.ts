@@ -41,6 +41,9 @@ export {
     PlusCircle,
     FileCheck,
     Settings,
+    Twitter,
+    Facebook,
+    Instagram,
 } from 'lucide-react';
 
     

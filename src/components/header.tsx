@@ -25,6 +25,9 @@ import {
   PenSquare,
   FileCheck,
   Settings,
+  Twitter,
+  Facebook,
+  Instagram,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -42,7 +45,7 @@ import { useWishlist } from '@/context/wishlist-context';
 import { useAuth, useUser, useFirestore, useDoc, useMemoFirebase, useCollection } from '@/firebase';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { collection, doc, query, where } from 'firebase/firestore';
-import type { User, AuthorSubmission } from '@/lib/types';
+import type { User, AuthorSubmission, SocialLinks } from '@/lib/types';
 import Image from 'next/image';
 
 const navLinks = [
@@ -112,6 +115,9 @@ export function Header() {
 
   const userDocRef = useMemoFirebase(() => (user ? doc(firestore, 'users', user.uid) : null), [user, firestore]);
   const { data: userData, isLoading: isUserDataLoading } = useDoc<User>(userDocRef);
+
+  const socialLinksRef = useMemoFirebase(() => doc(firestore, 'siteContent', 'socialLinks'), [firestore]);
+  const { data: socialLinks } = useDoc<SocialLinks>(socialLinksRef);
   
   useEffect(() => {
     if (isUserLoading || isUserDataLoading) {
@@ -426,6 +432,33 @@ export function Header() {
                 </Button>
               )
             )}
+
+            <div className="hidden sm:flex items-center gap-1">
+                {socialLinks?.twitterUrl && (
+                    <Button asChild variant="ghost" size="icon" className={cn("hover:bg-primary/10", navTextClasses)}>
+                        <Link href={socialLinks.twitterUrl} target="_blank" rel="noopener noreferrer">
+                            <Twitter className="h-5 w-5" />
+                            <span className="sr-only">Twitter</span>
+                        </Link>
+                    </Button>
+                )}
+                {socialLinks?.facebookUrl && (
+                    <Button asChild variant="ghost" size="icon" className={cn("hover:bg-primary/10", navTextClasses)}>
+                        <Link href={socialLinks.facebookUrl} target="_blank" rel="noopener noreferrer">
+                            <Facebook className="h-5 w-5" />
+                            <span className="sr-only">Facebook</span>
+                        </Link>
+                    </Button>
+                )}
+                {socialLinks?.instagramUrl && (
+                    <Button asChild variant="ghost" size="icon" className={cn("hover:bg-primary/10", navTextClasses)}>
+                        <Link href={socialLinks.instagramUrl} target="_blank" rel="noopener noreferrer">
+                            <Instagram className="h-5 w-5" />
+                            <span className="sr-only">Instagram</span>
+                        </Link>
+                    </Button>
+                )}
+            </div>
         </div>
       </div>
     </header>
