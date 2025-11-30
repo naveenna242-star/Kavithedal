@@ -27,6 +27,10 @@
           "type": "number",
           "description": "The discounted price of the book."
         },
+        "ebookPrice": {
+          "type": "number",
+          "description": "The price of the e-book version of the book."
+        },
         "description": {
           "type": "string",
           "description": "A description of the book."

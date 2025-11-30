@@ -13,6 +13,7 @@ import { useCart } from '@/context/cart-context';
 import { useUser } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { LoadingSpinner } from '@/components/loading-spinner';
+import { Badge } from '@/components/ui/badge';
 
 export default function CartPage() {
   const router = useRouter();
@@ -20,7 +21,7 @@ export default function CartPage() {
   const { cartItems, updateQuantity, removeFromCart, cartTotal } = useCart();
   const { toast } = useToast();
 
-  const shipping = cartItems.length > 0 ? 5.00 : 0;
+  const shipping = cartItems.some(item => !item.isEbook) ? 5.00 : 0;
   const total = cartTotal + shipping;
 
   const handleProceedToCheckout = () => {
@@ -66,42 +67,49 @@ export default function CartPage() {
             <Card>
               <CardContent className="p-0">
                 <div className="divide-y divide-border">
-                  {cartItems.map((item) => (
-                    <div key={item.id} className="flex items-center p-6 space-x-6">
-                      <div className="relative h-24 w-16 rounded-md overflow-hidden flex-shrink-0">
-                        <Image
-                          src={item.book.imageUrl}
-                          alt={item.book.title}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex-grow">
-                        <h3 className="font-semibold">{item.book.title}</h3>
-                        <p className="text-sm text-muted-foreground">{item.book.author}</p>
-                        <p className="text-sm font-medium mt-1">₹{item.book.discountedPrice.toFixed(2)}</p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                         <Button variant="outline" size="icon" className="h-8 w-8 flex-shrink-0" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
-                           <Minus className="h-4 w-4" />
-                         </Button>
-                         <Input
-                           type="number"
-                           value={item.quantity}
-                           onChange={(e) => updateQuantity(item.id, parseInt(e.target.value, 10) || 1)}
-                           className="h-8 w-14 text-center"
-                           min="1"
-                         />
-                         <Button variant="outline" size="icon" className="h-8 w-8 flex-shrink-0" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
-                           <Plus className="h-4 w-4" />
-                         </Button>
-                      </div>
-                      <p className="font-semibold w-24 text-right">₹{(item.book.discountedPrice * item.quantity).toFixed(2)}</p>
-                      <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => removeFromCart(item.id)}>
-                        <X className="h-5 w-5" />
-                      </Button>
-                    </div>
-                  ))}
+                  {cartItems.map((item) => {
+                    const price = item.isEbook ? item.book.ebookPrice : item.book.discountedPrice;
+                    if (price === undefined) return null;
+
+                    return (
+                        <div key={item.id} className="flex items-center p-6 space-x-6">
+                        <div className="relative h-24 w-16 rounded-md overflow-hidden flex-shrink-0">
+                            <Image
+                            src={item.book.imageUrl}
+                            alt={item.book.title}
+                            fill
+                            className="object-cover"
+                            />
+                        </div>
+                        <div className="flex-grow">
+                            <h3 className="font-semibold">{item.book.title}</h3>
+                            <p className="text-sm text-muted-foreground">{item.book.author}</p>
+                            {item.isEbook && <Badge variant="secondary" className="mt-1">E-book</Badge>}
+                            <p className="text-sm font-medium mt-1">₹{price.toFixed(2)}</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Button variant="outline" size="icon" className="h-8 w-8 flex-shrink-0" onClick={() => updateQuantity(item.id, item.quantity - 1)} disabled={item.isEbook}>
+                            <Minus className="h-4 w-4" />
+                            </Button>
+                            <Input
+                            type="number"
+                            value={item.quantity}
+                            onChange={(e) => updateQuantity(item.id, parseInt(e.target.value, 10) || 1)}
+                            className="h-8 w-14 text-center"
+                            min="1"
+                            disabled={item.isEbook}
+                            />
+                            <Button variant="outline" size="icon" className="h-8 w-8 flex-shrink-0" onClick={() => updateQuantity(item.id, item.quantity + 1)} disabled={item.isEbook}>
+                            <Plus className="h-4 w-4" />
+                            </Button>
+                        </div>
+                        <p className="font-semibold w-24 text-right">₹{(price * item.quantity).toFixed(2)}</p>
+                        <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => removeFromCart(item.id)}>
+                            <X className="h-5 w-5" />
+                        </Button>
+                        </div>
+                    );
+                  })}
                 </div>
               </CardContent>
             </Card>
@@ -119,7 +127,7 @@ export default function CartPage() {
                </div>
                <div className="flex justify-between">
                  <span>Shipping</span>
-                 <span className="font-medium">₹{shipping.toFixed(2)}</span>
+                 <span className="font-medium">{shipping > 0 ? `₹${shipping.toFixed(2)}` : 'Free'}</span>
                </div>
                <Separator />
                <div className="flex justify-between text-lg font-bold">

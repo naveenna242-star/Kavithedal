@@ -6,6 +6,7 @@ export type Book = {
   author: string;
   mrp: number; // MRP Price
   discountedPrice: number;
+  ebookPrice?: number;
   description: string;
   categoryIds: string[];
   imageUrl: string; // Front Cover
@@ -49,9 +50,10 @@ export type PinnedAuthor = {
 };
 
 export type CartItem = {
-    id: string; // This will be the book's id
+    id: string; // This will be the book's id, potentially with a suffix like '-ebook'
     book: Book;
     quantity: number;
+    isEbook: boolean;
 };
 
 export type Review = {

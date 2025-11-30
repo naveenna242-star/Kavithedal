@@ -66,14 +66,14 @@ export default function BookDetailPage() {
   
   const averageRating = reviews && reviews.length > 0 ? reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length : 0;
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (isEbook = false) => {
     if (!book) return;
-    addToCart(book);
+    addToCart(book, isEbook);
   };
 
-  const handleBuyNow = () => {
+  const handleBuyNow = (isEbook = false) => {
     if (!book) return;
-    addToCart(book);
+    addToCart(book, isEbook);
     router.push('/cart');
   };
   
@@ -184,12 +184,21 @@ export default function BookDetailPage() {
              {reviews && <span className="text-sm text-muted-foreground">({reviews.length} reviews)</span>}
           </div>
 
-          <div className="mt-6">
-            {typeof book.discountedPrice === 'number' && (
-              <span className="text-3xl font-bold text-primary">₹{book.discountedPrice.toFixed(2)}</span>
-            )}
-            {typeof book.mrp === 'number' && typeof book.discountedPrice === 'number' && book.mrp > book.discountedPrice && (
-              <span className="ml-3 text-lg text-muted-foreground line-through">₹{book.mrp.toFixed(2)}</span>
+          <div className="mt-6 space-y-2">
+            <div>
+                <p className='text-sm text-muted-foreground'>Physical Book</p>
+                {typeof book.discountedPrice === 'number' && (
+                <span className="text-3xl font-bold text-primary">₹{book.discountedPrice.toFixed(2)}</span>
+                )}
+                {typeof book.mrp === 'number' && typeof book.discountedPrice === 'number' && book.mrp > book.discountedPrice && (
+                <span className="ml-3 text-lg text-muted-foreground line-through">₹{book.mrp.toFixed(2)}</span>
+                )}
+            </div>
+            {typeof book.ebookPrice === 'number' && book.ebookPrice > 0 && (
+                <div>
+                    <p className='text-sm text-muted-foreground'>E-Book</p>
+                    <span className="text-3xl font-bold text-primary">₹{book.ebookPrice.toFixed(2)}</span>
+                </div>
             )}
           </div>
 
@@ -223,24 +232,24 @@ export default function BookDetailPage() {
 
 
           <div className="flex items-center flex-wrap gap-4 mt-8">
-            <Button size="lg" variant="outline" onClick={handleAddToCart}>
+            <Button size="lg" variant="outline" onClick={() => handleAddToCart(false)}>
               <ShoppingCart className="mr-2 h-5 w-5" />
               Add to Cart
             </Button>
-             <Button size="lg" onClick={handleBuyNow}>
+             <Button size="lg" onClick={() => handleBuyNow(false)}>
                 <Zap className="mr-2 h-5 w-5" />
                 Buy Now
               </Button>
+              {typeof book.ebookPrice === 'number' && book.ebookPrice > 0 && (
+                <Button size="lg" onClick={() => handleBuyNow(true)}>
+                    <Download className="mr-2 h-5 w-5" />
+                    Buy E-book
+                </Button>
+              )}
               <Button asChild size="lg" variant="secondary" disabled={!book.samplePdfUrl}>
                 <Link href={book.samplePdfUrl || '#'} target="_blank" aria-disabled={!book.samplePdfUrl} tabIndex={!book.samplePdfUrl ? -1 : undefined}>
                   <BookOpen className="mr-2 h-5 w-5" />
                   View Sample
-                </Link>
-              </Button>
-               <Button asChild size="lg" variant="secondary" disabled={!book.ebookPdfUrl}>
-                <Link href={book.ebookPdfUrl || '#'} target="_blank" aria-disabled={!book.ebookPdfUrl} tabIndex={!book.ebookPdfUrl ? -1 : undefined}>
-                  <Download className="mr-2 h-5 w-5" />
-                  Download E-book
                 </Link>
               </Button>
           </div>
@@ -338,5 +347,3 @@ export default function BookDetailPage() {
     </div>
   );
 }
-
-    

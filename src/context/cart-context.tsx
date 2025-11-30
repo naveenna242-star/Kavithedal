@@ -8,9 +8,9 @@ import { useNotifications } from './notification-context';
 
 interface CartContextType {
   cartItems: CartItem[];
-  addToCart: (book: Book) => void;
-  removeFromCart: (bookId: string) => void;
-  updateQuantity: (bookId: string, quantity: number) => void;
+  addToCart: (book: Book, isEbook?: boolean) => void;
+  removeFromCart: (itemId: string) => void;
+  updateQuantity: (itemId: string, quantity: number) => void;
   clearCart: () => void;
   cartCount: number;
   cartTotal: number;
@@ -27,26 +27,40 @@ export function CartProvider({ children }: { children: ReactNode }) {
     // You could load cart from localStorage here if you wanted persistence
   }, []);
 
-  const addToCart = (book: Book) => {
+  const addToCart = (book: Book, isEbook = false) => {
+    const cartId = isEbook ? `${book.id}-ebook` : book.id;
+    const price = isEbook ? book.ebookPrice : book.discountedPrice;
+
+    if (price === undefined) {
+      toast({
+        title: 'Error',
+        description: 'This item does not have a price.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    
     toast({
-      title: 'Added to Cart',
+      title: `Added ${isEbook ? 'E-book' : 'Book'} to Cart`,
       description: `"${book.title}" has been added to your cart.`,
     });
-    addNotification(`"${book.title}" was added to your cart.`);
+    addNotification(`"${book.title}" (${isEbook ? 'E-book' : 'Physical'}) was added to your cart.`);
 
     setCartItems(prevItems => {
-      const existingItem = prevItems.find(item => item.id === book.id);
+      const existingItem = prevItems.find(item => item.id === cartId);
       if (existingItem) {
+        // E-books can only have a quantity of 1
+        if (isEbook) return prevItems;
         return prevItems.map(item =>
-          item.id === book.id ? { ...item, quantity: item.quantity + 1 } : item
+          item.id === cartId ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
-      return [...prevItems, { id: book.id, book, quantity: 1 }];
+      return [...prevItems, { id: cartId, book, quantity: 1, isEbook }];
     });
   };
 
-  const removeFromCart = (bookId: string) => {
-    const itemToRemove = cartItems.find(item => item.id === bookId);
+  const removeFromCart = (itemId: string) => {
+    const itemToRemove = cartItems.find(item => item.id === itemId);
     if (itemToRemove) {
       toast({
         title: 'Item Removed',
@@ -55,16 +69,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
       });
       addNotification(`"${itemToRemove.book.title}" was removed from your cart.`);
     }
-    setCartItems(prevItems => prevItems.filter(item => item.id !== bookId));
+    setCartItems(prevItems => prevItems.filter(item => item.id !== itemId));
   };
 
-  const updateQuantity = (bookId: string, quantity: number) => {
+  const updateQuantity = (itemId: string, quantity: number) => {
+    const item = cartItems.find(i => i.id === itemId);
+    if (item?.isEbook) return; // Cannot update quantity for e-books
+
     if (quantity <= 0) {
-      removeFromCart(bookId);
+      removeFromCart(itemId);
       return;
     }
     setCartItems(prevItems =>
-      prevItems.map(item => (item.id === bookId ? { ...item, quantity } : item))
+      prevItems.map(item => (item.id === itemId ? { ...item, quantity } : item))
     );
   };
 
@@ -73,7 +90,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
-  const cartTotal = cartItems.reduce((total, item) => total + item.book.discountedPrice * item.quantity, 0);
+  
+  const cartTotal = cartItems.reduce((total, item) => {
+      const price = item.isEbook ? item.book.ebookPrice : item.book.discountedPrice;
+      if (typeof price !== 'number') return total;
+      return total + (price * item.quantity);
+  }, 0);
+
 
   return (
     <CartContext.Provider

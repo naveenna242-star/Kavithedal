@@ -53,6 +53,7 @@ const formSchema = z.object({
   pages: z.coerce.number().positive({ message: 'Number of pages must be positive.' }),
   mrp: z.coerce.number().positive({ message: 'MRP must be a positive number.' }),
   discountedPrice: z.coerce.number().positive({ message: 'Discounted Price must be a positive number.' }),
+  ebookPrice: z.coerce.number().positive({ message: 'E-book price must be a positive number.' }).optional(),
   isbn: z.string().min(10, { message: 'ISBN must be at least 10 characters.' }),
   categoryIds: z.array(z.string()).refine((value) => value.some((item) => item), {
     message: "You have to select at least one item.",
@@ -116,6 +117,7 @@ export default function AdminPage() {
       pages: 0,
       mrp: 0,
       discountedPrice: 0,
+      ebookPrice: 0,
       isbn: '',
       categoryIds: [],
       description: '',
@@ -299,6 +301,19 @@ export default function AdminPage() {
                           )}
                         />
                     </div>
+                     <FormField
+                        control={form.control}
+                        name="ebookPrice"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>E-book Price (Optional)</FormLabel>
+                            <FormControl>
+                            <Input type="number" step="0.01" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
                     <FormField
                       control={form.control}
                       name="isbn"
