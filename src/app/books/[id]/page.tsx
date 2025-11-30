@@ -231,27 +231,61 @@ export default function BookDetailPage() {
           </div>
 
 
-          <div className="flex items-center flex-wrap gap-4 mt-8">
-            <Button size="lg" variant="outline" onClick={() => handleAddToCart(false)}>
-              <ShoppingCart className="mr-2 h-5 w-5" />
-              Add to Cart
-            </Button>
-             <Button size="lg" onClick={() => handleBuyNow(false)}>
-                <Zap className="mr-2 h-5 w-5" />
-                Buy Now
-              </Button>
-              {typeof book.ebookPrice === 'number' && book.ebookPrice > 0 && (
-                <Button size="lg" onClick={() => handleBuyNow(true)}>
-                    <Download className="mr-2 h-5 w-5" />
-                    Buy E-book
-                </Button>
-              )}
-              <Button asChild size="lg" variant="secondary" disabled={!book.samplePdfUrl}>
+          <div className="mt-8 space-y-4">
+            <h3 className="font-headline text-xl font-bold">Purchase Options</h3>
+            {/* Physical Book Options */}
+            <Card>
+              <CardContent className="p-4 flex items-center justify-between">
+                <div>
+                  <p className="font-semibold">Physical Book</p>
+                  <p className="text-sm text-muted-foreground">Get a hardcover/paperback copy delivered.</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button variant="outline" onClick={() => handleAddToCart(false)}>
+                    <ShoppingCart className="mr-2 h-4 w-4" /> Add to Cart
+                  </Button>
+                  <Button onClick={() => handleBuyNow(false)}>
+                    <Zap className="mr-2 h-4 w-4" /> Buy Now
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* E-Book Options */}
+            {typeof book.ebookPrice === 'number' && book.ebookPrice > 0 && (
+              <Card>
+                <CardContent className="p-4 flex items-center justify-between">
+                  <div>
+                    <p className="font-semibold">E-Book</p>
+                    <p className="text-sm text-muted-foreground">Instant download, read anywhere.</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" onClick={() => handleAddToCart(true)}>
+                      <ShoppingCart className="mr-2 h-4 w-4" /> Add to Cart
+                    </Button>
+                    <Button onClick={() => handleBuyNow(true)}>
+                      <Download className="mr-2 h-4 w-4" /> Buy Now
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+             {/* Sample and Full Ebook links */}
+            <div className="flex items-center gap-4 pt-4">
+               <Button asChild variant="secondary" disabled={!book.samplePdfUrl}>
                 <Link href={book.samplePdfUrl || '#'} target="_blank" aria-disabled={!book.samplePdfUrl} tabIndex={!book.samplePdfUrl ? -1 : undefined}>
                   <BookOpen className="mr-2 h-5 w-5" />
                   View Sample
                 </Link>
               </Button>
+              <Button asChild variant="secondary" disabled={!book.ebookPdfUrl}>
+                <Link href={book.ebookPdfUrl || '#'} target="_blank" aria-disabled={!book.ebookPdfUrl} tabIndex={!book.ebookPdfUrl ? -1 : undefined}>
+                  <Download className="mr-2 h-5 w-5" />
+                  Access Full E-book (for purchasers)
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </div>
