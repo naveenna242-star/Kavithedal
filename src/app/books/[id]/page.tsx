@@ -3,7 +3,7 @@
 
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
-import type { Book, Review } from '@/lib/types';
+import type { Book, Review, Category } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { ShoppingCart, Star, BookOpen, Send, Zap } from 'lucide-react';
@@ -20,6 +20,7 @@ import { doc, collection, query, where, limit, addDoc } from 'firebase/firestore
 import { LoadingSpinner } from '@/components/loading-spinner';
 import { BookLoader } from '@/components/book-loader';
 import { formatDistanceToNow } from 'date-fns';
+import { Badge } from '@/components/ui/badge';
 
 export default function BookDetailPage() {
   const params = useParams();
@@ -39,6 +40,12 @@ export default function BookDetailPage() {
     return doc(firestore, 'books', id as string);
   }, [firestore, id]);
   const { data: book, isLoading: isLoadingBook } = useDoc<Book>(bookRef);
+
+  const categoriesQuery = useMemoFirebase(() => {
+    if (!firestore || !book || book.categoryIds.length === 0) return null;
+    return query(collection(firestore, 'categories'), where('id', 'in', book.categoryIds));
+  }, [firestore, book]);
+  const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
 
   const reviewsQuery = useMemoFirebase(() => {
     if (!firestore || !id) return null;
@@ -121,7 +128,7 @@ export default function BookDetailPage() {
     }
   };
 
-  if (isLoadingBook) {
+  if (isLoadingBook || isLoadingCategories) {
     return <LoadingSpinner />;
   }
 
@@ -166,9 +173,12 @@ export default function BookDetailPage() {
              {reviews && <span className="text-sm text-muted-foreground">({reviews.length} reviews)</span>}
           </div>
 
-          {typeof book.discountedPrice === 'number' && (
-            <p className="mt-6 text-3xl font-bold text-primary">₹{book.discountedPrice.toFixed(2)}</p>
-          )}
+          <div className="mt-6">
+            <span className="text-3xl font-bold text-primary">₹{book.discountedPrice.toFixed(2)}</span>
+            {book.mrp > book.discountedPrice && (
+              <span className="ml-3 text-lg text-muted-foreground line-through">₹{book.mrp.toFixed(2)}</span>
+            )}
+          </div>
 
           <Separator className="my-8" />
 
@@ -176,6 +186,28 @@ export default function BookDetailPage() {
             <h2 className="font-headline text-2xl font-bold">Description</h2>
             <p>{book.description}</p>
           </div>
+
+          <div className="mt-6 space-y-4 pt-4 border-t">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                  <div className="font-semibold text-muted-foreground">Pages</div>
+                  <div>{book.pages}</div>
+                  
+                  <div className="font-semibold text-muted-foreground">ISBN</div>
+                  <div>{book.isbn}</div>
+
+                  <div className="font-semibold text-muted-foreground">Categories</div>
+                  <div className="flex flex-wrap gap-2">
+                    {categories?.map(cat => (
+                      <Badge key={cat.id} variant="secondary" className="font-normal">
+                        <Link href={`/books?category=${cat.id}`} className="hover:underline">
+                          {cat.name}
+                        </Link>
+                      </Badge>
+                    ))}
+                  </div>
+              </div>
+          </div>
+
 
           <div className="flex items-center flex-wrap gap-4 mt-8">
             <Button size="lg" variant="outline" onClick={handleAddToCart}>
