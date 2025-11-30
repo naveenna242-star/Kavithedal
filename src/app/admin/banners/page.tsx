@@ -33,19 +33,31 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useCollection, useFirestore, useUser, useMemoFirebase, useDoc } from '@/firebase';
 import { collection, addDoc, doc, deleteDoc, setDoc, updateDoc } from 'firebase/firestore';
-import { Trash2, Edit, PlusCircle, Megaphone } from 'lucide-react';
+import { Trash2, Edit, PlusCircle, Megaphone, Image as ImageIcon } from 'lucide-react';
 import { LoadingSpinner } from '@/components/loading-spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import Image from 'next/image';
 
 const formSchema = z.object({
   text: z.string().min(5, { message: 'Banner text must be at least 5 characters.' }),
   linkUrl: z.string().url({ message: "Please enter a valid URL." }).optional().or(z.literal('')),
+  imageUrl: z.any().optional(),
   backgroundColor: z.string().startsWith('#', { message: "Color must be a hex value." }).length(7, { message: "Color must be a 7-character hex value (e.g., #RRGGBB)." }),
   textColor: z.string().startsWith('#', { message: "Color must be a hex value." }).length(7, { message: "Color must be a 7-character hex value (e.g., #RRGGBB)." }),
   isActive: z.boolean(),
 });
+
+
+const getFileDataURL = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => resolve(e.target?.result as string);
+      reader.onerror = (error) => reject(error);
+      reader.readAsDataURL(file);
+    });
+};
 
 export default function AdminBannersPage() {
   const { toast } = useToast();
@@ -74,6 +86,7 @@ export default function AdminBannersPage() {
     defaultValues: {
       text: '',
       linkUrl: '',
+      imageUrl: undefined,
       backgroundColor: '#10B981',
       textColor: '#FFFFFF',
       isActive: false,
@@ -82,12 +95,17 @@ export default function AdminBannersPage() {
 
   useEffect(() => {
     if (editingBanner) {
-      form.reset(editingBanner);
+      form.reset({
+          ...editingBanner,
+          linkUrl: editingBanner.linkUrl || '',
+          imageUrl: editingBanner.imageUrl, // Keep imageUrl as string for display
+      });
       setDialogOpen(true);
     } else {
       form.reset({
         text: '',
         linkUrl: '',
+        imageUrl: undefined,
         backgroundColor: '#10B981',
         textColor: '#FFFFFF',
         isActive: false,
@@ -121,14 +139,22 @@ export default function AdminBannersPage() {
     setIsSubmitting(true);
     
     try {
+      const bannerData: Partial<Banner> = { ...values };
+
+      if (values.imageUrl instanceof File) {
+        bannerData.imageUrl = await getFileDataURL(values.imageUrl);
+      } else if (editingBanner) {
+        bannerData.imageUrl = editingBanner.imageUrl;
+      }
+      
       if (editingBanner) {
         // Update existing banner
         const bannerRef = doc(firestore, 'banners', editingBanner.id);
-        await updateDoc(bannerRef, values);
+        await updateDoc(bannerRef, bannerData);
         toast({ title: 'Banner Updated!', description: `The banner has been updated.` });
       } else {
         // Create new banner
-        const docRef = await addDoc(collection(firestore, 'banners'), values);
+        const docRef = await addDoc(collection(firestore, 'banners'), bannerData);
         await setDoc(docRef, { id: docRef.id }, { merge: true });
         toast({ title: 'Banner Added!', description: `A new banner has been created.` });
       }
@@ -181,9 +207,9 @@ export default function AdminBannersPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead>Preview</TableHead>
                   <TableHead>Text</TableHead>
                   <TableHead>Link</TableHead>
-                  <TableHead>Colors</TableHead>
                   <TableHead>Active</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
@@ -191,14 +217,17 @@ export default function AdminBannersPage() {
               <TableBody>
                 {banners?.map((banner) => (
                   <TableRow key={banner.id}>
+                    <TableCell>
+                      {banner.imageUrl ? (
+                        <Image src={banner.imageUrl} alt={banner.text} width={120} height={30} className="object-cover rounded-sm h-8" />
+                      ) : (
+                        <div className="w-24 h-8 rounded-sm flex items-center justify-center" style={{ backgroundColor: banner.backgroundColor, color: banner.textColor }}>
+                            <Megaphone className="h-4 w-4" />
+                        </div>
+                      )}
+                    </TableCell>
                     <TableCell className="font-medium max-w-sm truncate">{banner.text}</TableCell>
                     <TableCell className="max-w-xs truncate">{banner.linkUrl || 'None'}</TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-2">
-                        <div className="w-4 h-4 rounded-full border" style={{ backgroundColor: banner.backgroundColor }} />
-                        <div className="w-4 h-4 rounded-full border" style={{ backgroundColor: banner.textColor }} />
-                      </div>
-                    </TableCell>
                     <TableCell>
                       <Switch
                         checked={banner.isActive}
@@ -243,7 +272,7 @@ export default function AdminBannersPage() {
       </div>
 
       <Dialog open={isDialogOpen} onOpenChange={(open) => { if (!open) { setEditingBanner(null); setDialogOpen(false); } else { setDialogOpen(true); }}}>
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>{editingBanner ? 'Edit Banner' : 'Create New Banner'}</DialogTitle>
           </DialogHeader>
@@ -270,6 +299,25 @@ export default function AdminBannersPage() {
                     <FormLabel>Link URL (Optional)</FormLabel>
                     <FormControl>
                       <Input placeholder="/books" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="imageUrl"
+                render={({ field: { onChange } }) => (
+                  <FormItem>
+                    <FormLabel>Background Image (Optional)</FormLabel>
+                     {editingBanner?.imageUrl && (
+                        <div className="my-2">
+                           <p className="text-xs text-muted-foreground mb-1">Current Image:</p>
+                           <Image src={editingBanner.imageUrl} alt="Current banner image" width={200} height={50} className="rounded-md border object-cover"/>
+                        </div>
+                    )}
+                    <FormControl>
+                      <Input type="file" accept="image/*" onChange={(e) => onChange(e.target.files?.[0])} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

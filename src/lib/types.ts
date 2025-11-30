@@ -111,7 +111,7 @@ export type OrderItem = {
 };
 
 export type Order = {
-  id: string;
+  id:string;
   userId: string;
   email: string;
   orderDate: string; // ISO String
@@ -135,6 +135,7 @@ export type Banner = {
   id: string;
   text: string;
   linkUrl?: string;
+  imageUrl?: string;
   backgroundColor: string;
   textColor: string;
   isActive: boolean;

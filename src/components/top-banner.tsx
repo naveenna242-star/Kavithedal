@@ -20,9 +20,11 @@ export function TopBanner() {
     return null;
   }
   
-  const bannerStyle = {
-      backgroundColor: activeBanner.backgroundColor || 'hsl(var(--primary))',
-      color: activeBanner.textColor || 'hsl(var(--primary-foreground))',
+  const bannerStyle = activeBanner.imageUrl ? {
+    color: activeBanner.textColor || 'hsl(var(--primary-foreground))',
+  } : {
+    backgroundColor: activeBanner.backgroundColor || 'hsl(var(--primary))',
+    color: activeBanner.textColor || 'hsl(var(--primary-foreground))',
   };
 
   const content = (
@@ -30,14 +32,25 @@ export function TopBanner() {
   );
 
   return (
-    <div style={bannerStyle} className="relative z-50 flex h-10 items-center justify-center text-sm px-4">
-      {activeBanner.linkUrl ? (
-        <Link href={activeBanner.linkUrl} className="hover:underline">
-          {content}
-        </Link>
-      ) : (
-        content
+    <div style={bannerStyle} className="relative z-50 flex h-10 items-center justify-center text-sm px-4 overflow-hidden">
+      {activeBanner.imageUrl && (
+        <>
+          <div 
+            className="absolute inset-0 bg-cover bg-center" 
+            style={{ backgroundImage: `url(${activeBanner.imageUrl})` }}
+          />
+          <div className="absolute inset-0 bg-black/50" />
+        </>
       )}
+      <div className="relative">
+          {activeBanner.linkUrl ? (
+            <Link href={activeBanner.linkUrl} className="hover:underline">
+              {content}
+            </Link>
+          ) : (
+            content
+          )}
+      </div>
     </div>
   );
 }

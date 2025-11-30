@@ -385,6 +385,7 @@
         "id": { "type": "string" },
         "text": { "type": "string" },
         "linkUrl": { "type": "string" },
+        "imageUrl": { "type": "string", "description": "URL for an optional background image."},
         "backgroundColor": { "type": "string" },
         "textColor": { "type": "string" },
         "isActive": { "type": "boolean" }
