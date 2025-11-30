@@ -174,8 +174,10 @@ export default function BookDetailPage() {
           </div>
 
           <div className="mt-6">
-            <span className="text-3xl font-bold text-primary">₹{book.discountedPrice.toFixed(2)}</span>
-            {book.mrp > book.discountedPrice && (
+            {typeof book.discountedPrice === 'number' && (
+              <span className="text-3xl font-bold text-primary">₹{book.discountedPrice.toFixed(2)}</span>
+            )}
+            {typeof book.mrp === 'number' && typeof book.discountedPrice === 'number' && book.mrp > book.discountedPrice && (
               <span className="ml-3 text-lg text-muted-foreground line-through">₹{book.mrp.toFixed(2)}</span>
             )}
           </div>
