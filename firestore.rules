@@ -262,14 +262,14 @@ service cloud.firestore {
 
     /**
      * @description Manages site-wide promotional banners.
-     *              Publicly readable if active, but only admins can manage them.
+     *              Publicly readable. Admins can manage all banners.
      * @path        /banners/{bannerId}
      * @allow       Any user can read active banners. Admins can manage all banners.
      * @deny        Non-admins cannot create, update, or delete banners.
      * @principle   Provides a way to show site-wide announcements while restricting content management.
      */
     match /banners/{bannerId} {
-      allow get, list: if resource.data.isActive == true || isAdmin();
+      allow get, list: if true;
       allow create, update, delete: if isAdmin();
     }
   }
