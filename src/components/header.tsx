@@ -28,6 +28,7 @@ import {
   Twitter,
   Facebook,
   Instagram,
+  Megaphone,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -59,6 +60,7 @@ const adminNavLinks = [
     { href: '/admin', label: 'Dashboard', icon: Shield },
     { href: '/admin/orders', label: 'Orders', icon: ShoppingBag },
     { href: '/admin/users', label: 'Users', icon: Users },
+    { href: '/admin/banners', label: 'Banners', icon: Megaphone },
     { href: '/admin/slideshow', label: 'Slideshow', icon: GalleryHorizontal },
     { href: '/admin/authors', label: 'Authors', icon: PenSquare },
     { href: '/admin/submissions', label: 'Submissions', icon: FileCheck },
@@ -85,7 +87,7 @@ export function Header() {
   const isHomePage = pathname === '/';
   
   const headerClasses = cn(
-    "sticky top-0 z-50 w-full transition-colors duration-300",
+    "sticky top-0 z-40 w-full transition-colors duration-300", // z-40 to be under banner
     isHomePage
       ? isScrolled
         ? "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b"

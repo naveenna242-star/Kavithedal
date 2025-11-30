@@ -376,6 +376,20 @@
         "facebookUrl": { "type": "string", "description": "URL for the Facebook profile." },
         "instagramUrl": { "type": "string", "description": "URL for the Instagram profile." }
       }
+    },
+    "Banner": {
+      "title": "Banner",
+      "type": "object",
+      "description": "Represents a promotional banner displayed at the top of the site.",
+      "properties": {
+        "id": { "type": "string" },
+        "text": { "type": "string" },
+        "linkUrl": { "type": "string" },
+        "backgroundColor": { "type": "string" },
+        "textColor": { "type": "string" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "text", "isActive"]
     }
   },
   "auth": {
@@ -602,6 +616,22 @@
           },
           "description": "Stores social media links for the website footer. Publicly readable, admin-writable.",
           "params": []
+        }
+      },
+      {
+        "path": "/banners/{bannerId}",
+        "definition": {
+          "entityName": "Banner",
+          "schema": {
+            "$ref": "#/backend/entities/Banner"
+          },
+          "description": "Stores promotional banners. Publicly readable if active, admin-writable.",
+          "params": [
+            {
+              "name": "bannerId",
+              "description": "Unique identifier for the banner."
+            }
+          ]
         }
       }
     ],

@@ -45,6 +45,7 @@ export {
     Facebook,
     Instagram,
     Download,
+    Megaphone,
 } from 'lucide-react';
 
     

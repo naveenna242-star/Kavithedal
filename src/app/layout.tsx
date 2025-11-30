@@ -11,6 +11,7 @@ import { WishlistProvider } from '@/context/wishlist-context';
 import { WhatsAppButton } from '@/components/whatsapp-button';
 import { usePathname } from 'next/navigation';
 import { Header } from '@/components/header';
+import { TopBanner } from '@/components/top-banner';
 
 export default function RootLayout({
   children,
@@ -36,6 +37,7 @@ export default function RootLayout({
             <WishlistProvider>
               <CartProvider>
                 <div className="min-h-screen flex flex-col overflow-x-hidden">
+                  <TopBanner />
                   <Header />
                   <main className="flex-1">
                     <div className="animate-slide-down-and-fade-in">

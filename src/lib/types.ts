@@ -130,4 +130,13 @@ export type AuthorSubmission = {
   status: 'pending' | 'approved' | 'declined';
   submittedAt: string; // ISO String
 };
+
+export type Banner = {
+  id: string;
+  text: string;
+  linkUrl?: string;
+  backgroundColor: string;
+  textColor: string;
+  isActive: boolean;
+};
     
