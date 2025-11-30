@@ -42,7 +42,7 @@ export default function BookDetailPage() {
   const { data: book, isLoading: isLoadingBook } = useDoc<Book>(bookRef);
 
   const categoriesQuery = useMemoFirebase(() => {
-    if (!firestore || !book || book.categoryIds.length === 0) return null;
+    if (!firestore || !book || !book.categoryIds || book.categoryIds.length === 0) return null;
     return query(collection(firestore, 'categories'), where('id', 'in', book.categoryIds));
   }, [firestore, book]);
   const { data: categories, isLoading: isLoadingCategories } = useCollection<Category>(categoriesQuery);
@@ -54,7 +54,7 @@ export default function BookDetailPage() {
   const { data: reviews, isLoading: isLoadingReviews } = useCollection<Review>(reviewsQuery);
 
   const relatedBooksQuery = useMemoFirebase(() => {
-    if (!firestore || !book || book.categoryIds.length === 0) return null;
+    if (!firestore || !book || !book.categoryIds || book.categoryIds.length === 0) return null;
     return query(
       collection(firestore, 'books'),
       where('categoryIds', 'array-contains-any', book.categoryIds),
