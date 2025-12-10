@@ -121,41 +121,33 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative w-full h-[60vh] min-h-[400px] md:h-[70vh] flex items-center justify-center overflow-hidden bg-background">
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-transparent to-background z-10" />
-
-        {isLoadingSlideshow ? (
-          <BookLoader />
+      <section className="relative bg-muted w-full h-[60vh] min-h-[500px] md:h-[70vh] flex items-center justify-center overflow-hidden">
+        {slideshowImages && slideshowImages.length > 0 ? (
+          <>
+            <Image
+              src={slideshowImages[activeSlide].imageUrl}
+              alt={slideshowImages[activeSlide].altText}
+              fill
+              priority
+              className="object-cover transition-opacity duration-1000 ease-in-out"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent z-10" />
+            <div className="relative z-20 text-center text-white p-4">
+              <h1 className="font-headline text-5xl md:text-7xl font-bold drop-shadow-2xl">
+                {slideshowImages[activeSlide].altText}
+              </h1>
+              <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto drop-shadow-xl">
+                Discover your next great read.
+              </p>
+              <Button asChild size="lg" className="mt-8 animate-float">
+                <Link href={slideshowImages[activeSlide].linkUrl || "/books"}>
+                  Explore Now
+                </Link>
+              </Button>
+            </div>
+          </>
         ) : (
-          <div className="book-gallery h-full w-full">
-            {slideshowImages?.map((image, i) => (
-              <div
-                key={image.id}
-                className="gallery-book-wrapper"
-                data-active={i === activeSlide}
-              >
-                <div className="gallery-book-perspective">
-                  <div className="gallery-book">
-                    <Image
-                      src={image.imageUrl}
-                      alt={image.altText}
-                      fill
-                      className="gallery-book-cover"
-                      priority={i === 0}
-                    />
-                    <div className="gallery-book-content">
-                      <h2 className="gallery-book-title">{image.altText}</h2>
-                      {image.linkUrl && (
-                        <Button asChild variant="secondary">
-                          <Link href={image.linkUrl}>View Details</Link>
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <BookLoader />
         )}
       </section>
 
