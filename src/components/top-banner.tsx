@@ -32,7 +32,7 @@ export function TopBanner() {
   );
 
   return (
-    <div style={bannerStyle} className="relative z-50 flex h-14 items-center justify-center text-base px-4 overflow-hidden">
+    <div style={bannerStyle} className="relative z-50 flex h-16 items-center justify-center text-base px-4 overflow-hidden">
       {activeBanner.imageUrl && (
         <>
           <div 
