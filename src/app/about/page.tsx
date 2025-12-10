@@ -6,28 +6,29 @@ import type { AboutAuthor } from '@/lib/types';
 import { collection } from 'firebase/firestore';
 import Image from 'next/image';
 import { LoadingSpinner } from '@/components/loading-spinner';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 
-function AuthorCard({ author }: { author: AboutAuthor }) {
+function AuthorRow({ author, index }: { author: AboutAuthor; index: number }) {
+  const isEven = index % 2 === 0;
+
   return (
-    <Card className="text-center overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
-        <div className="relative aspect-square w-full">
-            <Image
-                src={author.imageUrl}
-                alt={`Photo of ${author.name}`}
-                fill
-                className="object-cover"
-            />
-        </div>
-        <CardHeader>
-            <CardTitle className="font-headline text-xl">{author.name}</CardTitle>
-        </CardHeader>
-        <CardContent>
-            <p className="text-sm text-muted-foreground">{author.bio}</p>
-        </CardContent>
-    </Card>
+    <div className="grid md:grid-cols-2 items-center gap-8 md:gap-12">
+      <div className={cn("relative aspect-square w-full rounded-lg shadow-lg overflow-hidden", isEven ? 'md:order-1' : 'md:order-2')}>
+        <Image
+          src={author.imageUrl}
+          alt={`Photo of ${author.name}`}
+          fill
+          className="object-cover"
+        />
+      </div>
+      <div className={cn("space-y-4", isEven ? 'md:order-2' : 'md:order-1')}>
+        <h2 className="font-headline text-3xl font-bold text-primary">{author.name}</h2>
+        <p className="text-muted-foreground leading-relaxed">{author.bio}</p>
+      </div>
+    </div>
   );
 }
+
 
 export default function AboutPage() {
   const firestore = useFirestore();
@@ -41,9 +42,9 @@ export default function AboutPage() {
   return (
     <div className="container mx-auto px-4 py-12 md:py-20">
        {authors && authors.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {authors.map((author) => (
-                <AuthorCard key={author.id} author={author} />
+        <div className="space-y-16 md:space-y-24">
+            {authors.map((author, index) => (
+                <AuthorRow key={author.id} author={author} index={index} />
             ))}
         </div>
       ) : (
