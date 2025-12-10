@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
@@ -20,19 +19,21 @@ export function TopBanner() {
     return null;
   }
   
-  const bannerStyle = activeBanner.imageUrl ? {
+  const bannerStyle: React.CSSProperties = activeBanner.imageUrl ? {
     color: activeBanner.textColor || 'hsl(var(--primary-foreground))',
+    minHeight: '80px',
   } : {
     backgroundColor: activeBanner.backgroundColor || 'hsl(var(--primary))',
     color: activeBanner.textColor || 'hsl(var(--primary-foreground))',
+    minHeight: '80px',
   };
 
   const content = (
-    <p className="font-medium text-base">{activeBanner.text}</p>
+    <p className="font-medium text-lg">{activeBanner.text}</p>
   );
 
   return (
-    <div style={bannerStyle} className="relative z-50 flex h-16 items-center justify-center px-4 overflow-hidden">
+    <div style={bannerStyle} className="relative z-50 flex items-center justify-center px-4 overflow-hidden">
       {activeBanner.imageUrl && (
         <>
           <div 
@@ -42,7 +43,7 @@ export function TopBanner() {
           <div className="absolute inset-0 bg-black/50" />
         </>
       )}
-      <div className="relative">
+      <div className="relative text-center">
           {activeBanner.linkUrl ? (
             <Link href={activeBanner.linkUrl} className="hover:underline">
               {content}
