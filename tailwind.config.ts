@@ -109,10 +109,10 @@ export default {
         },
         'pulse-glow': {
           '0%, 100%': {
-            filter: 'drop-shadow(0 0 3px hsl(var(--primary) / 0.6))',
+            boxShadow: '0 0 5px hsl(var(--accent)), 0 0 10px hsl(var(--accent))',
           },
           '50%': {
-            filter: 'drop-shadow(0 0 6px hsl(var(--primary) / 1))',
+            boxShadow: '0 0 15px hsl(var(--accent)), 0 0 25px hsl(var(--accent))',
           },
         },
         'float': {
