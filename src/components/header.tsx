@@ -157,14 +157,15 @@ export function Header() {
     <Link
       href={href}
       className={cn(
-        'relative text-lg font-medium transition-colors hover:text-primary',
-        pathname === href ? 'text-primary' : `${navTextClasses}/80`,
+        'group relative text-lg font-medium transition-colors hover:text-primary',
+        pathname === href ? 'text-primary' : `${navTextClasses}/80`
       )}
     >
       {children}
-      {pathname === href && (
-        <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary"></span>
-      )}
+       <span className={cn(
+        "absolute -bottom-1 left-0 w-full h-0.5 bg-primary transform transition-transform duration-300 ease-out",
+        pathname === href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+      )}></span>
     </Link>
   );
 
