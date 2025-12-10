@@ -1,54 +1,91 @@
+
 'use client';
 
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, where, limit } from 'firebase/firestore';
+import { collection, query, where } from 'firebase/firestore';
 import type { Banner } from '@/lib/types';
 import Link from 'next/link';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+import React from 'react';
 
 export function TopBanner() {
   const firestore = useFirestore();
   const bannerQuery = useMemoFirebase(
-    () => query(collection(firestore, 'banners'), where('isActive', '==', true), limit(1)),
+    () => query(collection(firestore, 'banners'), where('isActive', '==', true)),
     [firestore]
   );
   const { data: banners, isLoading } = useCollection<Banner>(bannerQuery);
-
-  const activeBanner = banners?.[0];
-
-  if (isLoading || !activeBanner) {
-    return null;
-  }
-  
-  const bannerStyle: React.CSSProperties = {
-    backgroundColor: activeBanner.imageUrl ? undefined : (activeBanner.backgroundColor || 'hsl(var(--primary))'),
-    color: activeBanner.textColor || 'hsl(var(--primary-foreground))',
-    minHeight: activeBanner.height && activeBanner.height > 0 ? `${activeBanner.height}px` : '80px',
-  };
-
-  const content = (
-    <p className="font-medium text-lg">{activeBanner.text}</p>
+  const autoplay = React.useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true })
   );
 
-  return (
-    <div style={bannerStyle} className="relative z-50 flex items-center justify-center px-4 overflow-hidden">
-      {activeBanner.imageUrl && (
-        <>
-          <div 
-            className="absolute inset-0 bg-cover bg-center" 
-            style={{ backgroundImage: `url(${activeBanner.imageUrl})` }}
-          />
-          <div className="absolute inset-0 bg-black/50" />
-        </>
-      )}
-      <div className="relative text-center">
-          {activeBanner.linkUrl ? (
-            <Link href={activeBanner.linkUrl} className="hover:underline">
-              {content}
-            </Link>
-          ) : (
-            content
-          )}
+  if (isLoading || !banners || banners.length === 0) {
+    return null;
+  }
+
+  const BannerContent = ({ banner }: { banner: Banner }) => {
+    const bannerStyle: React.CSSProperties = {
+      backgroundColor: banner.imageUrl ? undefined : (banner.backgroundColor || 'hsl(var(--primary))'),
+      color: banner.textColor || 'hsl(var(--primary-foreground))',
+      minHeight: banner.height && banner.height > 0 ? `${banner.height}px` : '80px',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      position: 'relative',
+      overflow: 'hidden',
+      width: '100%'
+    };
+
+    const content = (
+      <p className="font-medium text-lg">{banner.text}</p>
+    );
+
+    return (
+      <div style={bannerStyle}>
+        {banner.imageUrl && (
+          <>
+            <div 
+              className="absolute inset-0 bg-cover bg-center" 
+              style={{ backgroundImage: `url(${banner.imageUrl})` }}
+            />
+            <div className="absolute inset-0 bg-black/50" />
+          </>
+        )}
+        <div className="relative text-center">
+            {banner.linkUrl ? (
+              <Link href={banner.linkUrl} className="hover:underline">
+                {content}
+              </Link>
+            ) : (
+              content
+            )}
+        </div>
       </div>
+    );
+  }
+
+  return (
+    <div className="relative z-50">
+        <Carousel
+            opts={{
+                loop: true,
+            }}
+            plugins={[autoplay.current]}
+            className="w-full"
+        >
+            <CarouselContent>
+                {banners.map((banner) => (
+                <CarouselItem key={banner.id}>
+                    <BannerContent banner={banner} />
+                </CarouselItem>
+                ))}
+            </CarouselContent>
+        </Carousel>
     </div>
   );
 }
