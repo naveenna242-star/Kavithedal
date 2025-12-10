@@ -124,13 +124,19 @@ export default function Home() {
       <section className="relative bg-muted w-full h-[60vh] min-h-[500px] md:h-[70vh] flex items-center justify-center overflow-hidden">
         {slideshowImages && slideshowImages.length > 0 ? (
           <>
-            <Image
-              src={slideshowImages[activeSlide].imageUrl}
-              alt={slideshowImages[activeSlide].altText}
-              fill
-              priority
-              className="object-cover transition-opacity duration-1000 ease-in-out"
-            />
+             {slideshowImages.map((image, index) => (
+                <Image
+                    key={image.id}
+                    src={image.imageUrl}
+                    alt={image.altText}
+                    fill
+                    priority={index === 0}
+                    className={cn(
+                        "object-cover transition-opacity duration-1000 ease-in-out animate-ken-burns",
+                        activeSlide === index ? 'opacity-100' : 'opacity-0'
+                    )}
+                />
+            ))}
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent z-10" />
             <div className="relative z-20 text-center text-white p-4">
               <h1 className="font-headline text-5xl md:text-7xl font-bold drop-shadow-2xl">

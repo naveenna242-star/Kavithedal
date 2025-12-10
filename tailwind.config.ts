@@ -123,6 +123,16 @@ export default {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-100%)' },
         },
+        'ken-burns': {
+            '0%': {
+                transform: 'scale(1) translate(0, 0)',
+                transformOrigin: 'center'
+            },
+            '100%': {
+                transform: 'scale(1.1) translate(2%, 2%)',
+                transformOrigin: 'center'
+            }
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -133,6 +143,7 @@ export default {
         'pulse-glow': 'pulse-glow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'float': 'float 3s ease-in-out infinite',
         'infinite-scroll': 'infinite-scroll 40s linear infinite',
+        'ken-burns': 'ken-burns 20s ease-out forwards infinite',
       },
     },
   },
