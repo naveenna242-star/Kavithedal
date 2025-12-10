@@ -136,14 +136,6 @@ export default function Home() {
               <h1 className="font-headline text-5xl md:text-7xl font-bold drop-shadow-2xl">
                 {slideshowImages[activeSlide].altText}
               </h1>
-              <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto drop-shadow-xl">
-                Discover your next great read.
-              </p>
-              <Button asChild size="lg" className="mt-8 animate-float">
-                <Link href={slideshowImages[activeSlide].linkUrl || "/books"}>
-                  Explore Now
-                </Link>
-              </Button>
             </div>
           </>
         ) : (
