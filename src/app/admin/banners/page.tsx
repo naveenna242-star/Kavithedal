@@ -46,6 +46,7 @@ const formSchema = z.object({
   imageUrl: z.any().optional(),
   backgroundColor: z.string().startsWith('#', { message: "Color must be a hex value." }).length(7, { message: "Color must be a 7-character hex value (e.g., #RRGGBB)." }),
   textColor: z.string().startsWith('#', { message: "Color must be a hex value." }).length(7, { message: "Color must be a 7-character hex value (e.g., #RRGGBB)." }),
+  height: z.coerce.number().positive({ message: 'Height must be a positive number.' }).optional(),
   isActive: z.boolean(),
 });
 
@@ -89,6 +90,7 @@ export default function AdminBannersPage() {
       imageUrl: undefined,
       backgroundColor: '#10B981',
       textColor: '#FFFFFF',
+      height: 80,
       isActive: false,
     },
   });
@@ -99,6 +101,7 @@ export default function AdminBannersPage() {
           ...editingBanner,
           linkUrl: editingBanner.linkUrl || '',
           imageUrl: editingBanner.imageUrl, // Keep imageUrl as string for display
+          height: editingBanner.height || 80,
       });
       setDialogOpen(true);
     } else {
@@ -108,6 +111,7 @@ export default function AdminBannersPage() {
         imageUrl: undefined,
         backgroundColor: '#10B981',
         textColor: '#FFFFFF',
+        height: 80,
         isActive: false,
       });
     }
@@ -272,12 +276,12 @@ export default function AdminBannersPage() {
       </div>
 
       <Dialog open={isDialogOpen} onOpenChange={(open) => { if (!open) { setEditingBanner(null); setDialogOpen(false); } else { setDialogOpen(true); }}}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>{editingBanner ? 'Edit Banner' : 'Create New Banner'}</DialogTitle>
           </DialogHeader>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4 max-h-[80vh] overflow-y-auto px-2">
               <FormField
                 control={form.control}
                 name="text"
@@ -322,6 +326,19 @@ export default function AdminBannersPage() {
                     <FormMessage />
                   </FormItem>
                 )}
+              />
+               <FormField
+                  control={form.control}
+                  name="height"
+                  render={({ field }) => (
+                  <FormItem>
+                      <FormLabel>Banner Height (px)</FormLabel>
+                      <FormControl>
+                        <Input type="number" placeholder="e.g., 80" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                  </FormItem>
+                  )}
               />
               <div className="grid grid-cols-2 gap-4">
                  <FormField
@@ -374,7 +391,7 @@ export default function AdminBannersPage() {
                   </FormItem>
                 )}
               />
-               <DialogFooter>
+               <DialogFooter className="mt-4 pt-4 border-t sticky bottom-0 bg-background z-10">
                   <DialogClose asChild>
                     <Button type="button" variant="outline">Cancel</Button>
                   </DialogClose>

@@ -400,6 +400,7 @@
         "imageUrl": { "type": "string", "description": "URL for an optional background image."},
         "backgroundColor": { "type": "string" },
         "textColor": { "type": "string" },
+        "height": { "type": "number", "description": "The height of the banner in pixels." },
         "isActive": { "type": "boolean" }
       },
       "required": ["id", "text", "isActive"]

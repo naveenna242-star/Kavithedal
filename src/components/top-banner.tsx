@@ -19,13 +19,10 @@ export function TopBanner() {
     return null;
   }
   
-  const bannerStyle: React.CSSProperties = activeBanner.imageUrl ? {
+  const bannerStyle: React.CSSProperties = {
+    backgroundColor: activeBanner.imageUrl ? undefined : (activeBanner.backgroundColor || 'hsl(var(--primary))'),
     color: activeBanner.textColor || 'hsl(var(--primary-foreground))',
-    minHeight: '80px',
-  } : {
-    backgroundColor: activeBanner.backgroundColor || 'hsl(var(--primary))',
-    color: activeBanner.textColor || 'hsl(var(--primary-foreground))',
-    minHeight: '80px',
+    minHeight: activeBanner.height && activeBanner.height > 0 ? `${activeBanner.height}px` : '80px',
   };
 
   const content = (

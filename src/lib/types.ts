@@ -145,6 +145,7 @@ export type Banner = {
   imageUrl?: string;
   backgroundColor: string;
   textColor: string;
+  height?: number;
   isActive: boolean;
 };
     
