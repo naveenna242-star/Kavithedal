@@ -48,7 +48,7 @@ function PinnedAuthorsSection() {
           Featured Authors
         </h2>
         <div className="w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-200px),transparent_100%)]">
-            <ul className="flex items-center justify-center md:justify-start [&_li]:mx-8 [&_img]:max-w-none animate-infinite-scroll">
+            <ul className="flex items-center justify-center md:justify-start [&_li]:mx-8 [&_img]:max-w-none">
                 {duplicatedAuthors.map((author, index) => (
                    <li key={`${author.id}-${index}`}>
                      <Link href={`/books?search=${encodeURIComponent(author.name)}`} className="group">
@@ -68,7 +68,7 @@ function PinnedAuthorsSection() {
                    </li>
                 ))}
             </ul>
-             <ul className="flex items-center justify-center md:justify-start [&_li]:mx-8 [&_img]:max-w-none animate-infinite-scroll" aria-hidden="true">
+             <ul className="flex items-center justify-center md:justify-start [&_li]:mx-8 [&_img]:max-w-none" aria-hidden="true">
                 {duplicatedAuthors.map((author, index) => (
                    <li key={`${author.id}-dup-${index}`}>
                      <Link href={`/books?search=${encodeURIComponent(author.name)}`} className="group">
@@ -169,7 +169,7 @@ export default function Home() {
           </h2>
           {isLoadingCategories ? (
              <div className="w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-200px),transparent_100%)]">
-                 <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4 animate-infinite-scroll">
+                 <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4">
                     {[...Array(6)].map((_, i) => (
                       <li key={i}><div className="w-[180px] h-[270px] bg-muted rounded-lg" /></li>
                     ))}
@@ -177,14 +177,14 @@ export default function Home() {
              </div>
           ) : (
              <div className="w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-200px),transparent_100%)]">
-                <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4 animate-infinite-scroll">
+                <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4">
                     {featuredCategories?.map((category) => (
                         <li key={category.id} className="w-[180px]">
                             <CategoryCard category={category} />
                         </li>
                     ))}
                 </ul>
-                <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4 animate-infinite-scroll" aria-hidden="true">
+                <ul className="flex items-center justify-center md:justify-start [&_li]:mx-4" aria-hidden="true">
                     {featuredCategories?.map((category) => (
                         <li key={`${category.id}-dup`} className="w-[180px]">
                             <CategoryCard category={category} />

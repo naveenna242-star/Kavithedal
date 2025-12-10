@@ -115,14 +115,6 @@ export default {
             boxShadow: '0 0 15px hsl(var(--accent)), 0 0 25px hsl(var(--accent))',
           },
         },
-        'float': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-5px)' },
-        },
-        'infinite-scroll': {
-          from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(-100%)' },
-        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -131,8 +123,6 @@ export default {
         'gradient-rotate': 'gradient-rotate 20s linear infinite',
         'move-particles': 'move-particles 20s linear infinite',
         'pulse-glow': 'pulse-glow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 3s ease-in-out infinite',
-        'infinite-scroll': 'infinite-scroll 50s linear infinite',
       },
     },
   },
