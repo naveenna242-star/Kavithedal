@@ -4,55 +4,55 @@
 
 @layer base {
   :root {
-    --background: 216 67% 97%; /* #F5F7FA */
-    --foreground: 220 70% 14%; /* #0A1A3A */
+    --background: 250 100% 98%; /* #F5F3FF */
+    --foreground: 244 47% 20%; /* #1E1B4B */
 
     --card: 0 0% 100%;
-    --card-foreground: 220 70% 14%;
+    --card-foreground: 244 47% 20%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 70% 14%;
+    --popover-foreground: 244 47% 20%;
 
-    --primary: 220 70% 14%; /* #0A1A3A */
-    --primary-foreground: 215 28% 90%; /* #E2E8F0 */
+    --primary: 259 69% 50%; /* #6D28D9 */
+    --primary-foreground: 273 100% 96%; /* #F3E8FF */
 
-    --secondary: 223 64% 33%; /* #1E3A8A */
-    --secondary-foreground: 215 28% 90%;
+    --secondary: 255 90% 66%; /* #8B5CF6 */
+    --secondary-foreground: 273 100% 96%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 250 60% 96%;
+    --muted-foreground: 250 10% 45%;
 
-    --accent: 45 65% 52%; /* #D4AF37 */
-    --accent-foreground: 220 70% 14%;
+    --accent: 276 96% 75%; /* #C084FC */
+    --accent-foreground: 244 47% 20%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 45 65% 52%;
+    --border: 250 30% 91%;
+    --input: 250 30% 91%;
+    --ring: 259 69% 50%;
     --radius: 0.5rem;
   }
   .dark {
-    --background: 222 47% 11%; /* #0F172A */
-    --foreground: 215 28% 90%; /* #E2E8F0 */
-    --card: 222 47% 11%;
-    --card-foreground: 215 28% 90%;
-    --popover: 222 47% 11%;
-    --popover-foreground: 215 28% 90%;
-    --primary: 220 70% 14%; /* #0A1A3A - Kept for consistency */
-    --primary-foreground: 215 28% 90%;
-    --secondary: 223 64% 33%; /* #1E3A8A */
-    --secondary-foreground: 215 28% 90%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 218 10% 65%;
-    --accent: 45 65% 52%; /* #D4AF37 */
-    --accent-foreground: 220 70% 14%;
+    --background: 244 47% 20%; /* #1E1B4B */
+    --foreground: 273 100% 96%; /* #F3E8FF */
+    --card: 244 47% 20%;
+    --card-foreground: 273 100% 96%;
+    --popover: 244 47% 20%;
+    --popover-foreground: 273 100% 96%;
+    --primary: 259 69% 50%;
+    --primary-foreground: 273 100% 96%;
+    --secondary: 255 90% 66%;
+    --secondary-foreground: 273 100% 96%;
+    --muted: 244 30% 25%;
+    --muted-foreground: 273 20% 70%;
+    --accent: 276 96% 75%;
+    --accent-foreground: 244 47% 20%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 45 65% 52%;
+    --border: 244 30% 25%;
+    --input: 244 30% 25%;
+    --ring: 276 96% 75%;
   }
 }
 
@@ -61,179 +61,6 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-bold;
+    @apply bg-background text-foreground;
   }
-}
-
-.book-loader {
-  perspective: 1200px;
-}
-
-.book {
-  width: 100px;
-  height: 150px;
-  position: relative;
-  transform-style: preserve-3d;
-  animation: book-rotation 4s infinite linear;
-  transform: rotateY(-30deg);
-}
-
-.page {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
-  transform-origin: left center;
-  animation: page-turn 2s infinite cubic-bezier(0.6, 0, 0.4, 1);
-  box-shadow: inset 5px 0 15px -5px rgba(0,0,0,0.1);
-}
-
-.page:nth-child(1) { animation-delay: 0s; }
-.page:nth-child(2) { animation-delay: -0.2s; }
-.page:nth-child(3) { animation-delay: -0.4s; }
-.page:nth-child(4) { animation-delay: -0.6s; }
-.page:nth-child(5) { animation-delay: -0.8s; }
-.page:nth-child(6) { animation-delay: -1s; }
-
-
-.book-cover {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: hsl(var(--primary));
-  transform: translateZ(-2px);
-  border-radius: 0 4px 4px 0;
-  box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
-}
-
-@keyframes book-rotation {
-  0% {
-    transform: rotateY(-30deg);
-  }
-  50% {
-    transform: rotateY(0deg);
-  }
-  100% {
-    transform: rotateY(-30deg);
-  }
-}
-
-@keyframes page-turn {
-  0%, 15% {
-    transform: rotateY(0deg);
-  }
-  85%, 100% {
-    transform: rotateY(-180deg);
-  }
-}
-
-
-.book-card {
-  transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.1, 0.7, 0.3, 1), box-shadow 0.5s ease-out;
-}
-
-.book-card:hover {
-  transform: rotateY(15deg) rotateX(5deg) scale(1.05);
-  box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.2);
-}
-
-
-.image-zoom {
-  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.group:hover .image-zoom {
-  transform: scale(1.1);
-}
-
-/* Book Gallery Styles */
-.book-gallery {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  gap: 0.5rem;
-  padding: 1rem;
-  perspective: 1200px;
-}
-
-.gallery-book-wrapper {
-  flex: 1;
-  transition: flex 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
-  position: relative;
-}
-
-.gallery-book-wrapper[data-active="true"] {
-  flex: 4;
-}
-
-.gallery-book-perspective {
-  perspective: 800px;
-  width: 100%;
-  height: 100%;
-}
-
-.gallery-book {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
-  transform: rotateY(-35deg);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 
-    -5px 5px 15px rgba(0, 0, 0, 0.1),
-    -10px 10px 30px rgba(0, 0, 0, 0.1);
-}
-
-.gallery-book-wrapper[data-active="true"] .gallery-book {
-  transform: rotateY(0deg);
-}
-
-.gallery-book-wrapper:not([data-active="true"]):hover .gallery-book {
-  transform: rotateY(-15deg);
-}
-
-
-.gallery-book-cover {
-  object-fit: cover;
-  transition: transform 0.5s ease-out;
-}
-
-.gallery-book-wrapper[data-active="true"] .gallery-book-cover {
-  transform: scale(1.05);
-}
-
-
-.gallery-book-content {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 1.5rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
-  color: white;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s 0.2s ease, transform 0.5s 0.2s ease;
-  z-index: 2;
-}
-
-.gallery-book-wrapper[data-active="true"] .gallery-book-content {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.gallery-book-title {
-  font-family: "Playfair Display", serif;
-  font-weight: 700;
-  font-size: 1.75rem;
-  margin-bottom: 0.5rem;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
