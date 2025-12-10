@@ -69,18 +69,19 @@
 @layer components {
   /* 3D Book Card Animation */
   .book-card {
+    transition: transform 0.4s ease;
     transform-style: preserve-3d;
-    transition: transform 0.5s;
-    transform-origin: left center;
+    perspective: 1000px;
   }
   .book-card:hover {
-    transform: perspective(1000px) rotateY(25deg);
+    transform: scale(1.05) rotateX(10deg) rotateY(-10deg);
   }
   .image-zoom {
-    transition: transform 0.3s ease-in-out;
+    transition: transform 0.4s ease;
+    transform-style: preserve-3d;
   }
   .book-card:hover .image-zoom {
-    transform: scale(1.1);
+    transform: translateZ(30px);
   }
 
   /* 3D Book Loader Animation */
