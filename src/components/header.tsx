@@ -70,10 +70,15 @@ const adminNavLinks = [
 ]
 
 export function Header() {
-  const pathname = usePathname();
+  const currentPath = usePathname();
+  const [pathname, setPathname] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
   const logoUrl = "https://i.imgur.com/gOFq3Iu.png";
   const logoDescription = "Kavithedal Logo";
+
+  useEffect(() => {
+    setPathname(currentPath);
+  }, [currentPath]);
 
 
   useEffect(() => {
