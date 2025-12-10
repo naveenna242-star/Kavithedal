@@ -28,11 +28,11 @@ export function TopBanner() {
   };
 
   const content = (
-    <p className="font-medium">{activeBanner.text}</p>
+    <p className="font-medium text-base">{activeBanner.text}</p>
   );
 
   return (
-    <div style={bannerStyle} className="relative z-50 flex h-16 items-center justify-center text-base px-4 overflow-hidden">
+    <div style={bannerStyle} className="relative z-50 flex h-16 items-center justify-center px-4 overflow-hidden">
       {activeBanner.imageUrl && (
         <>
           <div 
