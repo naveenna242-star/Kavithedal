@@ -133,7 +133,6 @@ export default function Home() {
                 key={image.id}
                 className="gallery-book-wrapper"
                 data-active={i === activeSlide}
-                onMouseEnter={() => setActiveSlide(i)}
               >
                 <div className="gallery-book-perspective">
                   <div className="gallery-book">
