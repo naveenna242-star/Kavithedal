@@ -37,6 +37,13 @@ export type AboutPageContent = {
     imageUrl: string;
 };
 
+export type AboutAuthor = {
+    id: string;
+    name: string;
+    bio: string;
+    imageUrl: string;
+}
+
 export type SocialLinks = {
     twitterUrl?: string;
     facebookUrl?: string;
@@ -140,4 +147,6 @@ export type Banner = {
   textColor: string;
   isActive: boolean;
 };
+    
+
     

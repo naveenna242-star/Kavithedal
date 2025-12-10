@@ -233,6 +233,19 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    /**
+     * @description Manages authors featured on the About Us page.
+     *              Publicly readable, but only admins can manage them.
+     * @path        /aboutAuthors/{authorId}
+     * @allow       Any user can read the author profiles for the About page.
+     * @deny        Only an admin can write or update this content.
+     * @principle   Allows for a dynamic 'About Us' team page, managed by admins.
+     */
+    match /aboutAuthors/{authorId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
      /**
      * @description Manages author submissions for admin approval.
      *              Anyone can create a submission, but only admins can view and modify them.
@@ -274,3 +287,5 @@ service cloud.firestore {
     }
   }
 }
+
+    

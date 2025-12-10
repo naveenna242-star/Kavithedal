@@ -367,6 +367,18 @@
         },
         "required": ["title", "description", "imageUrl"]
     },
+     "AboutAuthor": {
+        "title": "AboutAuthor",
+        "type": "object",
+        "description": "Represents an author featured on the About Us page.",
+        "properties": {
+            "id": { "type": "string" },
+            "name": { "type": "string" },
+            "bio": { "type": "string" },
+            "imageUrl": { "type": "string" }
+        },
+        "required": ["id", "name", "bio", "imageUrl"]
+    },
     "SocialLinks": {
       "title": "SocialLinks",
       "type": "object",
@@ -609,6 +621,22 @@
         }
       },
       {
+        "path": "/aboutAuthors/{authorId}",
+        "definition": {
+          "entityName": "AboutAuthor",
+          "schema": {
+            "$ref": "#/backend/entities/AboutAuthor"
+          },
+          "description": "Stores author profiles for the 'About Us' page. Publicly readable, admin-writable.",
+          "params": [
+            {
+              "name": "authorId",
+              "description": "Unique identifier for the about page author."
+            }
+          ]
+        }
+      },
+      {
         "path": "/siteContent/socialLinks",
         "definition": {
           "entityName": "SocialLinks",
@@ -639,3 +667,5 @@
     "reasoning": "The Firestore data structure is designed to support the book selling website 'Kavithedal' with a focus on secure and efficient data access. The structure adheres to Authorization Independence by denormalizing necessary authorization data, enabling secure `list` operations (QAPs), and utilizing structural segregation for simplified security rules.\n\n1.  **Books & Categories:** Books are stored in a top-level `/books` collection. Each book document includes a `categoryIds` array to reference the categories it belongs to. Categories are stored in the `/categories` collection. This facilitates easy browsing and filtering.\n2.  **User Data:** User data, including the `isAdmin` flag, is stored in `/users/{userId}`. This path-based ownership ensures that only the user or an admin can access user-specific information. The `isAdmin` attribute is included to simply the rule evaluation.\n3.  **Cart Items:** Cart items are stored in `/users/{userId}/cartItems/{cartItemId}`. This hierarchical structure provides path-based ownership, ensuring that only the user can access their cart items. \n4.  **Orders & Order Items:**  Orders are stored in `/users/{userId}/orders/{orderId}`, with order items nested under each order in `/users/{userId}/orders/{orderId}/orderItems/{orderItemId}`.  This hierarchical structure enforces ownership and allows retrieval of order history per user.  This structure also makes it easy to calculate `totalAmount` inside Order documents. No complex aggregations are needed.\n5.  **Slideshow Images:** Slideshow images are stored in a top-level `/slideshowImages` collection. This allows for easy management of slideshow content by admins.\n\n**Authorization Independence & QAPs:**\n*   The structure avoids `get()` calls in security rules by storing the `isAdmin` flag directly in the user document. This ensures authorization decisions can be made independently without relying on hierarchical data access.\n*   QAPs are achieved through structural segregation.  Public data like books and categories are in top-level collections with appropriate rules for read access. User-specific data resides in collections under `/users/{userId}`, enforcing clear ownership and secure listing.\n\nThis design ensures scalability, security, and debuggability by adhering to the core design principles and strategy mandates."
   }
 }
+
+    
