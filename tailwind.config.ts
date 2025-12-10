@@ -119,11 +119,6 @@ export default {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-5px)' },
         },
-        'background-gradient': {
-          '0%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-          '100%': { backgroundPosition: '0% 50%' },
-        },
         'infinite-scroll': {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-100%)' },
@@ -137,11 +132,7 @@ export default {
         'move-particles': 'move-particles 20s linear infinite',
         'pulse-glow': 'pulse-glow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'float': 'float 3s ease-in-out infinite',
-        'background-gradient': 'background-gradient 15s ease infinite',
         'infinite-scroll': 'infinite-scroll 50s linear infinite',
-      },
-      backgroundSize: {
-        '400': '400% 400%',
       },
     },
   },
