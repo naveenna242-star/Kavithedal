@@ -19,10 +19,10 @@ export function Footer() {
 
   return (
     <footer className="bg-secondary text-secondary-foreground">
-      <div className="container mx-auto px-4 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+      <div className="container mx-auto px-4 py-16 md:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
           {/* Column 1: About */}
-          <div className="space-y-4">
+          <div className="space-y-4 rounded-lg bg-secondary-foreground/5 p-6">
             <div className="flex items-center">
                <div
                   style={{
@@ -36,7 +36,7 @@ export function Footer() {
                   aria-label={logoDescription}
                 />
             </div>
-            <p className="text-sm text-secondary-foreground/80">
+            <p className="text-sm text-secondary-foreground">
               Your curated corner for the world's most captivating books and literary adventures.
             </p>
              <div className="flex space-x-4 pt-2">
@@ -49,19 +49,19 @@ export function Footer() {
                 ) : (
                     <>
                         {socialLinks?.twitterUrl && (
-                            <Link href={socialLinks.twitterUrl} target="_blank" rel="noopener noreferrer" className="text-secondary-foreground/70 hover:text-secondary-foreground transition-colors">
+                            <Link href={socialLinks.twitterUrl} target="_blank" rel="noopener noreferrer" className="text-secondary-foreground hover:text-white transition-colors">
                                 <Twitter className="h-6 w-6" />
                                 <span className="sr-only">Twitter</span>
                             </Link>
                         )}
                         {socialLinks?.facebookUrl && (
-                            <Link href={socialLinks.facebookUrl} target="_blank" rel="noopener noreferrer" className="text-secondary-foreground/70 hover:text-secondary-foreground transition-colors">
+                            <Link href={socialLinks.facebookUrl} target="_blank" rel="noopener noreferrer" className="text-secondary-foreground hover:text-white transition-colors">
                                 <Facebook className="h-6 w-6" />
                                 <span className="sr-only">Facebook</span>
                             </Link>
                         )}
                         {socialLinks?.instagramUrl && (
-                            <Link href={socialLinks.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-secondary-foreground/70 hover:text-secondary-foreground transition-colors">
+                            <Link href={socialLinks.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-secondary-foreground hover:text-white transition-colors">
                                 <Instagram className="h-6 w-6" />
                                 <span className="sr-only">Instagram</span>
                             </Link>
@@ -72,38 +72,38 @@ export function Footer() {
           </div>
 
           {/* Column 2: Reach Us */}
-          <div className="space-y-4">
+          <div className="space-y-4 rounded-lg bg-secondary-foreground/5 p-6">
             <h3 className="font-headline text-lg font-semibold">Reach Us</h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start">
                 <Phone className="h-5 w-5 mr-3 mt-0.5 text-primary flex-shrink-0"/>
-                <a href="tel:+1234567890" className="text-secondary-foreground/80 hover:text-secondary-foreground transition-colors">+1 (234) 567-890</a>
+                <a href="tel:+1234567890" className="text-secondary-foreground hover:text-white transition-colors">+1 (234) 567-890</a>
               </li>
               <li className="flex items-start">
                 <Mail className="h-5 w-5 mr-3 mt-0.5 text-primary flex-shrink-0"/>
-                <a href="mailto:kavithedaldpi@gmail.com" className="text-secondary-foreground/80 hover:text-secondary-foreground transition-colors">kavithedaldpi@gmail.com</a>
+                <a href="mailto:kavithedaldpi@gmail.com" className="text-secondary-foreground hover:text-white transition-colors">kavithedaldpi@gmail.com</a>
               </li>
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 mr-3 mt-0.5 text-primary flex-shrink-0"/>
-                <span className="text-secondary-foreground/80">123 Bookworm Lane,<br/>Reader's City, BK 54321</span>
+                <span className="text-secondary-foreground">123 Bookworm Lane,<br/>Reader's City, BK 54321</span>
               </li>
             </ul>
           </div>
 
           {/* Column 3: Quick Links */}
-          <div className="space-y-4">
+          <div className="space-y-4 rounded-lg bg-secondary-foreground/5 p-6">
             <h3 className="font-headline text-lg font-semibold">Quick Links</h3>
             <nav className="flex flex-col space-y-2 text-sm">
-              <Link href="/" className="text-secondary-foreground/80 hover:text-secondary-foreground transition-colors">Home</Link>
-              <Link href="/books" className="text-secondary-foreground/80 hover:text-secondary-foreground transition-colors">Books</Link>
-              <Link href="/categories" className="text-secondary-foreground/80 hover:text-secondary-foreground transition-colors">Categories</Link>
-              <Link href="/about" className="text-secondary-foreground/80 hover:text-secondary-foreground transition-colors">About</Link>
-              <Link href="/author-submission" className="text-secondary-foreground/80 hover:text-secondary-foreground transition-colors">For Authors</Link>
+              <Link href="/" className="font-semibold text-secondary-foreground hover:text-white transition-colors">Home</Link>
+              <Link href="/books" className="font-semibold text-secondary-foreground hover:text-white transition-colors">Books</Link>
+              <Link href="/categories" className="font-semibold text-secondary-foreground hover:text-white transition-colors">Categories</Link>
+              <Link href="/about" className="font-semibold text-secondary-foreground hover:text-white transition-colors">About</Link>
+              <Link href="/author-submission" className="font-semibold text-secondary-foreground hover:text-white transition-colors">For Authors</Link>
             </nav>
           </div>
 
           {/* Column 4: Map */}
-          <div className="space-y-4">
+          <div className="space-y-4 rounded-lg bg-secondary-foreground/5 p-6">
              <h3 className="font-headline text-lg font-semibold">Our Location</h3>
              <div className="overflow-hidden rounded-lg shadow-md aspect-video">
                 <iframe 
@@ -119,7 +119,7 @@ export function Footer() {
           </div>
         </div>
         
-        <div className="mt-8 pt-8 border-t border-secondary-foreground/20 text-center text-sm text-secondary-foreground/80">
+        <div className="mt-12 pt-10 border-t border-secondary-foreground/20 text-center text-sm text-secondary-foreground">
           <p>&copy; {new Date().getFullYear()} Kavithedal. All rights reserved.</p>
         </div>
       </div>
